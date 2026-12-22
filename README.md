@@ -4,15 +4,15 @@ Skydive AI is a user-controlled desktop assistant for Windows and macOS.
 
 ## Project status
 
-**Early prototype.** The current repository contains the first web interface scaffold only. It does not yet connect to an AI model, capture the screen, or control the computer. Buttons in the preview are demonstrations and do not perform real-world actions.
+**Early prototype.** The repository now contains a React/TypeScript interface, a minimal Tauri 2 desktop shell, and an initial approval-policy module with tests. It does not yet connect to an AI model, capture the screen, or control the computer. The approval module is a prototype, not yet a native security boundary.
 
-## Planned architecture
+## Architecture
 
 - **UI:** React + TypeScript + Vite.
-- **Desktop host:** a signed desktop companion for Windows and macOS (implementation to be selected and reviewed).
-- **AI provider:** OpenRouter, called from a trusted local/backend layer. API keys must never be placed in browser code or committed to Git.
-- **Permissions:** explicit OS permission for screen capture and input control.
-- **Action safety:** read-only by default. Every consequential action must be shown with its exact details and approved individually before execution.
+- **Desktop host:** Tauri 2 with a Rust host for Windows and macOS.
+- **AI provider:** OpenRouter, to be called from a trusted local layer. API keys must never be placed in browser code or committed to Git.
+- **Permissions:** explicit OS permission for screen capture and any future input control.
+- **Action safety:** read-only by default. Consequential actions require an exact, fresh approval.
 
 ## Non-negotiable safety rules
 
@@ -20,36 +20,60 @@ Skydive AI is a user-controlled desktop assistant for Windows and macOS.
 2. Screen understanding starts only after the user explicitly enables it and can be paused or stopped.
 3. No sending messages, deleting files, purchases/payments, or submitting forms without a fresh approval for that exact action.
 4. If the action changes after review, its approval is invalidated.
-5. Denial or cancellation performs no action.
+5. Denial, timeout, or cancellation performs no action.
 6. No blanket approvals and no automatic startup or persistence.
-7. Emergency stop must halt pending automation immediately.
+7. The native host must independently validate approvals and prevent replay before any future action executes.
 
 ## Development
 
-Requirements: Node.js 20+ and npm.
+Requirements: Node.js 20+, npm, and the Rust stable toolchain. Tauri also requires platform-specific build prerequisites.
+
+Install dependencies:
 
 ```bash
 npm install
+```
+
+Run the web interface:
+
+```bash
 npm run dev
 ```
 
-Create a production web preview:
+Run the desktop shell:
 
 ```bash
-npm run build
-npm run preview
+npm run desktop:dev
 ```
+
+Run tests and build the web interface:
+
+```bash
+npm test
+npm run build
+```
+
+Build a local desktop installer:
+
+```bash
+npm run desktop:build
+```
+
+Windows and macOS packages must be built and tested on their respective platforms. Signing and notarization are separate release steps.
 
 ## Secrets
 
-Never commit API keys. A future desktop build should store provider credentials in the operating system's secure credential store. For local development, use an ignored environment file only on the trusted backend side, never a `VITE_*` variable.
+Never commit API keys. The planned desktop build should store provider credentials in the operating system's secure credential store. Never put secrets in frontend variables, browser bundles, logs, screenshots, or source control.
 
-## Roadmap
+## Current milestones
 
-- [x] Initial interface scaffold and demo-only approval preview
-- [ ] Add unit and integration tests for the approval gate
-- [ ] Select and implement the Windows/macOS desktop shell
+- [x] Initial assistant interface
+- [x] Demo-only approval preview
+- [x] Initial approval policy and tests for denial, expiry, exact-payload matching, and replay
+- [x] Minimal Tauri 2 desktop shell scaffold
+- [x] GitHub Actions frontend test/build workflow
+- [ ] Run and verify CI successfully
 - [ ] Add secure credential storage and OpenRouter connectivity
-- [ ] Add permission-gated screen understanding
-- [ ] Add a narrowly scoped action executor with approval enforcement
+- [ ] Add permission-gated, read-only screen understanding
+- [ ] Add a narrowly scoped action executor with native approval enforcement
 - [ ] Package, sign, and test Windows and macOS builds
