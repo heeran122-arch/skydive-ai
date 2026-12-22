@@ -24,7 +24,7 @@ class ModelConfig:
                 raise ValueError(f"{name} must be a positive integer.")
         if self.width % self.heads:
             raise ValueError("width must be divisible by heads.")
-        if not math.isfinite(self.dropout) or not 0.0 <= self.dropout < 1.0:
+        if isinstance(self.dropout, bool) or not isinstance(self.dropout, (int, float)) or not math.isfinite(self.dropout) or not 0.0 <= self.dropout < 1.0:
             raise ValueError("dropout must be finite and in the range [0, 1).")
 
 
