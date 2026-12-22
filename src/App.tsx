@@ -1,4 +1,4 @@
-import { useEffect, useState } from "react";
+import { useState } from "react";
 import {
   Activity, ArrowUp, Check, ChevronDown, CircleHelp,
   Eye, LockKeyhole, Monitor, Paperclip, Pause, ShieldCheck,
