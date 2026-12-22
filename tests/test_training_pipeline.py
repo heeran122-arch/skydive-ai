@@ -37,4 +37,22 @@ def test_validation_evaluation_returns_finite_loss_and_restores_training_mode():
     loss = evaluate(model, tokens, context=8, batch_size=2, batches=2, device=torch.device('cpu'))
     assert isinstance(loss, float)
     assert torch.isfinite(torch.tensor(loss))
+    assert model.training is True\n\nimport torch
+from model.network import ModelConfig, SkydiveLanguageModel
+from model.train import evaluate
+
+
+def test_evaluation_restores_training_mode():
+    model = SkydiveLanguageModel(ModelConfig(context_length=8, width=16, layers=1, heads=2, dropout=0.0))
+    tokens = torch.randint(0, 256, (100,), dtype=torch.long)
+    model.train()
+    evaluate(model, tokens, context=8, batch_size=2, batches=2, device=torch.device("cpu"))
     assert model.training is True
+
+
+def test_evaluation_preserves_eval_mode():
+    model = SkydiveLanguageModel(ModelConfig(context_length=8, width=16, layers=1, heads=2, dropout=0.0))
+    tokens = torch.randint(0, 256, (100,), dtype=torch.long)
+    model.eval()
+    evaluate(model, tokens, context=8, batch_size=2, batches=2, device=torch.device("cpu"))
+    assert model.training is False
