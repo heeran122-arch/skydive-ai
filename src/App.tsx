@@ -71,6 +71,7 @@ export default function App() {
               <button className="back-button" onClick={() => setPage("assistant")}>← Back to assistant</button>
             </div>
           ) : (
+          <>
           <div className="welcome">
             <div className="welcome-icon"><Sparkles size={24} /></div>
             <div className="eyebrow">YOUR DESKTOP, WITH A COPILOT</div>
@@ -107,6 +108,7 @@ export default function App() {
             <button onClick={() => setNotice("Emergency stop is reserved for the native desktop companion. No actions are running.")}><Square size={13} /> Emergency stop</button>
           </div>
           <div className="footer-note"><LockKeyhole size={12} /> No real computer actions are enabled in this preview.</div>
+          </>
           )}
         </div>
       </section>
