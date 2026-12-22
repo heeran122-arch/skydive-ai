@@ -46,7 +46,7 @@ export default function App() {
         </button>
         <div className="side-label">WORKSPACE</div>
         <button className={`side-item ${page === "assistant" ? "active" : ""}`} onClick={() => setPage("assistant")}><Activity size={16} /> Assistant</button>
-        <button className="side-item" onClick={() => setPage("training")}><BrainCircuit size={16} /> Training</button>
+        <button className={`side-item ${page === "training" ? "active" : ""}`} onClick={() => setPage("training")}><BrainCircuit size={16} /> Training</button>
         <button className="side-item" onClick={() => setPage("design")}><Palette size={16} /> Design studio</button>
         <button className={`side-item ${page === "settings" ? "active" : ""}`} onClick={() => setPage("settings")}><ShieldCheck size={16} /> Settings & safety</button>
         <div className="sidebar-bottom">
@@ -57,7 +57,7 @@ export default function App() {
 
       <section className="main-panel">
         <header className="topbar">
-          <div className="mode"><span className="mode-dot" /> Assistant <ChevronDown size={14} /></div>
+          <div className="mode"><span className="mode-dot" /> {page === "training" ? "Training" : page === "design" ? "Design studio" : page === "coding" ? "Coding workspace" : page === "livery" ? "Livery lab" : page === "settings" ? "Settings & safety" : "Assistant"} <ChevronDown size={14} /></div>
           <div className="top-actions"><span className="demo-pill"><span /> LOCAL MODEL</span><button className="icon-button" aria-label="Help" onClick={() => setNotice("Skydive is currently a UI prototype. It does not capture your screen or control your computer.")}><CircleHelp size={18} /></button></div>
         </header>
 
@@ -134,8 +134,8 @@ export default function App() {
                     <rect x="320" y="51" width="92" height="13" rx="6" fill="#e7edf7"/><rect x="332" y="43" width="30" height="8" rx="3" fill="#e65a5a"/><rect x="370" y="43" width="30" height="8" rx="3" fill="#568cff"/>
                     <circle cx="218" cy="226" r="43" fill="#111827" stroke="#8996ad" strokeWidth="7"/><circle cx="218" cy="226" r="17" fill="#9aa7bc"/>
                     <circle cx="536" cy="226" r="43" fill="#111827" stroke="#8996ad" strokeWidth="7"/><circle cx="536" cy="226" r="17" fill="#9aa7bc"/>
-                    <text x="365" y="173" textAnchor="middle" fill={primaryColor} fontSize="23" fontWeight="800" letterSpacing="3">{vehicleText.toUpperCase().slice(0,18)}</text>
-                    <text x="365" y="198" textAnchor="middle" fill={primaryColor} fontSize="10" fontWeight="700" letterSpacing="4">EMERGENCY SERVICES</text>
+                    <text x="365" y="173" textAnchor="middle" fill={accentColor} fontSize="23" fontWeight="800" letterSpacing="3">{vehicleText.toUpperCase().slice(0,18)}</text>
+                    <text x="365" y="198" textAnchor="middle" fill={accentColor} fontSize="10" fontWeight="700" letterSpacing="4">EMERGENCY SERVICES</text>
                   </svg>
                   <div className="preview-caption">Generic sedan silhouette · concept only</div>
                 </section>
