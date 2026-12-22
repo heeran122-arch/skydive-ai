@@ -2,7 +2,7 @@
 
 ## Current status
 
-The repository contains a UI prototype, a minimal Tauri desktop host, a TypeScript approval-policy prototype, and initial Rust commands for storing/checking/removing the OpenRouter key through the operating system credential manager. There is no AI model connection, screen capture, or computer-control capability yet. The approval code is not a security boundary until the same checks are enforced by the native desktop host.
+The repository contains a UI prototype, a minimal Tauri desktop host, a TypeScript approval-policy prototype, and initial Rust commands for storing/checking/removing the OpenRouter key through the operating system credential manager. The initial AI model request path is implemented: a Tauri command reads the OpenRouter key from the OS credential manager and calls the OpenRouter Chat Completions endpoint from Rust. The configured model is `openrouter/free`. This has not yet been verified with a successful desktop build and live request. There is no screen capture or computer-control capability. The approval code is not a security boundary until the same checks are enforced by the native desktop host.
 
 ## Action classes
 
@@ -31,7 +31,7 @@ The future Windows/macOS native host must independently validate approvals immed
 - Show a persistent capture indicator and a pause/stop control.
 - No automatic startup or persistence.
 - Emergency stop cancels queued work and prevents new actions.
-- Store credentials only in the operating system secure credential store or trusted backend secret storage. The initial Tauri implementation uses the `keyring` crate and does not return the stored key to the webview. Never put API keys in frontend bundles, source control, logs, or screenshots. The key-save command does not validate the key with OpenRouter and does not yet make model requests.
+- Store credentials only in the operating system secure credential store or trusted backend secret storage. The initial Tauri implementation uses the `keyring` crate and does not return the stored key to the webview. Never put API keys in frontend bundles, source control, logs, or screenshots. The key-save command does not validate the key with OpenRouter. The separate `ask_openrouter` command uses the saved key for a Chat Completions request and returns only the model's text response to the UI.
 
 ## Next engineering stages
 
