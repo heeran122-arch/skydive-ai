@@ -14,7 +14,7 @@ This is an honest research baseline, not a capable assistant yet. The included 3
 
 - `model/tokenizer.py`: fixed UTF-8 byte tokenizer.
 - `model/network.py`: decoder-only causal Transformer.
-- `model/train.py`: local next-token training from random initialization.
+- `model/train.py`: local next-token training with held-out validation and best-checkpoint selection.
 - `model/prepare_dataset.py`: deterministic topic-held-out train/validation/test split preparation.
 - `model/generate.py`: local checkpoint inference.
 - `model/diagnostics.py`: dataset, parameter, gradient, and finite-loss diagnostics.
@@ -23,10 +23,12 @@ This is an honest research baseline, not a capable assistant yet. The included 3
 - `tools/sandbox.py`: Docker-only isolated command runner with no-network and resource limits.
 - `Dockerfile.sandbox`: local image containing common language toolchains.
 - `docs/AUTO_REPAIR_AND_SANDBOX.md`: setup and usage instructions.
-- `data/coding_dataset_v2.jsonl`: 3,000 parameterized examples (1,000 each for Python, JavaScript, and Java).\n- `data/generate_coding_dataset.py`: reproducible generator for the parameterized corpus.\n- `data/coding_seed.jsonl`: original tiny starter seed.
+- `data/coding_dataset_v2.jsonl`: 3,000 parameterized examples (1,000 each for Python, JavaScript, and Java).
+- `data/generate_coding_dataset.py`: reproducible generator for the parameterized corpus.
+- `data/coding_seed.jsonl`: original tiny starter seed.
 - `data/CODING_CURRICULUM.md`: coding-language scope and evaluation requirements.
 - `docs/FROM_SCRATCH_MODEL.md`: setup, training, and roadmap.
-- `src/`: desktop interface prototype.
+- `src/`: desktop interface prototype with training dashboard, interactive coding editor, and vehicle-livery concept workspace.
 - `src-tauri/`: minimal Tauri desktop shell.
 
 ## Sandboxed code checks and automatic repair
@@ -58,13 +60,13 @@ Training supports Windows, macOS, and Linux with Python 3.10+. CPU is the compat
 Follow [the cross-platform laptop setup guide](docs/LAPTOP_SETUP.md). After installing PyTorch and pytest, run:
 
 ```bash
-python -m pytest
 python -m model.prepare_dataset
+python -m pytest
 python -m model.train --device auto
 python -m model.generate --prompt "Skydive AI:" --tokens 80
 ```
 
-The default training settings are deliberately small for a compatibility smoke test. They do not produce ChatGPT-level ability.
+The trainer reports train and validation loss and saves the checkpoint with the best validation loss. The default settings are deliberately small for a pipeline smoke test. They do not produce ChatGPT-level ability.
 
 ## Safety principles
 
@@ -80,10 +82,12 @@ The default training settings are deliberately small for a compatibility smoke t
 - [x] Remove API-key settings from the desktop interface.
 - [x] Add from-scratch tokenizer and Transformer model foundation.
 - [x] Add local training and generation scripts.
+- [x] Add topic-held-out validation and best-validation checkpoint selection.
 - [x] Add dataset and training-step self-diagnostics.
 - [x] Document the self-debugging workflow and safe execution boundary.
-- [x] Add 1,000 parameterized starter examples each for Python, JavaScript, and Java.\n- [ ] Expand beyond the initial 10 task patterns per language and independently validate every example.
-- [ ] Run tests on a development machine with PyTorch installed.
+- [x] Add 1,000 parameterized starter examples each for Python, JavaScript, and Java.
+- [ ] Expand beyond the initial 10 task patterns per language and independently validate every example.
+- [ ] Run tests on a development machine with PyTorch installed and confirm GitHub Actions can start.
 - [ ] Build and evaluate a substantial licensed training corpus.
 - [ ] Train, validate, and benchmark the local model.
 - [x] Add Docker-only sandbox execution with network disabled and resource limits.
@@ -93,4 +97,6 @@ The default training settings are deliberately small for a compatibility smoke t
 - [ ] Add language-specific compile/test profiles for every supported language.
 - [ ] Connect evaluated local inference to the desktop UI.
 - [ ] Expand coding data and validate generated programs across supported languages.
-- [ ] Add specialized tools for coding, livery design, research, and approved computer tasks.
+- [x] Add first interactive coding-editor and livery-concept UI prototypes.
+- [ ] Connect evaluated local inference to the desktop UI.
+- [ ] Add production vehicle UV templates, texture export, and project persistence.
