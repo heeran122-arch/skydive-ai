@@ -10,7 +10,7 @@ Skydive AI is a user-controlled desktop assistant for Windows and macOS.
 
 - **UI:** React + TypeScript + Vite.
 - **Desktop host:** Tauri 2 with a Rust host for Windows and macOS.
-- **AI provider:** OpenRouter, to be called from a trusted local layer. API keys must never be placed in browser code or committed to Git.
+- **AI provider:** OpenRouter Chat Completions, called from the Rust desktop layer using the OS credential vault. API keys never enter browser code or Git.
 - **Permissions:** explicit OS permission for screen capture and any future input control.
 - **Action safety:** read-only by default. Consequential actions require an exact, fresh approval.
 
