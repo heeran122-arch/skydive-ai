@@ -2,12 +2,14 @@
 
 ## Current status
 
-The repository contains a UI prototype, a minimal Tauri desktop host, a TypeScript approval-policy prototype, and initial Rust commands for storing/checking/removing the OpenRouter key through the operating system credential manager. The initial AI model request path is implemented: a Tauri command reads the OpenRouter key from the OS credential manager and calls the OpenRouter Chat Completions endpoint from Rust. The configured model is `openrouter/free`. This has not yet been verified with a successful desktop build and live request. There is no screen capture or computer-control capability. The approval code is not a security boundary until the same checks are enforced by the native desktop host.
+Skydive is a local research prototype. The Tauri host is currently a minimal window shell, the React interface is a preview, and the model is a randomly initialized PyTorch Transformer. There is no hosted AI provider integration, no API-key storage command, no screen capture, and no computer-control executor.
+
+The TypeScript approval policy is a prototype only. It does not authorize or execute native actions and must not be treated as a security boundary. The current UI's approval example is explicitly simulated.
 
 ## Action classes
 
-- Read-only actions: may be proposed without a confirmation dialog, but screen access itself still requires a clear user permission and visible active state.
-- Consequential actions: deleting files, sending messages or email, purchases/payments, and submitting forms. These always require a fresh, per-action confirmation.
+- Read-only actions: may be proposed without a confirmation dialog, but screen access itself still requires clear OS permission and visible active state.
+- Consequential actions: deleting files, sending messages or email, purchases/payments, and submitting forms. These must require a fresh, per-action confirmation.
 - Unknown action types: blocked by default.
 
 ## Confirmation contract
@@ -22,7 +24,7 @@ Approval expires after two minutes and is bound to a stable snapshot of the exac
 
 ## Required native-host enforcement
 
-The future Windows/macOS native host must independently validate approvals immediately before performing an action. The renderer must not be trusted to authorize its own requests. The native host must maintain one-time nonce consumption, reject replay, and fail closed if approval state is missing or ambiguous.
+Before any real action executor is implemented, the Windows/macOS native host must independently validate approvals immediately before performing an action. The renderer must not be trusted to authorize its own requests. The native host must maintain one-time nonce consumption, reject replay, and fail closed if approval state is missing or ambiguous.
 
 ## Privacy and control
 
@@ -31,13 +33,15 @@ The future Windows/macOS native host must independently validate approvals immed
 - Show a persistent capture indicator and a pause/stop control.
 - No automatic startup or persistence.
 - Emergency stop cancels queued work and prevents new actions.
-- Store credentials only in the operating system secure credential store or trusted backend secret storage. The initial Tauri implementation uses the `keyring` crate and does not return the stored key to the webview. Never put API keys in frontend bundles, source control, logs, or screenshots. The key-save command does not validate the key with OpenRouter. The separate `ask_openrouter` command uses the saved key for a Chat Completions request and returns only the model's text response to the UI.
+- Do not place credentials, API keys, or personal records in the repository, training data, repair patches, or test fixtures.
+- The repair runner excludes common local credential files from its temporary copy. Review custom credential locations before running untrusted patches.
+- The Docker sandbox has no network, a read-only workspace mount and container root, a non-root user, dropped capabilities, resource limits, and timeouts.
 
 ## Next engineering stages
 
-1. Add tests for the policy layer (this repository includes an initial test suite).
-2. Choose and implement the native desktop shell and secure IPC contract.
+1. Move approval enforcement into the native host before implementing real actions.
+2. Add a narrow, allow-listed native IPC contract.
 3. Implement OS permission prompts and visible screen-capture state.
 4. Add a read-only vision workflow before any computer-control capability.
-5. Add a narrow, allow-listed action API and enforce approval in native code.
+5. Add persistent one-time approval nonces and replay protection.
 6. Package, sign, and test Windows and macOS releases separately.
