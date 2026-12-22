@@ -57,7 +57,10 @@ def main() -> None:
         Path(temp).chmod(0o755)
         work = Path(temp) / "workspace"
         shutil.copytree(root, work, ignore=shutil.ignore_patterns(".git", ".venv", "__pycache__", ".pytest_cache", "node_modules", "checkpoints"))
-        work.chmod(0o755)
+        work.chmod(0o777)
+        for entry in work.rglob("*"):
+            if not entry.is_symlink():
+                entry.chmod(0o777 if entry.is_dir() else 0o666)
         patch_in_work = Path(temp) / "repair.patch"
         patch_in_work.write_text(patch, encoding="utf-8")
         check = subprocess.run(["git", "apply", "--check", str(patch_in_work)], cwd=work, capture_output=True, text=True)
