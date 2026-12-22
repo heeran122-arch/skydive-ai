@@ -1,0 +1,12 @@
+[project]
+name = "skydive-ai-core"
+version = "0.1.0"
+description = "From-scratch local language-model research foundation for Skydive AI"
+requires-python = ">=3.10"
+dependencies = ["torch>=2.2"]
+
+[project.optional-dependencies]
+test = ["pytest>=8.0"]
+
+[tool.pytest.ini_options]
+testpaths = ["tests"]
