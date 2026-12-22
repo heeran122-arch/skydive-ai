@@ -58,11 +58,12 @@ python -m pip install pytest
 
 ```bash
 python -m compileall -q model tests
+python -m model.prepare_dataset
 python -m pytest
 python -m model.train --device auto
 ```
 
-The default profile is deliberately small: batch size 4, context 128, width 64, and 2 Transformer layers. It is a compatibility smoke test, not meaningful assistant training.
+The default profile is deliberately small: batch size 4, context 128, width 64, and 2 Transformer layers. It evaluates held-out validation loss every 25 steps and saves the checkpoint with the best validation loss. It is a compatibility smoke test, not meaningful assistant training.
 
 To force CPU mode on a low-powered computer:
 
