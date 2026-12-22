@@ -55,3 +55,37 @@ button{cursor:pointer}
 .send-button:disabled{opacity:.5;cursor:not-allowed}
 .send-spinner{width:14px;height:14px;border:2px solid #273453;border-top-color:#10172b;border-radius:50%;animation:sendspin .8s linear infinite}
 @keyframes sendspin{to{transform:rotate(360deg)}}
+
+
+.workspace-page{max-width:760px;margin:0 auto}
+.workspace-page h1{font:600 clamp(32px,4vw,42px)/1.15 'Space Grotesk',sans-serif;letter-spacing:-1.5px;margin:12px 0}
+.workspace-page h1 span,.design-hero h2 span{color:#91a8ff}
+.workspace-intro{color:#8e9bb2;font-size:13px;line-height:1.7;max-width:620px;margin:0 0 22px}
+.metric-grid{display:grid;grid-template-columns:repeat(3,1fr);gap:10px;margin:20px 0}
+.metric-card{border:1px solid #293750;background:#101a2b;border-radius:11px;padding:15px;display:flex;flex-direction:column;gap:7px;color:#9aafff}
+.metric-card strong{font:600 20px 'Space Grotesk',sans-serif;color:#edf2ff}
+.metric-card small{font-size:10px;color:#8392ab}
+.workspace-card{border:1px solid #293750;background:#101a2b;border-radius:13px;padding:18px;margin:13px 0}
+.workspace-card-head{display:flex;align-items:flex-start;justify-content:space-between;gap:12px;margin-bottom:15px}
+.workspace-card-head strong,.workspace-card-head small{display:block}
+.workspace-card-head strong{font-size:13px;color:#eaf0ff}
+.workspace-card-head small{font-size:10px;color:#8392ab;margin-top:5px}
+.workspace-tag{font-size:8px;letter-spacing:.8px;color:#e4bd78;border:1px solid #5c4a30;background:#2b2419;border-radius:6px;padding:6px 8px;white-space:nowrap}
+.workspace-tag.good{color:#9bd8bd;border-color:#31594d;background:#132b25}
+.language-row{display:flex;justify-content:space-between;padding:10px 0;border-top:1px solid #25334a;color:#a8b5cc;font-size:11px}
+.language-row strong{color:#e4ebff;font-size:11px}
+.workspace-hint{color:#8ea1bd;background:#111f32;border:1px solid #2a405d;border-radius:8px;padding:11px;font-size:10px;line-height:1.6;margin:13px 0 0}
+.command-line{display:flex;align-items:center;justify-content:space-between;gap:8px;background:#0a111e;border:1px solid #26344c;border-radius:8px;padding:9px 10px;margin:8px 0}
+.command-line code{font-size:10px;color:#c4d0ed;overflow-wrap:anywhere}
+.command-line button{border:1px solid #394b6c;background:#1b2942;color:#b9c8f5;border-radius:6px;padding:5px 8px;font-size:9px;flex-shrink:0}
+.design-hero{display:flex;align-items:center;gap:23px;padding:23px;border:1px solid #34476b;border-radius:15px;background:radial-gradient(ellipse at 0% 0%,#243963 0%,#121d31 68%);margin:22px 0}
+.design-orb{width:78px;height:78px;border-radius:25px;display:grid;place-items:center;flex-shrink:0;color:#b7c5ff;background:linear-gradient(145deg,#354e8a,#182849);border:1px solid #657bb4;box-shadow:0 0 38px #657bb433}
+.design-hero h2{font:600 25px/1.15 'Space Grotesk',sans-serif;letter-spacing:-.8px;margin:10px 0}
+.design-hero p{font-size:11px;color:#9cabc5;line-height:1.6;margin:0;max-width:390px}
+.design-grid{display:grid;grid-template-columns:repeat(2,1fr);gap:11px}
+.design-tile{position:relative;border:1px solid #293750;background:#101a2b;border-radius:12px;padding:16px;min-height:143px;display:flex;flex-direction:column;align-items:flex-start;gap:8px}
+.design-tile-icon{width:34px;height:34px;border:1px solid #394e7b;background:#1c2b49;border-radius:10px;display:grid;place-items:center;color:#a9baff}
+.design-tile strong{font-size:12px;color:#eaf0ff}
+.design-tile small{font-size:10px;line-height:1.5;color:#8594ad;max-width:270px}
+.design-tile>span{font-size:8px;letter-spacing:1px;color:#8193b6;margin-top:auto}
+@media(max-width:700px){.metric-grid{grid-template-columns:1fr}.metric-card{display:grid;grid-template-columns:25px 1fr;align-items:center}.metric-card small{grid-column:2}.design-grid{grid-template-columns:1fr}.design-hero{align-items:flex-start;gap:15px;padding:16px}.design-orb{width:54px;height:54px;border-radius:17px}.design-hero h2{font-size:21px}.workspace-card{padding:14px}.workspace-card-head{flex-direction:column}}
