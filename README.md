@@ -8,7 +8,7 @@ Skydive AI is an independent, from-scratch AI research project.
 
 The repository is being converted from an API-backed desktop prototype into a local AI project. Its first model foundation is a small decoder-only Transformer written in PyTorch, with a fixed byte tokenizer, random weight initialization, a local training loop, checkpoint saving, and local text generation.
 
-This is an honest research baseline, not a capable assistant yet. The included sample dataset is only enough to exercise the pipeline. A useful model requires a much larger, diverse, carefully reviewed and legally usable dataset, substantial compute, validation, and evaluation.
+This is an honest research baseline, not a capable assistant yet. The included 3,000-row dataset is a starter curriculum with 10 task patterns and 100 parameter variations per language. Many solutions repeat by design, so this is not 3,000 independently authored programs and is not enough to train a capable coding model. A useful model requires a much larger, diverse, carefully reviewed and legally usable dataset, substantial compute, validation, and evaluation.
 
 ## Repository
 
@@ -22,7 +22,7 @@ This is an honest research baseline, not a capable assistant yet. The included s
 - `tools/sandbox.py`: Docker-only isolated command runner with no-network and resource limits.
 - `Dockerfile.sandbox`: local image containing common language toolchains.
 - `docs/AUTO_REPAIR_AND_SANDBOX.md`: setup and usage instructions.
-- `data/coding_seed.jsonl`: tiny multi-language coding curriculum seed, not a real training corpus.
+- `data/coding_dataset_v2.jsonl`: 3,000 parameterized examples (1,000 each for Python, JavaScript, and Java).\n- `data/generate_coding_dataset.py`: reproducible generator for the parameterized corpus.\n- `data/coding_seed.jsonl`: original tiny starter seed.
 - `data/CODING_CURRICULUM.md`: coding-language scope and evaluation requirements.
 - `docs/FROM_SCRATCH_MODEL.md`: setup, training, and roadmap.
 - `src/`: desktop interface prototype.
@@ -80,7 +80,7 @@ The default training settings are deliberately small for a compatibility smoke t
 - [x] Add local training and generation scripts.
 - [x] Add dataset and training-step self-diagnostics.
 - [x] Document the self-debugging workflow and safe execution boundary.
-- [x] Add starter multi-language coding examples and model tests.
+- [x] Add 1,000 parameterized starter examples each for Python, JavaScript, and Java.\n- [ ] Expand beyond the initial 10 task patterns per language and independently validate every example.
 - [ ] Run tests on a development machine with PyTorch installed.
 - [ ] Build and evaluate a substantial licensed training corpus.
 - [ ] Train, validate, and benchmark the local model.
