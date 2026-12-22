@@ -20,13 +20,17 @@ python -m pip install --upgrade pip
 python -m pip install -e ".[test]"
 ```
 
-## Train from random initialization
+## Prepare and train from random initialization
 
 ```bash
-python -m model.train --data data/train.jsonl --steps 100 --context 128 --width 128 --layers 4 --heads 4
+python data/generate_coding_dataset.py
+python -m tools.validate_dataset
+python -m model.prepare_dataset
+python -m pytest
+python -m model.train --device auto
 ```
 
-The short command is only a pipeline test. For useful results, the project needs a carefully curated, diverse, legally usable dataset, much larger compute, longer training, validation data, and repeated evaluation. Do not put private conversations, credentials, personal records, or copyrighted books into the dataset without appropriate rights and consent.
+The generated curriculum contains 10 task patterns and 100 parameter variations per language. Its reference tests are starter examples, not an independently authored or comprehensive coding benchmark. The short command is only a pipeline test. For useful results, the project needs a carefully curated, diverse, legally usable dataset, much larger compute, longer training, validation data, and repeated evaluation. Do not put private conversations, credentials, personal records, or copyrighted books into the dataset without appropriate rights and consent.
 
 ## Generate
 
