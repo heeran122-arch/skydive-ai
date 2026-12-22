@@ -1,6 +1,6 @@
 import { useState } from "react";
 import {
-  Activity, ArrowUp, Check, ChevronDown, CircleHelp, Command,
+  Activity, ArrowUp, Check, ChevronDown, CircleHelp,
   Eye, LockKeyhole, Monitor, Paperclip, Pause, ShieldCheck,
   Sparkles, Square, X
 } from "lucide-react";
@@ -19,6 +19,7 @@ const demoApproval: Approval = {
 
 export default function App() {
   const [message, setMessage] = useState("");
+  const [page, setPage] = useState<"assistant" | "settings">("assistant");
   const [approval, setApproval] = useState<Approval | null>(null);
   const [notice, setNotice] = useState("Demo mode is on. Skydive cannot control this device yet.");
 
@@ -36,9 +37,9 @@ export default function App() {
           <span>＋</span> New session <kbd>⌘ K</kbd>
         </button>
         <div className="side-label">WORKSPACE</div>
-        <button className="side-item active"><Activity size={16} /> Assistant</button>
+        <button className={`side-item ${page === "assistant" ? "active" : ""}`} onClick={() => setPage("assistant")}><Activity size={16} /> Assistant</button>
         <button className="side-item" onClick={() => setNotice("Activity history will be added in a later build.")}><Monitor size={16} /> Activity</button>
-        <button className="side-item" onClick={() => setNotice("Settings will be added in a later build.")}><ShieldCheck size={16} /> Safety & permissions</button>
+        <button className={`side-item ${page === "settings" ? "active" : ""}`} onClick={() => setPage("settings")}><ShieldCheck size={16} /> Settings & safety</button>
         <div className="sidebar-bottom">
           <div className="connection"><span className="status-dot" /> Prototype ready</div>
           <div className="profile"><div className="avatar">S</div><div><strong>Skydive workspace</strong><small>Local preview</small></div><ChevronDown size={15} /></div>
@@ -51,7 +52,25 @@ export default function App() {
           <div className="top-actions"><span className="demo-pill"><span /> DEMO MODE</span><button className="icon-button" aria-label="Help" onClick={() => setNotice("Skydive is currently a UI prototype. It does not capture your screen or control your computer.")}><CircleHelp size={18} /></button></div>
         </header>
 
-        <div className="content">
+        <div className={`content ${page === "settings" ? "settings-content" : ""}`}>
+          {page === "settings" ? (
+            <div className="settings-page">
+              <div className="eyebrow">PREFERENCES</div>
+              <h1>Settings <span>& safety</span></h1>
+              <p className="settings-intro">Choose how Skydive connects to AI providers and protects your device.</p>
+              <section className="settings-card">
+                <div className="settings-card-head"><div><strong>AI provider</strong><small>Choose the service that powers Skydive.</small></div><span className="settings-status">NOT CONNECTED</span></div>
+                <label className="settings-label" htmlFor="provider">PROVIDER</label>
+                <select id="provider" className="settings-select" defaultValue="openrouter"><option value="openrouter">OpenRouter</option></select>
+                <label className="settings-label" htmlFor="api-key">API KEY</label>
+                <input id="api-key" className="settings-input" type="password" placeholder="Secure key entry coming soon" disabled />
+                <button className="connect-button" disabled>Connect provider</button>
+                <p className="settings-hint"><LockKeyhole size={14} /> Key entry stays disabled until native encrypted credential storage is connected. Never paste an API key into the GitHub repository or this preview.</p>
+              </section>
+              <section className="settings-card"><div className="settings-card-head"><div><strong>Device permissions</strong><small>Skydive is read-only until you explicitly enable capabilities.</small></div><span className="settings-status">OFF</span></div><div className="permission-row"><Eye size={17} /><div><strong>Screen awareness</strong><small>Not implemented yet. No screen capture is active.</small></div></div><div className="permission-row"><Pause size={17} /><div><strong>Computer control</strong><small>Disabled. No mouse or keyboard actions are available.</small></div></div><div className="permission-row"><ShieldCheck size={17} /><div><strong>Approval gate</strong><small>Prototype policy exists. Native enforcement is still required.</small></div></div></section>
+              <button className="back-button" onClick={() => setPage("assistant")}>← Back to assistant</button>
+            </div>
+          ) : (
           <div className="welcome">
             <div className="welcome-icon"><Sparkles size={24} /></div>
             <div className="eyebrow">YOUR DESKTOP, WITH A COPILOT</div>
@@ -88,6 +107,7 @@ export default function App() {
             <button onClick={() => setNotice("Emergency stop is reserved for the native desktop companion. No actions are running.")}><Square size={13} /> Emergency stop</button>
           </div>
           <div className="footer-note"><LockKeyhole size={12} /> No real computer actions are enabled in this preview.</div>
+          )}
         </div>
       </section>
     </main>
