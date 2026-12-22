@@ -28,3 +28,17 @@ def test_java_reference_tests_have_a_runnable_checking_entry_point():
     assert "Solution.solve(" in tests
     assert "throw new AssertionError" in tests
     assert "assert " not in tests
+
+
+def test_reverse_string_variations_use_reversed_digit_order():
+    rows = generate_records()
+    for language in ("Python", "JavaScript", "Java"):
+        for variant in (1, 10, 11, 100):
+            row = next(
+                item for item in rows
+                if item["language"] == language
+                and item["topic"] == "reverse"
+                and item["variant"] == variant
+            )
+            expected = f"{variant - 1}"[::-1] + "elpmas"
+            assert expected in row["text"]
