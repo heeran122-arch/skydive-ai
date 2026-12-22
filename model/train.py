@@ -37,8 +37,8 @@ def read_training_text(path: Path) -> str:
 
 
 def main() -> None:
-    parser = argparse.ArgumentParser(description="Train Skydive AI from random initialization.")
-    parser.add_argument("--data", type=Path, default=Path("data/train.jsonl"))
+    parser = argparse.ArgumentParser(description="Train Skydive AI from random initialization on a local coding corpus.")
+    parser.add_argument("--data", type=Path, default=Path("data/coding_seed.jsonl"))
     parser.add_argument("--output", type=Path, default=Path("checkpoints/skydive.pt"))
     parser.add_argument("--steps", type=int, default=1000)
     parser.add_argument("--batch-size", type=int, default=16)
