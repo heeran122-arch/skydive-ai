@@ -57,7 +57,9 @@ python -m pip install pytest
 ## 5. Check and train
 
 ```bash
-python -m compileall -q model tests
+python -m compileall -q model tests tools
+python data/generate_coding_dataset.py
+python -m tools.validate_dataset
 python -m model.prepare_dataset
 python -m pytest
 python -m model.train --device auto
