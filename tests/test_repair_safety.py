@@ -4,7 +4,7 @@ from tools.repair import changed_paths, validate_patch_paths, reject_symlink_com
 
 
 def test_changed_paths_reads_unified_diff():
-    patch = "--- a/model/a.py\n+++ b/model/a.py\n@@ -1 +1 @@\n-a\n+b\n"
+    patch = "diff --git a/model/a.py b/model/a.py\nindex 1111111..2222222 100644\n--- a/model/a.py\n+++ b/model/a.py\n@@ -1 +1 @@\n-a\n+b\n"
     assert changed_paths(patch) == ["model/a.py"]
 
 
@@ -22,9 +22,9 @@ def test_rejects_ci_and_sandbox_protection_changes():
 
 def test_rejects_file_deletions_and_renames():
     with pytest.raises(ValueError, match="deletions"):
-        changed_paths("--- a/old.py\n+++ /dev/null\n")
+        changed_paths("diff --git a/old.py b/old.py\ndeleted file mode 100644\n--- a/old.py\n+++ /dev/null\n")
     with pytest.raises(ValueError, match="renames"):
-        changed_paths("--- a/old.py\n+++ b/new.py\n")
+        changed_paths("diff --git a/old.py b/new.py\nrename from old.py\nrename to new.py\n--- a/old.py\n+++ b/new.py\n")
 
 
 def test_rejects_environment_files_even_in_nested_directories():
