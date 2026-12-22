@@ -57,6 +57,12 @@ def encode_file(path: Path, tokenizer: ByteTokenizer, context: int) -> torch.Ten
 
 
 def evaluate(model, encoded: torch.Tensor, context: int, batch_size: int, batches: int, device: torch.device) -> float:
+    if encoded.ndim != 1:
+        raise ValueError("Validation tokens must be a one-dimensional tensor.")
+    if context < 1 or batch_size < 1 or batches < 1:
+        raise ValueError("Validation context, batch size, and batch count must be positive.")
+    if len(encoded) <= context + 1:
+        raise ValueError("Validation tokens must contain at least context + 2 tokens.")
     was_training = model.training
     model.eval()
     losses = []
