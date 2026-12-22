@@ -51,3 +51,15 @@ def test_repair_copy_excludes_secrets_and_local_state():
     ignored = _ignore_repair_files("/project", names)
     assert set(names[:-1]) <= ignored
     assert "README.md" not in ignored
+
+
+def test_hunk_lines_that_look_like_file_headers_are_not_reparsed():
+    patch = (
+        "diff --git a/example.txt b/example.txt\\n"
+        "--- a/example.txt\\n"
+        "+++ b/example.txt\\n"
+        "@@ -1,2 +1,2 @@\\n"
+        "--- this is a removed text line\\n"
+        "+++ this is an added text line\\n"
+    )
+    assert changed_paths(patch) == ["example.txt"]
