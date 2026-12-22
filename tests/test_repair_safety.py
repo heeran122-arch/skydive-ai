@@ -1,6 +1,6 @@
 import pytest
 
-from tools.repair import changed_paths, validate_patch_paths, reject_symlink_components
+from tools.repair import changed_paths, validate_patch_paths, reject_symlink_components, _ignore_repair_files
 
 
 def test_changed_paths_reads_unified_diff():
@@ -41,3 +41,13 @@ def test_rejects_symlinked_path_components(tmp_path):
     (root / "linked").symlink_to(outside, target_is_directory=True)
     with pytest.raises(ValueError, match="symbolic link"):
         reject_symlink_components(root, "linked/secret.txt")
+
+
+def test_repair_copy_excludes_secrets_and_local_state():
+    names = [
+        ".env", ".env.production", "id_rsa", "client.pem", "private.key",
+        ".ssh", ".aws", "node_modules", "checkpoints", "README.md",
+    ]
+    ignored = _ignore_repair_files("/project", names)
+    assert set(names[:-1]) <= ignored
+    assert "README.md" not in ignored
