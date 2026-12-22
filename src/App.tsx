@@ -81,7 +81,7 @@ export default function App() {
             <div className="workspace-page">
               <div className="eyebrow">PHASE 1 · MODEL DEVELOPMENT</div>
               <h1>Training <span>workspace</span></h1>
-              <p className="workspace-intro">The local model is still randomly initialized. Dataset structure has been checked, but training has not been run yet.</p>
+              <p className="workspace-intro">The local model is still randomly initialized until you run training on your computer. Dataset splitting and held-out validation are now part of the pipeline.</p>
               <div className="metric-grid">
                 <div className="metric-card"><Database size={18}/><strong>3,000</strong><small>Dataset rows</small></div>
                 <div className="metric-card"><Code2 size={18}/><strong>3</strong><small>Languages</small></div>
@@ -92,12 +92,15 @@ export default function App() {
                 <div className="language-row"><span>Python</span><strong>1,000 examples</strong></div>
                 <div className="language-row"><span>JavaScript</span><strong>1,000 examples</strong></div>
                 <div className="language-row"><span>Java</span><strong>1,000 examples</strong></div>
+                <div className="language-row"><span>Train / validation / test</span><strong>2,400 / 300 / 300</strong></div>
                 <p className="workspace-hint">All 3,000 JSONL records parsed and include task, reference-solution, and test sections. The examples are parameterized starter exercises, not 3,000 independently authored programs.</p>
               </section>
               <section className="workspace-card">
                 <div className="workspace-card-head"><div><strong>Run training on your computer</strong><small>After installing the dependencies from the laptop setup guide</small></div><span className="workspace-tag">LOCAL ONLY</span></div>
+                <div className="command-line"><code>python -m model.prepare_dataset</code><button onClick={() => { navigator.clipboard?.writeText("python -m model.prepare_dataset"); setNotice("Dataset preparation command copied if clipboard access is available."); }}>Copy</button></div>
                 <div className="command-line"><code>python -m pytest</code><button onClick={() => { navigator.clipboard?.writeText("python -m pytest"); setNotice("Test command copied if clipboard access is available."); }}>Copy</button></div>
                 <div className="command-line"><code>python -m model.train --device auto</code><button onClick={() => { navigator.clipboard?.writeText("python -m model.train --device auto"); setNotice("Training command copied if clipboard access is available."); }}>Copy</button></div>
+                <div className="language-row"><span>Checkpoint selection</span><strong>Best validation loss</strong></div>
                 <div className="command-line"><code>python -m model.generate --prompt "def " --tokens 80</code><button onClick={() => { navigator.clipboard?.writeText('python -m model.generate --prompt "def " --tokens 80'); setNotice("Generation command copied if clipboard access is available."); }}>Copy</button></div>
                 <p className="workspace-hint">A successful run will create a local checkpoint. Training loss alone does not prove coding ability; generated code must pass held-out tests.</p>
               </section>
