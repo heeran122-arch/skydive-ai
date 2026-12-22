@@ -50,18 +50,19 @@ python -m tools.repair --root . --patch repair.patch
 
 See `docs/AUTO_REPAIR_AND_SANDBOX.md`. The repair runner verifies a supplied patch; the model does not yet autonomously generate reliable patches. It does not commit or push changes.
 
-## Train locally
+## Train locally on a laptop
 
-Python 3.10+ is required. Install PyTorch appropriate for your machine from the official PyTorch installation selector, then install this project:
+Training supports Windows, macOS, and Linux with Python 3.10+. CPU is the compatibility baseline; CUDA and Apple MPS are selected automatically when available. No dedicated GPU is required for the tiny starter model. Hardware limits still apply, and this is not a promise that every laptop can train a large model.
+
+Follow [the cross-platform laptop setup guide](docs/LAPTOP_SETUP.md). After installing PyTorch and pytest, run:
 
 ```bash
-python -m pip install -e ".[test]"
 python -m pytest
-python -m model.train --data data/coding_seed.jsonl --steps 100
+python -m model.train --device auto
 python -m model.generate --prompt "Skydive AI:" --tokens 80
 ```
 
-The default training settings are deliberately small for a first smoke test. They do not produce ChatGPT-level ability.
+The default training settings are deliberately small for a compatibility smoke test. They do not produce ChatGPT-level ability.
 
 ## Safety principles
 
