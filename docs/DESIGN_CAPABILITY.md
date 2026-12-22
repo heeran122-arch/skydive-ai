@@ -14,6 +14,20 @@ This writes `data/design_curriculum.jsonl`. Every row is marked
 `synthetic_template: true`. These are repeated practice patterns, not 150
 independently authored professional designs and not a complete training corpus.
 
+## Prepare and train the design-language baseline
+
+After generating the curriculum, create domain-held-out splits:
+
+```bash
+python -m model.prepare_design_dataset
+python -m model.train --data data/design_splits/train.jsonl --validation-data data/design_splits/validation.jsonl --output checkpoints/skydive-design.pt --metrics checkpoints/design_metrics.json --steps 200 --device auto
+```
+
+The test split is deliberately not passed to training. Use it for later evaluation.
+This trains next-token prediction on design briefs and specifications only. It does
+not train image generation or prove that the model can create polished visual work.
+The default tiny model and 150 synthetic examples are only a pipeline experiment.
+
 ## What this does and does not mean
 
 - It creates structured examples that can later be used to train and evaluate
