@@ -16,7 +16,8 @@ This is an honest research baseline, not a capable assistant yet. The included 3
 - `model/network.py`: decoder-only causal Transformer.
 - `model/train.py`: local next-token training with held-out validation and best-checkpoint selection.
 - `model/prepare_dataset.py`: deterministic topic-held-out train/validation/test split preparation.
-- `model/generate.py`: local checkpoint inference.
+- `model/generate.py`: local checkpoint inference with checkpoint validation.
+- `model/sampling.py`: validated temperature, top-k, and nucleus sampling.
 - `model/diagnostics.py`: dataset, parameter, gradient, and finite-loss diagnostics.
 - `docs/SELF_DEBUGGING.md`: the safe diagnose-reproduce-patch-verify workflow.
 - `tools/repair.py`: temporary-copy patch validation, sandboxed tests, and accept-on-pass repair runner.
@@ -28,6 +29,8 @@ This is an honest research baseline, not a capable assistant yet. The included 3
 - `data/coding_seed.jsonl`: original tiny starter seed.
 - `data/CODING_CURRICULUM.md`: coding-language scope and evaluation requirements.
 - `docs/FROM_SCRATCH_MODEL.md`: setup, training, and roadmap.
+- `docs/LOCAL_INFERENCE.md`: inference options and checkpoint requirements.
+- `docs/MODEL_TESTING.md`: model tensor, loss, and gradient test scope.
 - `src/`: desktop interface prototype with training dashboard, interactive coding editor, and vehicle-livery concept workspace.
 - `src-tauri/`: minimal Tauri desktop shell.
 
@@ -98,5 +101,4 @@ The trainer reports train and validation loss and saves the checkpoint with the 
 - [ ] Connect evaluated local inference to the desktop UI.
 - [ ] Expand coding data and validate generated programs across supported languages.
 - [x] Add first interactive coding-editor and livery-concept UI prototypes.
-- [ ] Connect evaluated local inference to the desktop UI.
 - [ ] Add production vehicle UV templates, texture export, and project persistence.
