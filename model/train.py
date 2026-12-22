@@ -52,7 +52,7 @@ def choose_device(requested: str) -> torch.device:
 
 def main() -> None:
     parser = argparse.ArgumentParser(description="Train Skydive AI locally on supported laptop hardware.")
-    parser.add_argument("--data", type=Path, default=Path("data/coding_seed.jsonl"))
+    parser.add_argument("--data", type=Path, default=Path("data/coding_dataset_v1.jsonl"))
     parser.add_argument("--output", type=Path, default=Path("checkpoints/skydive.pt"))
     parser.add_argument("--steps", type=int, default=200)
     parser.add_argument("--batch-size", type=int, default=4)
