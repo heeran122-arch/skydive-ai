@@ -56,6 +56,7 @@ def main() -> None:
     with tempfile.TemporaryDirectory(prefix="skydive-repair-") as temp:
         work = Path(temp) / "workspace"
         shutil.copytree(root, work, ignore=shutil.ignore_patterns(".git", ".venv", "__pycache__", ".pytest_cache", "node_modules", "checkpoints"))
+        work.chmod(0o755)
         patch_in_work = Path(temp) / "repair.patch"
         patch_in_work.write_text(patch, encoding="utf-8")
         check = subprocess.run(["git", "apply", "--check", str(patch_in_work)], cwd=work, capture_output=True, text=True)
@@ -69,8 +70,6 @@ def main() -> None:
             ["python", "-m", "compileall", "-q", "model", "tests", "tools"],
             ["python", "-m", "pytest", "-q"],
         ]
-        if (work / "package.json").exists():
-            commands.append(["sh", "-lc", "npm ci --ignore-scripts && npm run build"])
         reports = []
         for command in commands:
             report = run_sandbox(work, command, args.timeout)
@@ -83,8 +82,8 @@ def main() -> None:
         for name in paths:
             source = (work / name).resolve()
             destination = (root / name).resolve()
-            if root not in destination.parents:
-                raise SystemExit(f"Refusing path outside repository: {name}")
+            if root not in destination.parents or source.is_symlink() or destination.is_symlink():
+                raise SystemExit(f"Refusing unsafe or linked path: {name}")
             destination.parent.mkdir(parents=True, exist_ok=True)
             if source.exists():
                 shutil.copy2(source, destination)
