@@ -44,6 +44,10 @@ jobs:
           python -m pip install torch pytest
       - name: Check Python syntax
         run: python -m compileall -q model tests
+      - name: Regenerate deterministic coding curriculum
+        run: python data/generate_coding_dataset.py
+      - name: Validate generated curriculum
+        run: python -m tools.validate_dataset
       - name: Prepare topic-held-out dataset splits
         run: python -m model.prepare_dataset
       - name: Test tokenizer, Transformer, and training pipeline
