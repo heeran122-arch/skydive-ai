@@ -50,7 +50,7 @@ export default function App() {
         <button className="side-item" onClick={() => setPage("design")}><Palette size={16} /> Design studio</button>
         <button className={`side-item ${page === "settings" ? "active" : ""}`} onClick={() => setPage("settings")}><ShieldCheck size={16} /> Settings & safety</button>
         <div className="sidebar-bottom">
-          <div className="connection"><span className="status-dot" /> Prototype ready</div>
+          <div className="connection"><span className="status-dot" /> Local preview</div>
           <div className="profile"><div className="avatar">S</div><div><strong>Skydive workspace</strong><small>Local preview</small></div><ChevronDown size={15} /></div>
         </div>
       </aside>
@@ -58,7 +58,7 @@ export default function App() {
       <section className="main-panel">
         <header className="topbar">
           <div className="mode"><span className="mode-dot" /> {page === "training" ? "Training" : page === "design" ? "Design studio" : page === "coding" ? "Coding workspace" : page === "livery" ? "Livery lab" : page === "settings" ? "Settings & safety" : "Assistant"} <ChevronDown size={14} /></div>
-          <div className="top-actions"><span className="demo-pill"><span /> LOCAL MODEL</span><button className="icon-button" aria-label="Help" onClick={() => setNotice("Skydive is currently a UI prototype. It does not capture your screen or control your computer.")}><CircleHelp size={18} /></button></div>
+          <div className="top-actions"><span className="demo-pill"><span /> MODEL OFFLINE</span><button className="icon-button" aria-label="Help" onClick={() => setNotice("Skydive is currently a UI prototype. It does not capture your screen or control your computer.")}><CircleHelp size={18} /></button></div>
         </header>
 
         <div className={`content ${page === "settings" ? "settings-content" : ""}`}>
