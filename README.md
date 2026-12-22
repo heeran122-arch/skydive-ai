@@ -4,7 +4,7 @@ Skydive AI is a user-controlled desktop assistant for Windows and macOS.
 
 ## Project status
 
-**Early prototype.** The repository now contains a React/TypeScript interface, a minimal Tauri 2 desktop shell, and an initial approval-policy module with tests. It does not yet connect to an AI model, capture the screen, or control the computer. The approval module is a prototype, not yet a native security boundary.
+**Early prototype.** The repository contains a React/TypeScript interface, a minimal Tauri 2 desktop shell, an initial approval-policy module, and native commands that save or remove an OpenRouter key using the operating system credential vault. The app does not yet call an AI model, capture the screen, or control the computer. The approval module is a prototype, not yet a native security boundary.
 
 ## Architecture
 
@@ -63,7 +63,7 @@ Windows and macOS packages must be built and tested on their respective platform
 
 ## Secrets
 
-Never commit API keys. The planned desktop build should store provider credentials in the operating system's secure credential store. Never put secrets in frontend variables, browser bundles, logs, screenshots, or source control.
+Never commit API keys. In the Tauri desktop app, the OpenRouter key is passed to a Rust command and stored with the OS credential manager through the `keyring` crate. The key is not returned to the frontend. The browser preview cannot save credentials. Saving a key is not the same as connecting to OpenRouter; provider requests are not implemented yet. Never put secrets in frontend variables, browser bundles, logs, screenshots, or source control.
 
 ## Current milestones
 
@@ -73,7 +73,8 @@ Never commit API keys. The planned desktop build should store provider credentia
 - [x] Minimal Tauri 2 desktop shell scaffold
 - [x] GitHub Actions frontend test/build workflow
 - [ ] Run and verify CI successfully
-- [ ] Add secure credential storage and OpenRouter connectivity
+- [x] Add initial OS credential-vault save/check/delete commands for the OpenRouter key
+- [ ] Implement and test OpenRouter model requests using the stored key
 - [ ] Add permission-gated, read-only screen understanding
 - [ ] Add a narrowly scoped action executor with native approval enforcement
 - [ ] Package, sign, and test Windows and macOS builds
