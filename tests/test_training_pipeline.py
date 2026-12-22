@@ -69,3 +69,20 @@ def test_evaluation_preserves_eval_mode():
         device=torch.device("cpu"),
     )
     assert model.training is False
+
+
+def test_evaluation_rejects_too_short_validation_data():
+    model = SkydiveLanguageModel(
+        ModelConfig(context_length=8, width=16, layers=1, heads=2, dropout=0.0)
+    )
+    with torch.no_grad():
+        tokens = torch.randint(0, 256, (9,), dtype=torch.long)
+    try:
+        evaluate(
+            model, tokens, context=8, batch_size=1, batches=1,
+            device=torch.device("cpu"),
+        )
+    except ValueError as exc:
+        assert "context + 2" in str(exc)
+    else:
+        raise AssertionError("Expected short validation input to be rejected")
