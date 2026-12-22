@@ -2,7 +2,7 @@ import { useState } from "react";
 import {
   Activity, ArrowUp, Check, ChevronDown, CircleHelp,
   Eye, LockKeyhole, Monitor, Paperclip, Pause, ShieldCheck,
-  Sparkles, Square, X, BrainCircuit, Code2, Palette, Database, Cpu, Terminal, Layers
+  Sparkles, Square, X, BrainCircuit, Code2, Palette, Database, Cpu, Terminal, Layers, FileCode, CarFront, FolderKanban
 } from "lucide-react";
 
 type Approval = {
@@ -19,10 +19,15 @@ const demoApproval: Approval = {
 
 export default function App() {
   const [message, setMessage] = useState("");
-  const [page, setPage] = useState<"assistant" | "settings" | "training" | "design">("assistant");
+  const [page, setPage] = useState<"assistant" | "settings" | "training" | "design" | "coding" | "livery">("assistant");
   const [approval, setApproval] = useState<Approval | null>(null);
   const [notice, setNotice] = useState("Skydive local model foundation is being prepared. No external AI provider is connected.");
   const [sending, setSending] = useState(false);
+  const [codeLanguage, setCodeLanguage] = useState("Python");
+  const [codeDraft, setCodeDraft] = useState("def greet(name):\n    return f\"Hello, {name}!\"\n\nprint(greet(\"Skydive\"))");
+  const [primaryColor, setPrimaryColor] = useState("#152b52");
+  const [accentColor, setAccentColor] = useState("#e8edf5");
+  const [vehicleText, setVehicleText] = useState("STATE PATROL");
   async function sendMessage() {
     const prompt = message.trim();
     if (!prompt || sending) return;
@@ -97,22 +102,58 @@ export default function App() {
                 <p className="workspace-hint">A successful run will create a local checkpoint. Training loss alone does not prove coding ability; generated code must pass held-out tests.</p>
               </section>
             </div>
+          ) : page === "coding" ? (
+            <div className="workspace-page">
+              <div className="eyebrow">BUILD · CODE WORKSPACE</div>
+              <h1>Code <span>workspace</span></h1>
+              <p className="workspace-intro">A focused place to draft code. The editor is interactive; execution and AI-generated fixes remain disabled until the local model and sandbox are connected.</p>
+              <section className="editor-shell">
+                <div className="editor-toolbar"><div className="editor-file"><FileCode size={15}/> main.{codeLanguage === "Python" ? "py" : codeLanguage === "JavaScript" ? "js" : "java"}</div><select value={codeLanguage} onChange={e => setCodeLanguage(e.target.value)}><option>Python</option><option>JavaScript</option><option>Java</option></select></div>
+                <textarea className="code-editor" spellCheck={false} value={codeDraft} onChange={e => setCodeDraft(e.target.value)} aria-label="Code editor"/>
+                <div className="editor-footer"><span><span className="status-dot"/> Draft stored in this session</span><button onClick={() => { navigator.clipboard?.writeText(codeDraft); setNotice("Code copied if clipboard access is available."); }}>Copy code</button></div>
+              </section>
+              <section className="workspace-card"><div className="workspace-card-head"><div><strong>Build & test status</strong><small>Execution is deliberately locked until sandbox integration is verified.</small></div><span className="workspace-tag">NOT CONNECTED</span></div><div className="language-row"><span>Editor</span><strong>Interactive</strong></div><div className="language-row"><span>Local model</span><strong>Not trained</strong></div><div className="language-row"><span>Docker sandbox</span><strong>Not connected to UI</strong></div><p className="workspace-hint">Never run generated code directly on your computer. The future Run action must use the isolated Docker runner and show you the results.</p></section>
+            </div>
+          ) : page === "livery" ? (
+            <div className="workspace-page">
+              <div className="eyebrow">CREATE · VEHICLE GRAPHICS</div>
+              <h1>Livery <span>lab</span></h1>
+              <p className="workspace-intro">Explore a basic patrol-vehicle color concept. This is a live visual mockup, not a finished UV-mapped vehicle texture or ER:LC-ready export.</p>
+              <div className="livery-layout">
+                <section className="livery-preview">
+                  <div className="preview-topline"><span>VEHICLE CONCEPT</span><span>LIVE PREVIEW</span></div>
+                  <svg viewBox="0 0 720 300" role="img" aria-label="Side view concept of a patrol sedan with editable colors">
+                    <ellipse cx="360" cy="248" rx="290" ry="18" fill="#050914" opacity=".75"/>
+                    <path d="M92 206 L115 160 Q130 137 185 127 L250 83 Q278 65 342 65 L475 65 Q514 68 548 112 L594 145 Q627 151 646 184 L652 215 L620 231 L104 231 Z" fill={primaryColor} stroke="#a9b9d9" strokeWidth="4"/>
+                    <path d="M265 88 Q284 75 342 75 L390 75 L390 135 L210 135 Z M402 75 L471 75 Q500 78 528 119 L402 135 Z" fill="#9fb4d2" opacity=".8" stroke="#dce7f8" strokeWidth="3"/>
+                    <path d="M112 177 L635 177 L646 208 L105 208 Z" fill={accentColor}/>
+                    <path d="M113 184 L642 184" stroke={primaryColor} strokeWidth="8"/>
+                    <rect x="320" y="51" width="92" height="13" rx="6" fill="#e7edf7"/><rect x="332" y="43" width="30" height="8" rx="3" fill="#e65a5a"/><rect x="370" y="43" width="30" height="8" rx="3" fill="#568cff"/>
+                    <circle cx="218" cy="226" r="43" fill="#111827" stroke="#8996ad" strokeWidth="7"/><circle cx="218" cy="226" r="17" fill="#9aa7bc"/>
+                    <circle cx="536" cy="226" r="43" fill="#111827" stroke="#8996ad" strokeWidth="7"/><circle cx="536" cy="226" r="17" fill="#9aa7bc"/>
+                    <text x="365" y="173" textAnchor="middle" fill={primaryColor} fontSize="23" fontWeight="800" letterSpacing="3">{vehicleText.toUpperCase().slice(0,18)}</text>
+                    <text x="365" y="198" textAnchor="middle" fill={primaryColor} fontSize="10" fontWeight="700" letterSpacing="4">EMERGENCY SERVICES</text>
+                  </svg>
+                  <div className="preview-caption">Generic sedan silhouette · concept only</div>
+                </section>
+                <section className="workspace-card livery-controls"><strong>Design controls</strong><label className="settings-label">Primary body color</label><input type="color" value={primaryColor} onChange={e => setPrimaryColor(e.target.value)}/><label className="settings-label">Stripe color</label><input type="color" value={accentColor} onChange={e => setAccentColor(e.target.value)}/><label className="settings-label">Door text</label><input className="settings-input" value={vehicleText} maxLength={18} onChange={e => setVehicleText(e.target.value)} placeholder="Agency name"/><button className="connect-button active-connect" onClick={() => { setPrimaryColor("#152b52"); setAccentColor("#e8edf5"); setVehicleText("STATE PATROL"); }}>Reset concept</button><p className="workspace-hint">Next production step: create accurate vehicle templates, UV layouts, decals, and export formats with rights-cleared assets.</p></section>
+              </div>
+            </div>
           ) : page === "design" ? (
             <div className="workspace-page">
               <div className="eyebrow">PHASE 2 · PRODUCT DESIGN</div>
               <h1>Design <span>studio</span></h1>
-              <p className="workspace-intro">The visual system for Skydive AI. These are the first product areas we're designing, before wiring them to real model capabilities.</p>
-              <div className="design-hero"><div className="design-orb"><Sparkles size={28}/></div><div><span className="workspace-tag good">VISUAL DIRECTION</span><h2>One workspace.<br/><span>Many capabilities.</span></h2><p>Dark graphite surfaces, electric blue accents, clear status, and controls that stay understandable.</p></div></div>
+              <p className="workspace-intro">The first Skydive product map. Open a workspace to explore its current interface and see clearly which capabilities still need implementation.</p>
+              <div className="design-hero"><div className="design-orb"><Sparkles size={28}/></div><div><span className="workspace-tag good">DESIGN SYSTEM</span><h2>One workspace.<br/><span>Many capabilities.</span></h2><p>Dark graphite surfaces, electric blue accents, clear status, and controls that stay understandable.</p></div></div>
               <div className="design-grid">
-                <div className="design-tile"><div className="design-tile-icon"><BrainCircuit size={20}/></div><strong>AI assistant</strong><small>Chat, conversation history, model status, and saved work.</small><span>PLANNED</span></div>
-                <div className="design-tile"><div className="design-tile-icon"><Code2 size={20}/></div><strong>Coding workspace</strong><small>Editor, file tree, terminal, tests, and repair review.</small><span>PLANNED</span></div>
-                <div className="design-tile"><div className="design-tile-icon"><Palette size={20}/></div><strong>Design studio</strong><small>Livery concepts, graphics, assets, and export controls.</small><span>PLANNED</span></div>
-                <div className="design-tile"><div className="design-tile-icon"><Layers size={20}/></div><strong>Project center</strong><small>Organize apps, Discord bots, websites, and code projects.</small><span>PLANNED</span></div>
-                <div className="design-tile"><div className="design-tile-icon"><Terminal size={20}/></div><strong>Build & test</strong><small>Sandbox runs, logs, regression results, and patch approvals.</small><span>PLANNED</span></div>
-                <div className="design-tile"><div className="design-tile-icon"><ShieldCheck size={20}/></div><strong>Control center</strong><small>Permissions, approvals, privacy, and emergency stop.</small><span>PLANNED</span></div>
+                <button className="design-tile" onClick={() => setPage("assistant")}><div className="design-tile-icon"><BrainCircuit size={20}/></div><strong>AI assistant</strong><small>Chat surface, model status, and conversation entry point.</small><span>OPEN WORKSPACE ↗</span></button>
+                <button className="design-tile" onClick={() => setPage("coding")}><div className="design-tile-icon"><Code2 size={20}/></div><strong>Coding workspace</strong><small>Interactive code editor and build/test status.</small><span>OPEN WORKSPACE ↗</span></button>
+                <button className="design-tile" onClick={() => setPage("livery")}><div className="design-tile-icon"><Palette size={20}/></div><strong>Livery design lab</strong><small>Editable vehicle concept colors and agency lettering.</small><span>OPEN WORKSPACE ↗</span></button>
+                <div className="design-tile"><div className="design-tile-icon"><FolderKanban size={20}/></div><strong>Project center</strong><small>Project organization and saved files.</small><span>DESIGN SPEC READY · NOT BUILT</span></div>
+                <div className="design-tile"><div className="design-tile-icon"><Terminal size={20}/></div><strong>Build & test</strong><small>Sandbox runs, logs, regression results, and patch review.</small><span>DESIGN SPEC READY · NOT CONNECTED</span></div>
+                <button className="design-tile" onClick={() => setPage("settings")}><div className="design-tile-icon"><ShieldCheck size={20}/></div><strong>Control center</strong><small>Permissions, approvals, privacy, and safety controls.</small><span>OPEN SETTINGS ↗</span></button>
               </div>
-            </div>
-          ) : (
+            </div>          ) : (
           <>
           <div className="welcome">
             <div className="welcome-icon"><Sparkles size={24} /></div>
