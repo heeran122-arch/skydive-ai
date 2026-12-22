@@ -9,7 +9,7 @@ As of 2026-12-21, pushes to `main` create Actions runs that finish immediately w
 - `path: BuildFailed`
 - `jobs: []`
 
-The latest observed run is [50959430916](https://github.com/heeran122-arch/skydive-ai/actions/runs/50959430916), for commit `acaa879a1e47b68358628f7c654262dfb733000d`. GitHub reports workflow ID `463322068`; the jobs endpoint returns an empty list.
+The latest observed run is [50961045080](https://github.com/heeran122-arch/skydive-ai/actions/runs/50961045080), for commit `01ab04fa5b464d3b94e017dcd297347b05770f6b`. GitHub reports workflow ID `463322068`; the jobs endpoint returns an empty list. New commits after the code audit continue to produce the same pre-job failure.
 
 The same pre-job failure occurred for both the original CI workflow and the separate bootstrap workflow. No checkout, runner, Python, Node, or project test step starts.
 
