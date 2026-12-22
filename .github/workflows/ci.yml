@@ -36,5 +36,12 @@ jobs:
           python -m pip install torch pytest
       - name: Check Python syntax
         run: python -m compileall -q model tests
-      - name: Test tokenizer and Transformer
+      - name: Prepare topic-held-out dataset splits
+        run: python -m model.prepare_dataset
+      - name: Test tokenizer, Transformer, and training pipeline
         run: python -m pytest
+      - name: Run tiny training smoke test
+        run: >-
+          python -m model.train --steps 2 --eval-interval 1 --eval-batches 1
+          --batch-size 1 --context 32 --width 16 --layers 1 --heads 2
+          --output /tmp/skydive-ci.pt --metrics /tmp/skydive-ci-metrics.json
