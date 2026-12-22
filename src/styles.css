@@ -50,3 +50,8 @@ button{cursor:pointer}
 
 .remove-key-button{display:block;margin:10px auto 0;border:0;background:transparent;color:#e6a9a9;font-size:10px;padding:7px}
 .credential-error{color:#f0a6a6;font-size:10px;line-height:1.5;margin:10px 0 0}
+
+.notice{white-space:pre-wrap;overflow-wrap:anywhere;max-height:320px;overflow:auto}
+.send-button:disabled{opacity:.5;cursor:not-allowed}
+.send-spinner{width:14px;height:14px;border:2px solid #273453;border-top-color:#10172b;border-radius:50%;animation:sendspin .8s linear infinite}
+@keyframes sendspin{to{transform:rotate(360deg)}}
