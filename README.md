@@ -18,11 +18,37 @@ This is an honest research baseline, not a capable assistant yet. The included s
 - `model/generate.py`: local checkpoint inference.
 - `model/diagnostics.py`: dataset, parameter, gradient, and finite-loss diagnostics.
 - `docs/SELF_DEBUGGING.md`: the safe diagnose-reproduce-patch-verify workflow.
+- `tools/repair.py`: temporary-copy patch validation, sandboxed tests, and accept-on-pass repair runner.
+- `tools/sandbox.py`: Docker-only isolated command runner with no-network and resource limits.
+- `Dockerfile.sandbox`: local image containing common language toolchains.
+- `docs/AUTO_REPAIR_AND_SANDBOX.md`: setup and usage instructions.
 - `data/coding_seed.jsonl`: tiny multi-language coding curriculum seed, not a real training corpus.
 - `data/CODING_CURRICULUM.md`: coding-language scope and evaluation requirements.
 - `docs/FROM_SCRATCH_MODEL.md`: setup, training, and roadmap.
 - `src/`: desktop interface prototype.
 - `src-tauri/`: minimal Tauri desktop shell.
+
+## Sandboxed code checks and automatic repair
+
+Build the isolated toolchain image once (Docker required):
+
+```bash
+docker build -f Dockerfile.sandbox -t skydive-ai-sandbox:local .
+```
+
+Run tests without executing project code directly on the host:
+
+```bash
+python -m tools.sandbox --workspace . -- python -m pytest -q
+```
+
+Test a proposed unified-diff repair in a temporary copy. The patch is copied back only if all checks pass:
+
+```bash
+python -m tools.repair --root . --patch repair.patch
+```
+
+See `docs/AUTO_REPAIR_AND_SANDBOX.md`. The repair runner verifies a supplied patch; the model does not yet autonomously generate reliable patches. It does not commit or push changes.
 
 ## Train locally
 
@@ -57,7 +83,11 @@ The default training settings are deliberately small for a first smoke test. The
 - [ ] Run tests on a development machine with PyTorch installed.
 - [ ] Build and evaluate a substantial licensed training corpus.
 - [ ] Train, validate, and benchmark the local model.
-- [ ] Build a sandboxed code-debugging runner with per-language toolchain detection.
+- [x] Add Docker-only sandbox execution with network disabled and resource limits.
+- [x] Add automatic patch validation, temporary-copy repair, and accept-on-regression-pass workflow.
+- [x] Add repair-runner safety tests.
+- [ ] Connect model-generated repair proposals to the repair runner.
+- [ ] Add language-specific compile/test profiles for every supported language.
 - [ ] Connect evaluated local inference to the desktop UI.
 - [ ] Expand coding data and validate generated programs across supported languages.
 - [ ] Add specialized tools for coding, livery design, research, and approved computer tasks.
