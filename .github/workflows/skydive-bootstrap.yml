@@ -1,0 +1,71 @@
+name: Skydive Bootstrap Check
+
+on:
+  push:
+    branches: [main]
+  workflow_dispatch:
+
+permissions:
+  contents: read
+
+concurrency:
+  group: skydive-bootstrap-${{ github.ref }}
+  cancel-in-progress: true
+
+jobs:
+  bootstrap:
+    name: Verify repository bootstrap
+    runs-on: ubuntu-latest
+    timeout-minutes: 10
+    steps:
+      - name: Check out repository
+        uses: actions/checkout@v4
+
+      - name: Set up Python
+        uses: actions/setup-python@v5
+        with:
+          python-version: "3.11"
+
+      - name: Compile Python source
+        run: python -m compileall -q model tests
+
+      - name: Validate coding dataset records
+        run: |
+          python - <<'PY'
+          import json
+          from pathlib import Path
+
+          path = Path("data/coding_dataset_v2.jsonl")
+          if not path.is_file():
+              raise SystemExit(f"Missing dataset: {path}")
+
+          count = 0
+          languages = {"Python": 0, "JavaScript": 0, "Java": 0}
+          required = {"language", "task", "solution", "tests"}
+
+          with path.open(encoding="utf-8") as stream:
+              for line_number, line in enumerate(stream, 1):
+                  if not line.strip():
+                      continue
+                  try:
+                      record = json.loads(line)
+                  except json.JSONDecodeError as exc:
+                      raise SystemExit(f"Invalid JSON on line {line_number}: {exc}")
+                  missing = required - record.keys()
+                  if missing:
+                      raise SystemExit(
+                          f"Line {line_number} is missing fields: {sorted(missing)}"
+                      )
+                  language = record["language"]
+                  if language not in languages:
+                      raise SystemExit(
+                          f"Unexpected language on line {line_number}: {language}"
+                      )
+                  languages[language] += 1
+                  count += 1
+
+          if count == 0:
+              raise SystemExit("Dataset contains no records")
+
+          print(f"Validated {count} records: {languages}")
+          PY
