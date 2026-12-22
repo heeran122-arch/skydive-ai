@@ -15,6 +15,7 @@ This is an honest research baseline, not a capable assistant yet. The included 3
 - `model/tokenizer.py`: fixed UTF-8 byte tokenizer.
 - `model/network.py`: decoder-only causal Transformer.
 - `model/train.py`: local next-token training from random initialization.
+- `model/prepare_dataset.py`: deterministic topic-held-out train/validation/test split preparation.
 - `model/generate.py`: local checkpoint inference.
 - `model/diagnostics.py`: dataset, parameter, gradient, and finite-loss diagnostics.
 - `docs/SELF_DEBUGGING.md`: the safe diagnose-reproduce-patch-verify workflow.
@@ -58,6 +59,7 @@ Follow [the cross-platform laptop setup guide](docs/LAPTOP_SETUP.md). After inst
 
 ```bash
 python -m pytest
+python -m model.prepare_dataset
 python -m model.train --device auto
 python -m model.generate --prompt "Skydive AI:" --tokens 80
 ```
