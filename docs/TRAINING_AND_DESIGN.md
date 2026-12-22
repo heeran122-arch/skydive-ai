@@ -1,34 +1,40 @@
 # Training and design runbook
 
-Skydive's training and product-design work can proceed in parallel, but the model must be trained on a local development computer.
+## Phase 1: local model training pipeline
 
-## Dataset status
+The starter dataset contains 3,000 JSONL records: 1,000 each for Python, JavaScript, and Java. They are parameterized variations across ten task templates per language, not 3,000 independently authored programs or a production-grade corpus.
 
-`data/coding_dataset_v2.jsonl` contains 3,000 JSONL records: 1,000 each for Python, JavaScript, and Java. They are parameterized variations across ten task templates per language. They are a starter curriculum, not a large or diverse production-grade corpus.
+The dataset was structurally inspected: all 3,000 records parse and have task, reference-solution, and test sections. This does not prove every reference solution or assertion is correct.
 
-The dataset was structurally inspected: 3,000 records parsed, language counts matched the target, and each record contained task, reference-solution, and test sections. This is a structural check only. It does not prove that every reference solution or assertion is correct.
+### Prepare, test, and train
 
-## Prepare and train locally
-
-Follow `docs/LAPTOP_SETUP.md` first, then run from the repository root:
+Follow `docs/LAPTOP_SETUP.md`, then run these commands from the repository root:
 
 ```bash
-python -m pytest
 python -m model.prepare_dataset
+python -m pytest
 python -m model.train --device auto
 python -m model.generate --prompt "def " --tokens 80
 ```
 
-The preparation step holds out complete topic templates for validation and testing to reduce direct template leakage. Training defaults to `data/splits/train.jsonl`. The current trainer does not yet calculate validation loss or score generated code against the held-out test split. Do not treat a saved checkpoint or falling training loss as proof of coding competence.
+The splitter holds out complete task topics, rather than randomly splitting near-identical parameter variations. With the current corpus it creates 2,400 training rows, 300 validation rows, and 300 test rows.
 
-## What comes next for evaluation
+The trainer evaluates held-out validation loss at a configurable interval and saves the checkpoint with the best validation loss. It writes `checkpoints/training_metrics.json` with the loss history. Validation loss is not a code-correctness score; the held-out test split still needs a language-specific compile/run harness.
 
-1. Add a proper validation loop and checkpoint selection.
-2. Build isolated per-language compile/run harnesses for held-out tasks.
-3. Score correctness, syntax, runtime behavior, and regression results.
-4. Expand the curriculum with reviewed, diverse, legally usable examples.
-5. Only enable coding features in the desktop UI after measured evaluation.
+### Training limitations
 
-## Design work in parallel
+- The byte-level tokenizer and small decoder-only Transformer are a research baseline initialized from random weights.
+- The synthetic dataset is small and repetitive. It cannot make this model a ChatGPT-level assistant or a reliable multi-language coding model.
+- The training command runs on the user's computer. A GitHub commit does not train model weights.
+- A real coding evaluation must compile or execute held-out tasks in an isolated sandbox, compare outputs to expected behavior, and report per-language pass rates.
+- Do not enable AI-generated code execution on the host machine. Use the Docker sandbox and explicit review/approval gates.
 
-The desktop prototype now includes Training and Design Studio navigation. The Training view reports repository dataset status and local commands. The Design Studio view is an initial product map for assistant, coding, graphics/livery design, project center, build/test, and safety controls. These screens are informational prototypes, not connected to a trained model or functional editors yet.
+## Phase 2: product interface design
+
+The desktop prototype includes an assistant landing page, training dashboard, settings and safety page, interactive coding editor, product design map, and an interactive vehicle-livery concept panel. The editor supports drafting and copying text. The livery concept supports live color and lettering changes.
+
+These screens are front-end prototypes. The local model is not wired into chat, the editor does not execute code, the livery preview is not a UV-mapped game asset, and the sandbox is not yet connected to the interface. Those integrations require separate implementation and verification.
+
+## Automated checks
+
+GitHub Actions builds the React/TypeScript frontend, prepares dataset splits, runs Python tests, and performs a tiny training smoke test. A green workflow confirms those checks only; it does not establish model capability or production readiness.
