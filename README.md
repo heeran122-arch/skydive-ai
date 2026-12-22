@@ -4,7 +4,7 @@ Skydive AI is a user-controlled desktop assistant for Windows and macOS.
 
 ## Project status
 
-**Early prototype.** The repository contains a React/TypeScript interface, a minimal Tauri 2 desktop shell, an initial approval-policy module, and native commands that save or remove an OpenRouter key using the operating system credential vault. The app does not yet call an AI model, capture the screen, or control the computer. The approval module is a prototype, not yet a native security boundary.
+**Early prototype.** The repository contains a React/TypeScript interface, a minimal Tauri 2 desktop shell, an initial approval-policy module, and native commands that save or remove an OpenRouter key using the operating system credential vault. The desktop app now has an initial OpenRouter chat request path. It retrieves the API key from the OS credential vault in Rust and sends Chat Completions requests from the native layer. The model is set to `openrouter/free`. The app still does not capture the screen or control the computer, and the AI path has not yet been verified by a successful Windows/macOS build and live request. The approval module is a prototype, not yet a native security boundary.
 
 ## Architecture
 
@@ -74,7 +74,8 @@ Never commit API keys. In the Tauri desktop app, the OpenRouter key is passed to
 - [x] GitHub Actions frontend test/build workflow
 - [ ] Run and verify CI successfully
 - [x] Add initial OS credential-vault save/check/delete commands for the OpenRouter key
-- [ ] Implement and test OpenRouter model requests using the stored key
+- [x] Add a native OpenRouter Chat Completions request using the stored key
+- [ ] Verify a live OpenRouter response in a built Windows/macOS desktop app
 - [ ] Add permission-gated, read-only screen understanding
 - [ ] Add a narrowly scoped action executor with native approval enforcement
 - [ ] Package, sign, and test Windows and macOS builds
