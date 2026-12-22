@@ -16,7 +16,8 @@ This is an honest research baseline, not a capable assistant yet. The included s
 - `model/network.py`: decoder-only causal Transformer.
 - `model/train.py`: local next-token training from random initialization.
 - `model/generate.py`: local checkpoint inference.
-- `data/train.jsonl`: tiny smoke-test dataset, not a real training corpus.
+- `data/coding_seed.jsonl`: tiny multi-language coding curriculum seed, not a real training corpus.
+- `data/CODING_CURRICULUM.md`: coding-language scope and evaluation requirements.
 - `docs/FROM_SCRATCH_MODEL.md`: setup, training, and roadmap.
 - `src/`: desktop interface prototype.
 - `src-tauri/`: minimal Tauri desktop shell.
@@ -28,7 +29,7 @@ Python 3.10+ is required. Install PyTorch appropriate for your machine from the 
 ```bash
 python -m pip install -e ".[test]"
 python -m pytest
-python -m model.train --data data/train.jsonl --steps 100
+python -m model.train --data data/coding_seed.jsonl --steps 100
 python -m model.generate --prompt "Skydive AI:" --tokens 80
 ```
 
@@ -48,9 +49,10 @@ The default training settings are deliberately small for a first smoke test. The
 - [x] Remove API-key settings from the desktop interface.
 - [x] Add from-scratch tokenizer and Transformer model foundation.
 - [x] Add local training and generation scripts.
-- [x] Add starter smoke-test dataset and model tests.
+- [x] Add starter multi-language coding examples and model tests.
 - [ ] Run tests on a development machine with PyTorch installed.
 - [ ] Build and evaluate a substantial licensed training corpus.
 - [ ] Train, validate, and benchmark the local model.
 - [ ] Connect evaluated local inference to the desktop UI.
+- [ ] Expand coding data and validate generated programs across supported languages.
 - [ ] Add specialized tools for coding, livery design, research, and approved computer tasks.
