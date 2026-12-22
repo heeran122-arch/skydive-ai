@@ -52,7 +52,7 @@ jobs:
           python -m pip install --upgrade pip
           python -m pip install torch pytest
       - name: Check Python syntax
-        run: python -m compileall -q model tests
+        run: python -m compileall -q model tests tools data
       - name: Regenerate deterministic coding curriculum
         run: python data/generate_coding_dataset.py
       - name: Validate generated curriculum
