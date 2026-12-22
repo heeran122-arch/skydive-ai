@@ -22,11 +22,12 @@ export default function App() {
   const [message, setMessage] = useState("");
   const [page, setPage] = useState<"assistant" | "settings">("assistant");
   const [approval, setApproval] = useState<Approval | null>(null);
-  const [notice, setNotice] = useState("Demo mode is on. Skydive cannot control this device yet.");
+  const [notice, setNotice] = useState("AI chat is available in the installed desktop app after you save an OpenRouter key.");
   const [apiKey, setApiKey] = useState("");
   const [keySaved, setKeySaved] = useState(false);
   const [savingKey, setSavingKey] = useState(false);
   const [credentialError, setCredentialError] = useState("");
+  const [sending, setSending] = useState(false);
   const desktopApp = isTauri();
 
   useEffect(() => {
@@ -63,10 +64,24 @@ export default function App() {
     }
   }
 
-  function sendMessage() {
-    if (!message.trim()) return;
-    setNotice("The interface is a prototype. AI connection is not configured yet.");
+  async function sendMessage() {
+    const prompt = message.trim();
+    if (!prompt || sending) return;
+    if (!desktopApp) {
+      setNotice("Open the installed Skydive desktop app to chat with the connected AI provider.");
+      return;
+    }
+    setSending(true);
+    setNotice("Connecting to OpenRouter...");
     setMessage("");
+    try {
+      const answer = await invoke<string>("ask_openrouter", { message: prompt });
+      setNotice(answer);
+    } catch (error) {
+      setNotice(String(error));
+    } finally {
+      setSending(false);
+    }
   }
 
   return (
@@ -141,8 +156,8 @@ export default function App() {
           )}
 
           <div className="prompt-area">
-            <textarea value={message} onChange={(e) => setMessage(e.target.value)} onKeyDown={(e) => { if (e.key === "Enter" && !e.shiftKey) { e.preventDefault(); sendMessage(); } }} placeholder="Ask Skydive anything..." rows={2} />
-            <div className="prompt-footer"><div className="prompt-tools"><button className="tool-button" aria-label="Attach file" onClick={() => setNotice("File attachments are not available in this prototype.")}><Paperclip size={17} /></button><span className="safe-label"><LockKeyhole size={12} /> Private by design</span></div><button className="send-button" aria-label="Send message" onClick={sendMessage}><ArrowUp size={18} /></button></div>
+            <textarea value={message} onChange={(e) => setMessage(e.target.value)} onKeyDown={(e) => { if (e.key === "Enter" && !e.shiftKey) { e.preventDefault(); sendMessage(); } }} placeholder="Ask Skydive anything..." rows={2} disabled={sending} />
+            <div className="prompt-footer"><div className="prompt-tools"><button className="tool-button" aria-label="Attach file" onClick={() => setNotice("File attachments are not available in this prototype.")}><Paperclip size={17} /></button><span className="safe-label"><LockKeyhole size={12} /> Private by design</span></div><button className="send-button" aria-label="Send message" onClick={sendMessage} disabled={sending || !message.trim()}>{sending ? <span className="send-spinner" /> : <ArrowUp size={18} />}</button></div>
           </div>
           <div className="quick-actions">
             <button onClick={() => setNotice("Screen sharing is not connected. This prototype does not access your screen.")}><Eye size={14} /> Understand my screen</button>
