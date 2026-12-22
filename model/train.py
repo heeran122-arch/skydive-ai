@@ -8,6 +8,7 @@ from pathlib import Path
 
 import torch
 
+from model.diagnostics import inspect_model, require_finite_loss, validate_jsonl_dataset
 from model.network import ModelConfig, SkydiveLanguageModel
 from model.tokenizer import ByteTokenizer
 
@@ -56,6 +57,10 @@ def main() -> None:
     random.seed(args.seed)
     torch.manual_seed(args.seed)
     device = torch.device("cuda" if torch.cuda.is_available() else "cpu")
+    dataset_report = validate_jsonl_dataset(args.data)
+    if not dataset_report["healthy"]:
+        raise ValueError(f"Dataset validation failed: {dataset_report['errors']}")
+    print(f"Dataset check: {dataset_report['rows']} records, {dataset_report['characters']} characters")
     tokenizer = ByteTokenizer()
     encoded = torch.tensor(tokenizer.encode(read_training_text(args.data)), dtype=torch.long)
     if len(encoded) <= args.context + 1:
@@ -80,8 +85,12 @@ def main() -> None:
         inputs, targets = batch()
         _, loss = model(inputs, targets)
         assert loss is not None
+        require_finite_loss(loss)
         optimizer.zero_grad(set_to_none=True)
         loss.backward()
+        health = inspect_model(model)
+        if not health["healthy"] or health["non_finite_gradients"]:
+            raise FloatingPointError(f"Model gradient diagnostics failed: {health['issues']}")
         torch.nn.utils.clip_grad_norm_(model.parameters(), 1.0)
         optimizer.step()
         if step == 1 or step % 50 == 0:
