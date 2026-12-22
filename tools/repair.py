@@ -69,6 +69,20 @@ def validate_patch_paths(paths: list[str]) -> None:
             raise ValueError(f"Protected path cannot be auto-modified: {name}")
 
 
+def _ignore_repair_files(_directory: str, names: list[str]) -> set[str]:
+    """Keep credentials and bulky local state out of the untrusted test workspace."""
+    exact = {
+        ".git", ".venv", "__pycache__", ".pytest_cache", "node_modules",
+        "checkpoints", ".ssh", ".aws", ".azure", ".gnupg", ".npmrc",
+        ".pypirc", "id_rsa", "id_ed25519", "credentials", "credentials.json",
+    }
+    return {
+        name for name in names
+        if name in exact or name == ".env" or name.startswith(".env.")
+        or name.endswith((".pem", ".key"))
+    }
+
+
 def reject_symlink_components(root: Path, relative: str) -> None:
     current = root
     for part in PurePosixPath(relative).parts:
@@ -94,7 +108,7 @@ def main() -> None:
     with tempfile.TemporaryDirectory(prefix="skydive-repair-") as temp:
         temp_root = Path(temp)
         work = temp_root / "workspace"
-        shutil.copytree(root, work, symlinks=True, ignore=shutil.ignore_patterns(".git", ".venv", "__pycache__", ".pytest_cache", "node_modules", "checkpoints"))
+        shutil.copytree(root, work, symlinks=True, ignore=_ignore_repair_files)
         work.chmod(0o777)
         for entry in work.rglob("*"):
             if not entry.is_symlink():
