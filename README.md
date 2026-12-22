@@ -63,6 +63,7 @@ Training supports Windows, macOS, and Linux with Python 3.10+. CPU is the compat
 Follow [the cross-platform laptop setup guide](docs/LAPTOP_SETUP.md). After installing PyTorch and pytest, run:
 
 ```bash
+python data/generate_coding_dataset.py
 python -m model.prepare_dataset
 python -m pytest
 python -m model.train --device auto
