@@ -1,81 +1,56 @@
 # Skydive AI
 
-Skydive AI is a user-controlled desktop assistant for Windows and macOS.
+Skydive AI is an independent, from-scratch AI research project.
 
-## Project status
+## Current direction
 
-**Early prototype.** The repository contains a React/TypeScript interface, a minimal Tauri 2 desktop shell, an initial approval-policy module, and native commands that save or remove an OpenRouter key using the operating system credential vault. The desktop app now has an initial OpenRouter chat request path. It retrieves the API key from the OS credential vault in Rust and sends Chat Completions requests from the native layer. The model is set to `openrouter/free`. The app still does not capture the screen or control the computer, and the AI path has not yet been verified by a successful Windows/macOS build and live request. The approval module is a prototype, not yet a native security boundary.
+**No hosted model APIs. No OpenRouter integration. No pretrained model weights.**
 
-## Architecture
+The repository is being converted from an API-backed desktop prototype into a local AI project. Its first model foundation is a small decoder-only Transformer written in PyTorch, with a fixed byte tokenizer, random weight initialization, a local training loop, checkpoint saving, and local text generation.
 
-- **UI:** React + TypeScript + Vite.
-- **Desktop host:** Tauri 2 with a Rust host for Windows and macOS.
-- **AI provider:** OpenRouter Chat Completions, called from the Rust desktop layer using the OS credential vault. API keys never enter browser code or Git.
-- **Permissions:** explicit OS permission for screen capture and any future input control.
-- **Action safety:** read-only by default. Consequential actions require an exact, fresh approval.
+This is an honest research baseline, not a capable assistant yet. The included sample dataset is only enough to exercise the pipeline. A useful model requires a much larger, diverse, carefully reviewed and legally usable dataset, substantial compute, validation, and evaluation.
 
-## Non-negotiable safety rules
+## Repository
 
-1. No hidden screen capture, stealth behavior, or background recording.
-2. Screen understanding starts only after the user explicitly enables it and can be paused or stopped.
-3. No sending messages, deleting files, purchases/payments, or submitting forms without a fresh approval for that exact action.
-4. If the action changes after review, its approval is invalidated.
-5. Denial, timeout, or cancellation performs no action.
-6. No blanket approvals and no automatic startup or persistence.
-7. The native host must independently validate approvals and prevent replay before any future action executes.
+- `model/tokenizer.py`: fixed UTF-8 byte tokenizer.
+- `model/network.py`: decoder-only causal Transformer.
+- `model/train.py`: local next-token training from random initialization.
+- `model/generate.py`: local checkpoint inference.
+- `data/train.jsonl`: tiny smoke-test dataset, not a real training corpus.
+- `docs/FROM_SCRATCH_MODEL.md`: setup, training, and roadmap.
+- `src/`: desktop interface prototype.
+- `src-tauri/`: minimal Tauri desktop shell.
 
-## Development
+## Train locally
 
-Requirements: Node.js 20+, npm, and the Rust stable toolchain. Tauri also requires platform-specific build prerequisites.
-
-Install dependencies:
+Python 3.10+ is required. Install PyTorch appropriate for your machine from the official PyTorch installation selector, then install this project:
 
 ```bash
-npm install
+python -m pip install -e ".[test]"
+python -m pytest
+python -m model.train --data data/train.jsonl --steps 100
+python -m model.generate --prompt "Skydive AI:" --tokens 80
 ```
 
-Run the web interface:
+The default training settings are deliberately small for a first smoke test. They do not produce ChatGPT-level ability.
 
-```bash
-npm run dev
-```
+## Safety principles
 
-Run the desktop shell:
+- No hidden screen capture or background recording.
+- No computer actions without clear, specific user approval.
+- Read-only behavior by default.
+- No automatic startup or persistence.
+- Training data must be legally usable and must not contain secrets or private records without consent.
 
-```bash
-npm run desktop:dev
-```
+## Status
 
-Run tests and build the web interface:
-
-```bash
-npm test
-npm run build
-```
-
-Build a local desktop installer:
-
-```bash
-npm run desktop:build
-```
-
-Windows and macOS packages must be built and tested on their respective platforms. Signing and notarization are separate release steps.
-
-## Secrets
-
-Never commit API keys. In the Tauri desktop app, the OpenRouter key is passed to a Rust command and stored with the OS credential manager through the `keyring` crate. The key is not returned to the frontend. The browser preview cannot save credentials. Saving a key is not the same as connecting to OpenRouter; provider requests are not implemented yet. Never put secrets in frontend variables, browser bundles, logs, screenshots, or source control.
-
-## Current milestones
-
-- [x] Initial assistant interface
-- [x] Demo-only approval preview
-- [x] Initial approval policy and tests for denial, expiry, exact-payload matching, and replay
-- [x] Minimal Tauri 2 desktop shell scaffold
-- [x] GitHub Actions frontend test/build workflow
-- [ ] Run and verify CI successfully
-- [x] Add initial OS credential-vault save/check/delete commands for the OpenRouter key
-- [x] Add a native OpenRouter Chat Completions request using the stored key
-- [ ] Verify a live OpenRouter response in a built Windows/macOS desktop app
-- [ ] Add permission-gated, read-only screen understanding
-- [ ] Add a narrowly scoped action executor with native approval enforcement
-- [ ] Package, sign, and test Windows and macOS builds
+- [x] Remove hosted AI API calls from the native desktop backend.
+- [x] Remove API-key settings from the desktop interface.
+- [x] Add from-scratch tokenizer and Transformer model foundation.
+- [x] Add local training and generation scripts.
+- [x] Add starter smoke-test dataset and model tests.
+- [ ] Run tests on a development machine with PyTorch installed.
+- [ ] Build and evaluate a substantial licensed training corpus.
+- [ ] Train, validate, and benchmark the local model.
+- [ ] Connect evaluated local inference to the desktop UI.
+- [ ] Add specialized tools for coding, livery design, research, and approved computer tasks.
