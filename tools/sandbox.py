@@ -1,7 +1,6 @@
 """Run project checks inside a locked-down, network-isolated Docker container."""
 from __future__ import annotations
 import argparse
-import os
 import shutil
 import subprocess
 from pathlib import Path
@@ -38,7 +37,9 @@ def run_sandbox(workspace: Path, command: list[str], timeout: int = 180) -> dict
         "--cap-drop", "ALL",
         "--user", "65534:65534",
         "--env", "HOME=/tmp",
-        "--env", "PYTHONPYCACHEPREFIX=/tmp/pycache",\n        "--env", "PYTEST_ADDOPTS=-p no:cacheprovider",\n        "--volume", f"{workspace}:/workspace:ro",
+        "--env", "PYTHONPYCACHEPREFIX=/tmp/pycache",
+        "--env", "PYTEST_ADDOPTS=-p no:cacheprovider",
+        "--volume", f"{workspace}:/workspace:ro",
         "--workdir", "/workspace",
         IMAGE,
         *command,
@@ -46,7 +47,11 @@ def run_sandbox(workspace: Path, command: list[str], timeout: int = 180) -> dict
     try:
         result = subprocess.run(args, capture_output=True, text=True, timeout=timeout)
     except subprocess.TimeoutExpired as exc:
-        return {"ok": False, "status": "timeout", "reason": f"Sandbox exceeded {timeout}s.", "stdout": exc.stdout or "", "stderr": exc.stderr or ""}
+        return {
+            "ok": False, "status": "timeout",
+            "reason": f"Sandbox exceeded {timeout}s.",
+            "stdout": exc.stdout or "", "stderr": exc.stderr or "",
+        }
     return {
         "ok": result.returncode == 0,
         "status": "passed" if result.returncode == 0 else "failed",
