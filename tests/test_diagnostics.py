@@ -28,7 +28,7 @@ def test_require_finite_loss_rejects_nan():
 
 def test_validate_jsonl_dataset(tmp_path):
     path = tmp_path / "data.jsonl"
-    path.write_text(json.dumps({"text": "hello"}) + "\\n", encoding="utf-8")
+    path.write_text(json.dumps({"text": "hello"}) + "\n", encoding="utf-8")
     report = validate_jsonl_dataset(path)
     assert report["healthy"] is True
     assert report["rows"] == 1
@@ -37,7 +37,7 @@ def test_validate_jsonl_dataset(tmp_path):
 
 def test_validate_jsonl_dataset_reports_bad_row(tmp_path):
     path = tmp_path / "bad.jsonl"
-    path.write_text('{"unexpected": true}\\n', encoding="utf-8")
+    path.write_text('{"unexpected": true}\n', encoding="utf-8")
     report = validate_jsonl_dataset(path)
     assert report["healthy"] is False
     assert report["errors"]
