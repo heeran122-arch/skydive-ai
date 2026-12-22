@@ -27,21 +27,23 @@ jobs:
           python-version: "3.11"
 
       - name: Compile Python source
-        run: python -m compileall -q model tests
+        run: python -m compileall -q model tests tools
 
       - name: Validate coding dataset records
         run: |
           python - <<'PY'
           import json
+          from collections import Counter
           from pathlib import Path
 
           path = Path("data/coding_dataset_v2.jsonl")
           if not path.is_file():
               raise SystemExit(f"Missing dataset: {path}")
 
-          count = 0
-          languages = {"Python": 0, "JavaScript": 0, "Java": 0}
-          required = {"language", "task", "solution", "tests"}
+          counts = Counter()
+          topics = set()
+          required = {"text", "language", "topic", "variant", "synthetic_template"}
+          markers = ("[TASK]", "[REFERENCE SOLUTION]", "[TESTS]", "[END EXAMPLE]")
 
           with path.open(encoding="utf-8") as stream:
               for line_number, line in enumerate(stream, 1):
@@ -51,21 +53,37 @@ jobs:
                       record = json.loads(line)
                   except json.JSONDecodeError as exc:
                       raise SystemExit(f"Invalid JSON on line {line_number}: {exc}")
+
                   missing = required - record.keys()
                   if missing:
                       raise SystemExit(
                           f"Line {line_number} is missing fields: {sorted(missing)}"
                       )
+
                   language = record["language"]
-                  if language not in languages:
+                  if language not in {"Python", "JavaScript", "Java"}:
                       raise SystemExit(
                           f"Unexpected language on line {line_number}: {language}"
                       )
-                  languages[language] += 1
-                  count += 1
+                  if not isinstance(record["text"], str) or not record["text"].strip():
+                      raise SystemExit(f"Empty text on line {line_number}")
+                  absent = [marker for marker in markers if marker not in record["text"]]
+                  if absent:
+                      raise SystemExit(
+                          f"Line {line_number} is missing text markers: {absent}"
+                      )
+                  if not isinstance(record["variant"], int) or record["variant"] < 1:
+                      raise SystemExit(f"Invalid variant on line {line_number}")
+                  if not isinstance(record["synthetic_template"], bool):
+                      raise SystemExit(f"Invalid synthetic_template on line {line_number}")
 
-          if count == 0:
-              raise SystemExit("Dataset contains no records")
+                  counts[language] += 1
+                  topics.add((language, record["topic"]))
 
-          print(f"Validated {count} records: {languages}")
+          expected = {"Python": 1000, "JavaScript": 1000, "Java": 1000}
+          if dict(counts) != expected:
+              raise SystemExit(f"Unexpected language counts: {dict(counts)}")
+
+          print(f"Validated {sum(counts.values())} records: {dict(counts)}")
+          print(f"Validated {len(topics)} language/topic groups")
           PY
