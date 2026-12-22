@@ -25,7 +25,9 @@ This is an honest research baseline, not a capable assistant yet. The included 3
 - `Dockerfile.sandbox`: local image containing common language toolchains.
 - `docs/AUTO_REPAIR_AND_SANDBOX.md`: setup and usage instructions.
 - `data/coding_dataset_v2.jsonl`: 3,000 parameterized examples (1,000 each for Python, JavaScript, and Java).
-- `data/generate_coding_dataset.py`: reproducible generator for the parameterized corpus.
+- `data/generate_coding_dataset.py`: reproducible generator for the parameterized coding corpus.
+- `data/generate_design_dataset.py`: reproducible generator for 150 synthetic design briefs across six design domains.
+- `docs/DESIGN_CAPABILITY.md`: design curriculum, limitations, and training roadmap.
 - `data/coding_seed.jsonl`: original tiny starter seed.
 - `data/CODING_CURRICULUM.md`: coding-language scope and evaluation requirements.
 - `docs/FROM_SCRATCH_MODEL.md`: setup, training, and roadmap.
