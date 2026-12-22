@@ -38,7 +38,7 @@ def run_sandbox(workspace: Path, command: list[str], timeout: int = 180) -> dict
         "--cap-drop", "ALL",
         "--user", "65534:65534",
         "--env", "HOME=/tmp",
-        "--volume", f"{workspace}:/workspace:rw",
+        "--env", "PYTHONPYCACHEPREFIX=/tmp/pycache",\n        "--env", "PYTEST_ADDOPTS=-p no:cacheprovider",\n        "--volume", f"{workspace}:/workspace:ro",
         "--workdir", "/workspace",
         IMAGE,
         *command,
