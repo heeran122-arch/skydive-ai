@@ -25,34 +25,34 @@ def _header_path(line: str, prefix: str) -> str:
 
 
 def changed_paths(patch: str) -> list[str]:
-    """Return added/modified paths; reject deletions and renames rather than silently skipping them."""
-    lines = patch.splitlines()
+    """Return added/modified paths from git diff sections; reject deletes and renames."""
+    sections = patch.splitlines()
+    starts = [i for i, line in enumerate(sections) if line.startswith("diff --git ")]
+    if not starts:
+        raise ValueError("Patch must use git diff format with explicit file sections.")
+
     paths: list[str] = []
-    index = 0
-    while index < len(lines):
-        if lines[index].startswith("--- "):
-            old_path = _header_path(lines[index], "--- ")
-            if index + 1 >= len(lines) or not lines[index + 1].startswith("+++ "):
-                raise ValueError("Patch has an incomplete file header.")
-            new_path = _header_path(lines[index + 1], "+++ ")
-            if new_path == "/dev/null":
-                raise ValueError("Automatic repair does not apply file deletions.")
-            if old_path != "/dev/null" and old_path.removeprefix("a/") != new_path.removeprefix("b/"):
-                raise ValueError("Automatic repair does not apply file renames.")
-            if new_path == "/dev/null":
-                raise ValueError("Patch destination is invalid.")
-            if not new_path.startswith("b/"):
-                raise ValueError("Patch destination must use a b/ repository-relative path.")
-            paths.append(new_path[2:])
-            index += 2
-        else:
-            index += 1
+    for section_index, start in enumerate(starts):
+        stop = starts[section_index + 1] if section_index + 1 < len(starts) else len(sections)
+        section = sections[start + 1:stop]
+        header_index = next((i for i, line in enumerate(section) if line.startswith("--- ")), None)
+        if header_index is None or header_index + 1 >= len(section) or not section[header_index + 1].startswith("+++ "):
+            raise ValueError("Patch has an incomplete or unsupported file header.")
+        old_path = _header_path(section[header_index], "--- ")
+        new_path = _header_path(section[header_index + 1], "+++ ")
+        if new_path == "/dev/null":
+            raise ValueError("Automatic repair does not apply file deletions.")
+        if old_path != "/dev/null" and old_path.removeprefix("a/") != new_path.removeprefix("b/"):
+            raise ValueError("Automatic repair does not apply file renames.")
+        if not new_path.startswith("b/"):
+            raise ValueError("Patch destination must use a b/ repository-relative path.")
+        paths.append(new_path[2:])
+
     if not paths:
         raise ValueError("Patch contains no supported file additions or modifications.")
     if len(paths) != len(set(paths)):
         raise ValueError("Patch contains duplicate destination paths.")
     return paths
-
 
 def validate_patch_paths(paths: list[str]) -> None:
     if not paths:
