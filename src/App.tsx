@@ -1,8 +1,8 @@
 import { useState } from "react";
 import {
   Activity, ArrowUp, Check, ChevronDown, CircleHelp,
-  Eye, LockKeyhole, Monitor, Paperclip, Pause, ShieldCheck,
-  Sparkles, Square, X, BrainCircuit, Code2, Palette, Database, Cpu, Terminal, Layers, FileCode, CarFront, FolderKanban
+  Eye, LockKeyhole, Paperclip, Pause, ShieldCheck,
+  Sparkles, Square, X, BrainCircuit, Code2, Palette, Database, Cpu, Terminal, FileCode, FolderKanban
 } from "lucide-react";
 
 type Approval = {
