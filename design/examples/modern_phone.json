@@ -1,0 +1,97 @@
+{
+  "name": "Modern phone blockout",
+  "materials": {
+    "graphite": [
+      0.08,
+      0.1,
+      0.14
+    ],
+    "glass": [
+      0.02,
+      0.04,
+      0.07
+    ],
+    "camera": [
+      0.22,
+      0.25,
+      0.3
+    ]
+  },
+  "objects": [
+    {
+      "name": "phone_body",
+      "type": "cube",
+      "size": [
+        0.76,
+        1.55,
+        0.12
+      ],
+      "position": [
+        0,
+        0,
+        0
+      ],
+      "material": "graphite"
+    },
+    {
+      "name": "front_glass",
+      "type": "cube",
+      "size": [
+        0.69,
+        1.43,
+        0.012
+      ],
+      "position": [
+        0,
+        0,
+        0.067
+      ],
+      "material": "glass"
+    },
+    {
+      "name": "camera_bump",
+      "type": "cube",
+      "size": [
+        0.28,
+        0.3,
+        0.035
+      ],
+      "position": [
+        -0.19,
+        0.56,
+        0.08
+      ],
+      "material": "camera"
+    },
+    {
+      "name": "lens_left",
+      "type": "cylinder",
+      "size": [
+        0.07,
+        0.07,
+        0.025
+      ],
+      "position": [
+        -0.25,
+        0.61,
+        0.11
+      ],
+      "material": "glass"
+    },
+    {
+      "name": "lens_right",
+      "type": "cylinder",
+      "size": [
+        0.07,
+        0.07,
+        0.025
+      ],
+      "position": [
+        -0.12,
+        0.61,
+        0.11
+      ],
+      "material": "glass"
+    }
+  ]
+}
