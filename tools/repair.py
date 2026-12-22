@@ -1,7 +1,7 @@
 """Apply a proposed unified diff in a temporary copy, test it, then copy it back.
 
-This is an automated repair *runner*: a model or developer supplies the patch.
-It never generates its own patch, executes code on the host, or commits/pushes.
+This is an automated repair runner: a developer supplies the patch. It never
+generates its own patch, executes code on the host, or commits/pushes.
 """
 from __future__ import annotations
 import argparse
@@ -9,24 +9,48 @@ import json
 import shutil
 import subprocess
 import tempfile
-from pathlib import Path
+from pathlib import Path, PurePosixPath
 
 from tools.sandbox import run_sandbox
 
-FORBIDDEN_PREFIXES = (
-    ".github/", ".git/", "src-tauri/capabilities/",
-    "tools/sandbox.py", "tools/repair.py",
-)
-FORBIDDEN_NAMES = {".env", ".env.local", "id_rsa", "id_ed25519"}
+FORBIDDEN_PREFIXES = (".github/", ".git/", "src-tauri/capabilities/", "tools/sandbox.py", "tools/repair.py")
+FORBIDDEN_NAMES = {".env", ".env.local", ".env.production", "id_rsa", "id_ed25519"}
+
+
+def _header_path(line: str, prefix: str) -> str:
+    value = line[len(prefix):].split("\t", 1)[0].strip()
+    if value.startswith('"') or value.endswith('"'):
+        raise ValueError("Quoted patch paths are not supported by the safe repair runner.")
+    return value
 
 
 def changed_paths(patch: str) -> list[str]:
-    paths = []
-    for line in patch.splitlines():
-        if line.startswith("+++ b/"):
-            path = line[6:].strip()
-            if path != "/dev/null":
-                paths.append(path)
+    """Return added/modified paths; reject deletions and renames rather than silently skipping them."""
+    lines = patch.splitlines()
+    paths: list[str] = []
+    index = 0
+    while index < len(lines):
+        if lines[index].startswith("--- "):
+            old_path = _header_path(lines[index], "--- ")
+            if index + 1 >= len(lines) or not lines[index + 1].startswith("+++ "):
+                raise ValueError("Patch has an incomplete file header.")
+            new_path = _header_path(lines[index + 1], "+++ ")
+            if new_path == "/dev/null":
+                raise ValueError("Automatic repair does not apply file deletions.")
+            if old_path != "/dev/null" and old_path.removeprefix("a/") != new_path.removeprefix("b/"):
+                raise ValueError("Automatic repair does not apply file renames.")
+            if new_path == "/dev/null":
+                raise ValueError("Patch destination is invalid.")
+            if not new_path.startswith("b/"):
+                raise ValueError("Patch destination must use a b/ repository-relative path.")
+            paths.append(new_path[2:])
+            index += 2
+        else:
+            index += 1
+    if not paths:
+        raise ValueError("Patch contains no supported file additions or modifications.")
+    if len(paths) != len(set(paths)):
+        raise ValueError("Patch contains duplicate destination paths.")
     return paths
 
 
@@ -34,11 +58,23 @@ def validate_patch_paths(paths: list[str]) -> None:
     if not paths:
         raise ValueError("Patch contains no file changes.")
     for name in paths:
-        path = Path(name)
-        if path.is_absolute() or ".." in path.parts:
+        if "\\" in name or "\x00" in name:
             raise ValueError(f"Unsafe patch path: {name}")
-        if name in FORBIDDEN_NAMES or any(name.startswith(prefix) or name == prefix for prefix in FORBIDDEN_PREFIXES):
+        path = PurePosixPath(name)
+        if path.is_absolute() or not path.parts or any(part in ("", ".", "..") for part in path.parts):
+            raise ValueError(f"Unsafe patch path: {name}")
+        if any(part in FORBIDDEN_NAMES or part.startswith(".env.") for part in path.parts):
             raise ValueError(f"Protected path cannot be auto-modified: {name}")
+        if name.startswith(FORBIDDEN_PREFIXES):
+            raise ValueError(f"Protected path cannot be auto-modified: {name}")
+
+
+def reject_symlink_components(root: Path, relative: str) -> None:
+    current = root
+    for part in PurePosixPath(relative).parts:
+        current = current / part
+        if current.is_symlink():
+            raise ValueError(f"Refusing to modify a path containing a symbolic link: {relative}")
 
 
 def main() -> None:
@@ -52,16 +88,21 @@ def main() -> None:
     patch = patch_file.read_text(encoding="utf-8")
     paths = changed_paths(patch)
     validate_patch_paths(paths)
+    for name in paths:
+        reject_symlink_components(root, name)
 
     with tempfile.TemporaryDirectory(prefix="skydive-repair-") as temp:
-        Path(temp).chmod(0o755)
-        work = Path(temp) / "workspace"
-        shutil.copytree(root, work, ignore=shutil.ignore_patterns(".git", ".venv", "__pycache__", ".pytest_cache", "node_modules", "checkpoints"))
+        temp_root = Path(temp)
+        work = temp_root / "workspace"
+        shutil.copytree(root, work, symlinks=True, ignore=shutil.ignore_patterns(".git", ".venv", "__pycache__", ".pytest_cache", "node_modules", "checkpoints"))
         work.chmod(0o777)
         for entry in work.rglob("*"):
             if not entry.is_symlink():
                 entry.chmod(0o777 if entry.is_dir() else 0o666)
-        patch_in_work = Path(temp) / "repair.patch"
+        for name in paths:
+            reject_symlink_components(work, name)
+
+        patch_in_work = temp_root / "repair.patch"
         patch_in_work.write_text(patch, encoding="utf-8")
         check = subprocess.run(["git", "apply", "--check", str(patch_in_work)], cwd=work, capture_output=True, text=True)
         if check.returncode:
@@ -82,17 +123,19 @@ def main() -> None:
                 print(json.dumps({"accepted": False, "reports": reports}, indent=2))
                 raise SystemExit(2)
 
-        # Copy only patch-touched files back after all checks pass.
         for name in paths:
-            source = (work / name).resolve()
-            destination = (root / name).resolve()
-            if root not in destination.parents or source.is_symlink() or destination.is_symlink():
-                raise SystemExit(f"Refusing unsafe or linked path: {name}")
+            reject_symlink_components(work, name)
+            reject_symlink_components(root, name)
+            source = work / name
+            destination = root / name
+            if not source.exists() or not source.is_file():
+                raise SystemExit(f"Refusing missing or non-file repair output: {name}")
+            resolved_source = source.resolve()
+            resolved_destination = destination.resolve(strict=False)
+            if not resolved_source.is_relative_to(work) or not resolved_destination.is_relative_to(root):
+                raise SystemExit(f"Refusing path outside the project root: {name}")
             destination.parent.mkdir(parents=True, exist_ok=True)
-            if source.exists():
-                shutil.copy2(source, destination)
-            elif destination.exists():
-                destination.unlink()
+            shutil.copy2(source, destination)
         print(json.dumps({"accepted": True, "changed_paths": paths, "reports": reports}, indent=2))
 
 
