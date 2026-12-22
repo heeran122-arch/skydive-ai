@@ -105,3 +105,13 @@ The trainer reports train and validation loss and saves the checkpoint with the 
 - [ ] Expand coding data and validate generated programs across supported languages.
 - [x] Add first interactive coding-editor and livery-concept UI prototypes.
 - [ ] Add production vehicle UV templates, texture export, and project persistence.
+
+## Design Studio
+
+Skydive now includes a first procedural 3D geometry exporter. See [Design Studio documentation](docs/DESIGN_STUDIO.md) and generate an editable OBJ/MTL phone blockout with:
+
+```bash
+python -m design.mesh_builder design/examples/modern_phone.json --output exports/modern_phone.obj
+```
+
+This is a deterministic geometry foundation, not yet a prompt-driven trained 3D generator or image-generation model. The design curriculum is separate from the actual geometry tools.
