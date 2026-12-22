@@ -54,6 +54,7 @@ def main() -> None:
     validate_patch_paths(paths)
 
     with tempfile.TemporaryDirectory(prefix="skydive-repair-") as temp:
+        Path(temp).chmod(0o755)
         work = Path(temp) / "workspace"
         shutil.copytree(root, work, ignore=shutil.ignore_patterns(".git", ".venv", "__pycache__", ".pytest_cache", "node_modules", "checkpoints"))
         work.chmod(0o755)
