@@ -1,4 +1,5 @@
-import { useState } from "react";
+import { useEffect, useState } from "react";
+import { invoke, isTauri } from "@tauri-apps/api/core";
 import {
   Activity, ArrowUp, Check, ChevronDown, CircleHelp,
   Eye, LockKeyhole, Monitor, Paperclip, Pause, ShieldCheck,
@@ -22,6 +23,45 @@ export default function App() {
   const [page, setPage] = useState<"assistant" | "settings">("assistant");
   const [approval, setApproval] = useState<Approval | null>(null);
   const [notice, setNotice] = useState("Demo mode is on. Skydive cannot control this device yet.");
+  const [apiKey, setApiKey] = useState("");
+  const [keySaved, setKeySaved] = useState(false);
+  const [savingKey, setSavingKey] = useState(false);
+  const [credentialError, setCredentialError] = useState("");
+  const desktopApp = isTauri();
+
+  useEffect(() => {
+    if (!desktopApp) return;
+    invoke<boolean>("has_openrouter_key")
+      .then(setKeySaved)
+      .catch(() => setCredentialError("Could not check the system credential store."));
+  }, [desktopApp]);
+
+  async function saveOpenRouterKey() {
+    if (!desktopApp || !apiKey.trim()) return;
+    setSavingKey(true);
+    setCredentialError("");
+    try {
+      await invoke("save_openrouter_key", { apiKey });
+      setApiKey("");
+      setKeySaved(true);
+    } catch (error) {
+      setCredentialError(String(error));
+    } finally {
+      setSavingKey(false);
+    }
+  }
+
+  async function removeOpenRouterKey() {
+    if (!desktopApp) return;
+    setCredentialError("");
+    try {
+      await invoke("delete_openrouter_key");
+      setKeySaved(false);
+      setApiKey("");
+    } catch (error) {
+      setCredentialError(String(error));
+    }
+  }
 
   function sendMessage() {
     if (!message.trim()) return;
@@ -59,13 +99,15 @@ export default function App() {
               <h1>Settings <span>& safety</span></h1>
               <p className="settings-intro">Choose how Skydive connects to AI providers and protects your device.</p>
               <section className="settings-card">
-                <div className="settings-card-head"><div><strong>AI provider</strong><small>Choose the service that powers Skydive.</small></div><span className="settings-status">NOT CONNECTED</span></div>
+                <div className="settings-card-head"><div><strong>AI provider</strong><small>Choose the service that powers Skydive.</small></div><span className="settings-status">{keySaved ? "KEY SAVED SECURELY" : "NOT CONNECTED"}</span></div>
                 <label className="settings-label" htmlFor="provider">PROVIDER</label>
                 <select id="provider" className="settings-select" defaultValue="openrouter"><option value="openrouter">OpenRouter</option></select>
                 <label className="settings-label" htmlFor="api-key">API KEY</label>
-                <input id="api-key" className="settings-input" type="password" placeholder="Secure key entry coming soon" disabled />
-                <button className="connect-button" disabled>Connect provider</button>
-                <p className="settings-hint"><LockKeyhole size={14} /> Key entry stays disabled until native encrypted credential storage is connected. Never paste an API key into the GitHub repository or this preview.</p>
+                <input id="api-key" className="settings-input" type="password" autoComplete="off" value={apiKey} onChange={(event) => setApiKey(event.target.value)} placeholder={desktopApp ? "Paste your replacement OpenRouter key" : "Open the Skydive desktop app to add a key"} disabled={!desktopApp || savingKey} />
+                <button className="connect-button" onClick={saveOpenRouterKey} disabled={!desktopApp || !apiKey.trim() || savingKey}>{savingKey ? "Saving securely..." : "Save key securely"}</button>
+                {keySaved && <button className="remove-key-button" onClick={removeOpenRouterKey}>Remove saved key</button>}
+                {credentialError && <p className="credential-error">{credentialError}</p>}
+                <p className="settings-hint"><LockKeyhole size={14} /> {desktopApp ? "The key is sent directly to the native app and stored in your operating system's credential vault. It is never sent back to the screen." : "Key entry is available only in the installed desktop app. This browser preview cannot store credentials."} Saving a key does not yet connect the AI model.</p>
               </section>
               <section className="settings-card"><div className="settings-card-head"><div><strong>Device permissions</strong><small>Skydive is read-only until you explicitly enable capabilities.</small></div><span className="settings-status">OFF</span></div><div className="permission-row"><Eye size={17} /><div><strong>Screen awareness</strong><small>Not implemented yet. No screen capture is active.</small></div></div><div className="permission-row"><Pause size={17} /><div><strong>Computer control</strong><small>Disabled. No mouse or keyboard actions are available.</small></div></div><div className="permission-row"><ShieldCheck size={17} /><div><strong>Approval gate</strong><small>Prototype policy exists. Native enforcement is still required.</small></div></div></section>
               <button className="back-button" onClick={() => setPage("assistant")}>← Back to assistant</button>
