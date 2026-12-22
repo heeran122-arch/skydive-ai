@@ -2,7 +2,7 @@
 
 ## Current status
 
-The repository currently contains a UI prototype and a TypeScript approval-policy prototype. There is no desktop process, screen capture, model connection, or computer-control capability yet. The approval code is not a security boundary until the same checks are enforced by the native desktop host.
+The repository contains a UI prototype, a minimal Tauri desktop host, a TypeScript approval-policy prototype, and initial Rust commands for storing/checking/removing the OpenRouter key through the operating system credential manager. There is no AI model connection, screen capture, or computer-control capability yet. The approval code is not a security boundary until the same checks are enforced by the native desktop host.
 
 ## Action classes
 
@@ -31,7 +31,7 @@ The future Windows/macOS native host must independently validate approvals immed
 - Show a persistent capture indicator and a pause/stop control.
 - No automatic startup or persistence.
 - Emergency stop cancels queued work and prevents new actions.
-- Store credentials only in the operating system secure credential store or trusted backend secret storage. Never put API keys in frontend bundles, source control, logs, or screenshots.
+- Store credentials only in the operating system secure credential store or trusted backend secret storage. The initial Tauri implementation uses the `keyring` crate and does not return the stored key to the webview. Never put API keys in frontend bundles, source control, logs, or screenshots. The key-save command does not validate the key with OpenRouter and does not yet make model requests.
 
 ## Next engineering stages
 
