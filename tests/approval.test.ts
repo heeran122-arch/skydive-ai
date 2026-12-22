@@ -3,6 +3,7 @@ import {
   ApprovalGate,
   createPendingApproval,
   decideApproval,
+  snapshotProposal,
   type ActionProposal
 } from "../src/safety/approval";
 
@@ -65,5 +66,41 @@ describe("approval policy", () => {
     const gate = new ApprovalGate();
     expect(receipt).not.toBeNull();
     expect(gate.authorize(proposal, receipt!, 121_000)).toBe(false);
+  });
+
+  it("rejects non-finite numbers in action details", () => {
+    const malformed = {
+      ...proposal,
+      payload: { amount: Number.POSITIVE_INFINITY }
+    } as unknown as ActionProposal;
+    expect(() => createPendingApproval(malformed, 1_000)).toThrow(
+      "not a safe JSON value"
+    );
+  });
+
+  it("rejects incomplete proposals before they can be reviewed", () => {
+    const malformed = { ...proposal, title: " " };
+    expect(() => createPendingApproval(malformed, 1_000)).toThrow(
+      "clear title"
+    );
+  });
+
+  it("creates the same snapshot regardless of object key order", () => {
+    const reordered = {
+      ...proposal,
+      payload: { message: "I'll be there at 3.", recipient: "Alex" }
+    };
+    expect(snapshotProposal(reordered)).toBe(snapshotProposal(proposal));
+  });
+
+  it("rejects forged receipts with an approval window longer than allowed", () => {
+    const pending = createPendingApproval(proposal, 1_000);
+    const { receipt } = decideApproval(pending, "approve", 1_100);
+    const gate = new ApprovalGate();
+    expect(receipt).not.toBeNull();
+    expect(gate.authorize(proposal, {
+      ...receipt!,
+      expiresAt: receipt!.approvedAt + 10 * 60 * 1000
+    }, 1_200)).toBe(false);
   });
 });
