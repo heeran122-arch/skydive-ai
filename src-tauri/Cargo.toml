@@ -1,6 +1,6 @@
 [package]
 name = "skydive-ai"
-version = "0.3.0"
+version = "0.4.0"
 description = "Skydive AI desktop companion"
 authors = ["Skydive AI contributors"]
 edition = "2021"
@@ -10,6 +10,3 @@ tauri-build = { version = "2", features = [] }
 
 [dependencies]
 tauri = { version = "2", features = [] }
-keyring = { version = "3", default-features = false, features = ["apple-native", "windows-native", "linux-native"] }
-reqwest = { version = "0.12", default-features = false, features = ["json", "rustls-tls"] }
-serde_json = "1"
