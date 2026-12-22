@@ -41,7 +41,7 @@ def main() -> None:
         parser.error("Checkpoint format is invalid. Train a fresh checkpoint.")
     try:
         config = ModelConfig(**saved["config"])
-        model = SkydiveLanguageModel(config).to(device)
+        if config.vocab_size != ByteTokenizer.vocab_size:\n        parser.error(f"Checkpoint vocabulary ({config.vocab_size}) does not match the byte tokenizer ({ByteTokenizer.vocab_size}).")\n    model = SkydiveLanguageModel(config).to(device)
         model.load_state_dict(saved["model_state"], strict=True)
     except (TypeError, ValueError, RuntimeError) as exc:
         parser.error(f"Checkpoint model configuration or weights are invalid: {exc}")
@@ -54,7 +54,7 @@ def main() -> None:
         for _ in range(args.tokens):
             context = tokens[:, -model.config.context_length:]
             logits, _ = model(context)
-            next_token = sample_next_token(logits[:, -1, :], temperature=args.temperature, top_k=args.top_k, top_p=args.top_p)
+            effective_top_k = min(args.top_k, model.config.vocab_size) if args.top_k else 0\n            next_token = sample_next_token(logits[:, -1, :], temperature=args.temperature, top_k=effective_top_k, top_p=args.top_p)
             tokens = torch.cat((tokens, next_token), dim=1)
     print(tokenizer.decode(tokens[0].tolist()))
 
