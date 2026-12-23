@@ -1,5 +1,5 @@
 import { useEffect, useRef, useState } from "react";
-import { MonitorUp, Square, Sparkles, ShieldCheck, Mic, MicOff } from "lucide-react";
+import { MonitorUp, Square, Sparkles, ShieldCheck, Mic, MicOff, Volume2, VolumeX } from "lucide-react";
 import { invoke } from "@tauri-apps/api/core";
 
 type SpeechRecognitionLike = {
@@ -24,6 +24,7 @@ export default function ScreenCapture() {
   const [status, setStatus] = useState("Share your screen to get started.");
   const [task, setTask] = useState("");
   const [answer, setAnswer] = useState("");
+  const [speaking, setSpeaking] = useState(false);
 
   useEffect(() => {
     let mounted = true;
@@ -71,7 +72,16 @@ export default function ScreenCapture() {
         imageBase64: screenshot,
         prompt: `The user spoke this request: "${spokenTask}". Inspect the currently shared screen. Explain what is visible and give the safest concrete steps to accomplish the request. Be direct and concise. You cannot click, type, edit files, or change settings. Never claim an action was completed. If the request needs computer control, say clearly that control is not available yet.`
       });
-      setAnswer(result); setStatus("Screen understood. Review the guidance below.");
+      setAnswer(result);
+      setStatus("Skydive is speaking…");
+      if ("speechSynthesis" in window) {
+        window.speechSynthesis.cancel();
+        const utterance = new SpeechSynthesisUtterance(result);
+        utterance.onstart = () => setSpeaking(true);
+        utterance.onend = () => { setSpeaking(false); setStatus("Response finished. Tap the microphone to speak again."); };
+        utterance.onerror = () => { setSpeaking(false); setStatus("Response ready. Audio playback was unavailable."); };
+        window.speechSynthesis.speak(utterance);
+      } else { setStatus("Response ready. Audio playback is not supported here."); }
     } catch (error) {
       setStatus(typeof error === "string" ? error : error instanceof Error ? error.message : "Could not analyze the shared screen.");
     } finally { setBusy(false); }
@@ -97,7 +107,7 @@ export default function ScreenCapture() {
   }
 
   function stopSharing() {
-    recognitionRef.current?.stop(); setListening(false);
+    recognitionRef.current?.stop(); window.speechSynthesis?.cancel(); setSpeaking(false); setListening(false);
     streamRef.current?.getTracks().forEach(track => track.stop());
     streamRef.current = null; setActive(false); setAnswer(""); setTask("");
     if (videoRef.current) videoRef.current.srcObject = null;
@@ -131,11 +141,12 @@ export default function ScreenCapture() {
           <button className={listening ? "voice-button listening" : "voice-button"} onClick={() => listening ? recognitionRef.current?.stop() : startListening()} disabled={!active || busy}>
             {listening ? <><MicOff size={18}/> Stop listening</> : <><Mic size={18}/> {busy ? "Please wait…" : "Talk to Skydive"}</>}
           </button>
+          {speaking && <button className="voice-stop-speaking" onClick={() => { window.speechSynthesis.cancel(); setSpeaking(false); setStatus("Voice playback stopped."); }}><VolumeX size={15}/> Stop voice</button>}
           <span className="voice-status">{status}</span>
         </div>
         <p className="screen-privacy"><ShieldCheck size={14}/> Screen sharing starts only when you connect it. The microphone starts only when you press the button. Screen analysis uses your local Ollama model.</p>
         {!ready && <p className="workspace-hint">{status} Setup requires Ollama and qwen2.5vl:3b on the computer.</p>}
-        {answer && <div className="screen-answer"><strong><Sparkles size={15}/> Skydive</strong><p>{answer}</p></div>}
+        {answer && <div className="screen-answer"><strong><Volume2 size={15}/> Skydive said</strong><p>{answer}</p></div>}
       </section>
       <p className="screen-capability-note">Important: voice input and screen understanding are being connected here. Actual mouse/keyboard control and automatic edits are not implemented yet, so Skydive will not pretend it changed anything. Those require a separate permission-controlled desktop automation layer.</p>
     </div>
