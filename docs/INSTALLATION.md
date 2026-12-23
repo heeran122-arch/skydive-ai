@@ -20,7 +20,7 @@ The PWA does not include the Tauri native Rust bridge. The current local Ollama 
 
 ## Windows and macOS
 
-The Tauri desktop bundle is configured to produce native packages. The release workflow builds Windows and macOS packages when a version tag such as v0.4.0 is pushed.
+The Tauri desktop bundle is configured to produce native packages. The `Desktop package validation` workflow builds Windows and macOS installers on pushes, pull requests, or manual dispatch and uploads the generated packages as temporary workflow artifacts. The `Desktop installers` release workflow builds draft release packages when a version tag such as v0.4.0 is pushed.
 
 Unsigned builds may show Windows SmartScreen or macOS Gatekeeper warnings. Public distribution should add platform code signing and notarization credentials before presenting the installers as trusted releases.
 
@@ -36,4 +36,4 @@ The desktop build requires the platform's Tauri prerequisites and Rust toolchain
 
 ## Current status
 
-The PWA manifest, install prompt, service worker, and release workflow are repository configuration. They still need a successful CI run, a deployed HTTPS site, and actual Windows/macOS packaging tests before installers can be called production-ready.
+The PWA manifest, install prompt, service worker, and release workflow are repository configuration. The native packaging workflow must pass on both platforms and the artifacts must be installed and manually smoke-tested before installers can be called production-ready. Builds are not code-signed or notarized yet.
