@@ -55,6 +55,7 @@ export default function App() {
         <button className={`side-item ${page === "video" ? "active" : ""}`} onClick={() => setPage("video")}><Film size={16} /> Video editor</button>
         <button className={`side-item ${page === "settings" ? "active" : ""}`} onClick={() => setPage("settings")}><ShieldCheck size={16} /> Settings & safety</button>
         <div className="sidebar-bottom">
+          <a className="download-link" href="https://github.com/heeran122-arch/skydive-ai/releases" target="_blank" rel="noreferrer">↓ Download Skydive AI</a>
           <div className="connection"><span className="status-dot" /> Local preview</div>
           <div className="profile"><div className="avatar">S</div><div><strong>Skydive workspace</strong><small>Local preview</small></div><ChevronDown size={15} /></div>
         </div>
