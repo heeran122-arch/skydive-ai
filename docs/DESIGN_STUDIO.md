@@ -46,3 +46,22 @@ This is a deterministic procedural geometry exporter. It is not a trained text-t
 ```bash
 python -m pytest tests/test_mesh_builder.py
 ```
+
+## Vehicle livery atlas and project files
+
+The Livery Lab now includes two editable starter panel atlases: sedan and SUV, each laid out on a 2048 × 2048 canvas. The atlas separates left/right side panels, hood, roof, trunk/tailgate, front/rear bumpers, fender strips, and lower trim. Color and agency lettering controls update the atlas.
+
+Exports:
+- SVG atlas for scalable editing.
+- PNG atlas rendered at 2048 × 2048.
+- `.skydive-livery.json` project file containing template choice and editable design settings.
+
+Project persistence:
+- **Save project** stores projects in this browser's local storage.
+- **Open project** imports a previously exported JSON project.
+- **Export project** creates a portable backup.
+- Saved projects are local to the browser profile/device. Clearing site data can erase browser-saved projects, so export backups.
+
+### UV compatibility boundary
+
+These are organized starter panel atlases, not OEM/game-specific UV maps. They do not yet contain validated island coordinates, seam placement, mirroring rules, mesh references, or ER:LC vehicle-specific dimensions. A texture can be exported, but it must be aligned and checked against the exact target vehicle mesh before use. The PNG is a flat color atlas, not a complete PBR material set or a guaranteed drop-in game asset.
