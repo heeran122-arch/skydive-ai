@@ -28,7 +28,7 @@ Skydive is being prepared for native Windows/macOS packages and an installable C
 - `tools/sandbox.py`: Docker-only isolated command runner with no-network and resource limits.
 - `Dockerfile.sandbox`: local image containing common language toolchains.
 - `docs/AUTO_REPAIR_AND_SANDBOX.md`: setup and usage instructions.
-- `data/coding_dataset_v2.jsonl`: 3,000 parameterized examples (1,000 each for Python, JavaScript, and Java).
+- `data/coding_dataset_v2.jsonl`: generated coding curriculum (1,500 each for Python, JavaScript, and Java).
 - `data/generate_coding_dataset.py`: reproducible generator for the parameterized coding corpus.
 - `data/generate_design_dataset.py`: reproducible generator for 150 synthetic design briefs across six design domains.
 - `docs/DESIGN_CAPABILITY.md`: design curriculum, limitations, and training roadmap.
@@ -37,8 +37,8 @@ Skydive is being prepared for native Windows/macOS packages and an installable C
 - `docs/FROM_SCRATCH_MODEL.md`: setup, training, and roadmap.
 - `docs/LOCAL_INFERENCE.md`: inference options and checkpoint requirements.
 - `docs/MODEL_TESTING.md`: model tensor, loss, and gradient test scope.
-- `src/`: desktop interface prototype with training dashboard, interactive coding editor, vehicle-livery concept workspace, and user-controlled screen capture.
-- `src/screen/ScreenCapture.tsx`: user-selected screen/window capture, local OCR, common error detection, and screenshot analysis through a locally running Ollama vision-language model.
+- `src/`: desktop interface with training dashboard, interactive coding editor, vehicle-livery concept workspace, screen understanding, virtual filming, and video editing workspaces.
+- `src/screen/ScreenCapture.tsx`: user-selected screen/window capture, local OCR, common error detection, and screenshot analysis through a locally running Ollama vision-language model.\n- `src/video/VideoStudio.tsx`: permission-gated screen/camera recording plus a multi-clip editor with trim, split, reorder, title overlay, and WebM export.\n- `docs/VIDEO_STUDIO.md`: filming and editing capabilities, setup expectations, privacy boundaries, and remaining work.
 - `src-tauri/src/main.rs`: native local vision bridge to Ollama using the Qwen2.5-VL 3B model by default.
 - `docs/SCREEN_SHARING.md`: screen capture behavior, privacy boundaries, and current integration limits.
 - `src-tauri/`: minimal Tauri desktop shell.
@@ -79,7 +79,7 @@ python -m model.train --device auto
 python -m model.generate --prompt "Skydive AI:" --tokens 80
 ```
 
-The trainer reports train and validation loss and saves the checkpoint with the best validation loss. The default settings are deliberately small for a pipeline smoke test. They do not produce ChatGPT-level ability.
+The trainer reports train, validation, and held-out test token loss and saves the checkpoint with the best validation loss. The default settings are deliberately small for a pipeline smoke test. They do not produce ChatGPT-level ability.
 
 ## Safety principles
 
@@ -98,8 +98,8 @@ The trainer reports train and validation loss and saves the checkpoint with the 
 - [x] Add topic-held-out validation and best-validation checkpoint selection.
 - [x] Add dataset and training-step self-diagnostics.
 - [x] Document the self-debugging workflow and safe execution boundary.
-- [x] Add 1,000 parameterized starter examples each for Python, JavaScript, and Java.
-- [ ] Expand beyond the initial 10 task patterns per language and independently validate every example.
+- [x] Add 1,500 parameterized starter examples each for Python, JavaScript, and Java.
+- [x] Expand the generated curriculum to 15 task patterns per language and validate generated reference examples.
 - [ ] Run tests on a development machine with PyTorch installed and confirm GitHub Actions can start.
 - [ ] Build and evaluate a substantial licensed training corpus.
 - [x] Report token loss on a separate held-out test split after training.\n- [ ] Train, validate, and benchmark the local model with executable coding evaluations.
@@ -112,10 +112,10 @@ The trainer reports train and validation loss and saves the checkpoint with the 
 - [x] Add local multimodal screenshot analysis through Ollama and Qwen2.5-VL.
 - [ ] Bundle and test the local vision runtime/model setup across Windows, macOS, and Linux.
 - [ ] Expand coding data and validate generated programs across supported languages.
-- [x] Add first interactive coding-editor and livery-concept UI prototypes.
+- [x] Add first interactive coding-editor and livery-concept UI prototypes.\n- [x] Add permission-gated screen/camera video recording with WebM download.\n- [x] Add a starter multi-clip video editor with trim, split, reorder, title overlay, and local WebM export.\n- [ ] Add advanced editing features listed in [Video Studio documentation](docs/VIDEO_STUDIO.md).
 - [x] Add starter sedan/SUV panel atlases, SVG/PNG texture export, and local project save/import/export.\n- [ ] Validate game-specific UV coordinates and mesh alignment for supported vehicles.
 
-## Design Studio
+## Video Studio\n\nSee [Virtual Filming and Video Editing](docs/VIDEO_STUDIO.md). The first implementation supports explicit screen/camera capture and basic multi-clip editing. Advanced effects, captions, multi-track mixing, and game camera automation are not yet implemented.\n\n## Design Studio
 
 Skydive now includes a first procedural 3D geometry exporter. See [Design Studio documentation](docs/DESIGN_STUDIO.md) and generate an editable OBJ/MTL phone blockout with:
 
