@@ -10,6 +10,10 @@ The repository is being converted from an API-backed desktop prototype into a lo
 
 This is an honest research baseline, not a capable assistant yet. The included 3,000-row dataset is a starter curriculum with 10 task patterns and 100 parameter variations per language. Many solutions repeat by design, so this is not 3,000 independently authored programs and is not enough to train a capable coding model. A useful model requires a much larger, diverse, carefully reviewed and legally usable dataset, substantial compute, validation, and evaluation.
 
+## Installation
+
+Skydive is being prepared for native Windows/macOS packages and an installable Chrome/Chromebook PWA. See [installation guide](docs/INSTALLATION.md) for platform differences and current limitations. The browser app requires HTTPS deployment; native Ollama vision currently requires the Tauri desktop build.
+
 ## Repository
 
 - `model/tokenizer.py`: fixed UTF-8 byte tokenizer.
