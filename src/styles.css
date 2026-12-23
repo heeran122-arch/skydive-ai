@@ -267,3 +267,23 @@ button{cursor:pointer}
 .download-options a,.download-unavailable{display:block;padding:8px 10px;border-radius:7px;font-size:11px;text-decoration:none;color:#cbd8f1;background:#111b2b;border:1px solid #253650}
 .download-options a:hover{background:#1d2d48;border-color:#6e8fc7}
 .download-unavailable{color:#8290a7;opacity:.8}
+
+
+/* VEXA AI identity: original violet/blue visual system */
+:root{color-scheme:dark}
+body{background:radial-gradient(ellipse at 78% 8%,#24145a 0%,#111632 34%,#080b16 76%)}
+.sidebar{background:rgba(5,8,18,.9);border-right-color:#242044}
+.brand-mark,.welcome-icon{color:#fff;background:linear-gradient(145deg,#7c3aed,#2563eb 72%);border-color:#8065ff;box-shadow:0 0 28px #6537ff44}
+.brand-ai,.welcome h1 span,.settings-page h1 span,.workspace-page h1 span,.design-hero h2 span{color:#a78bfa}
+.side-item.active{background:linear-gradient(100deg,#32166f,#18245a);color:#fff}
+.side-item:hover,.tool-button:hover,.icon-button:hover{background:#211747}
+.download-link{border-color:#55408c;background:#211644;color:#eee8ff}
+.download-link:hover{background:#30205d;border-color:#9b7bff}
+.send-button{background:linear-gradient(135deg,#8b5cf6,#2563eb);color:#fff}
+.design-orb{color:#fff;background:linear-gradient(145deg,#7c3aed,#1d4ed8);border-color:#9272ff;box-shadow:0 0 38px #7144ff55}
+.design-tile-icon{border-color:#59418e;background:#211747;color:#c4b5fd}
+.capability svg{color:#a78bfa}
+.welcome-icon{color:#fff}
+.brand{letter-spacing:-.45px}
+.vexa-mark{display:block;filter:drop-shadow(0 0 5px #a78bfa66)}
+@media(max-width:700px){.brand-mark{width:36px;height:36px}}
