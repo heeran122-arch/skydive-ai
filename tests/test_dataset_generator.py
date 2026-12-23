@@ -19,8 +19,8 @@ def test_generator_emits_expected_language_counts():
         language: sum(row["language"] == language for row in rows)
         for language in ("Python", "JavaScript", "Java")
     }
-    assert len(rows) == 3000
-    assert counts == {"Python": 1000, "JavaScript": 1000, "Java": 1000}
+    assert len(rows) == 4500
+    assert counts == {"Python": 1500, "JavaScript": 1500, "Java": 1500}
 
 
 def test_python_reference_solutions_pass_all_generated_checks():
@@ -32,7 +32,7 @@ def test_python_reference_solutions_pass_all_generated_checks():
         solution, checks = sections(row["text"])
         exec(compile(solution + "\n" + checks, f"<{row['topic']}-{row['variant']}>", "exec"), {})
         count += 1
-    assert count == 1000
+    assert count == 1500
 
 
 def test_javascript_reference_solutions_pass_all_generated_checks(tmp_path):
@@ -50,7 +50,7 @@ def test_javascript_reference_solutions_pass_all_generated_checks(tmp_path):
     script.write_text("\n".join(scripts), encoding="utf-8")
     result = subprocess.run([node, str(script)], capture_output=True, text=True, timeout=60)
     assert result.returncode == 0, result.stderr or result.stdout
-    assert len(scripts) == 1000
+    assert len(scripts) == 1500
 
 
 def test_java_reference_solutions_pass_all_generated_checks(tmp_path):
@@ -96,7 +96,7 @@ def test_java_reference_solutions_pass_all_generated_checks(tmp_path):
         )
         assert result.returncode == 0, f"{topic} checks failed:\n{result.stderr}"
         executed += len(group)
-    assert executed == 1000
+    assert executed == 1500
 
 
 def test_reverse_string_variations_use_reversed_digit_order():
