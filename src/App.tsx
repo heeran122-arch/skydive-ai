@@ -1,4 +1,5 @@
 import { useState } from "react";
+import ScreenCapture from "./screen/ScreenCapture";
 import {
   Activity, ArrowUp, Check, ChevronDown, CircleHelp,
   Eye, LockKeyhole, Paperclip, Pause, ShieldCheck,
@@ -19,7 +20,7 @@ const demoApproval: Approval = {
 
 export default function App() {
   const [message, setMessage] = useState("");
-  const [page, setPage] = useState<"assistant" | "settings" | "training" | "design" | "coding" | "livery">("assistant");
+  const [page, setPage] = useState<"assistant" | "settings" | "training" | "design" | "coding" | "livery" | "screen">("assistant");
   const [approval, setApproval] = useState<Approval | null>(null);
   const [notice, setNotice] = useState("Skydive local model foundation is being prepared. No external AI provider is connected.");
   const [sending, setSending] = useState(false);
@@ -47,7 +48,8 @@ export default function App() {
         <div className="side-label">WORKSPACE</div>
         <button className={`side-item ${page === "assistant" ? "active" : ""}`} onClick={() => setPage("assistant")}><Activity size={16} /> Assistant</button>
         <button className={`side-item ${page === "training" ? "active" : ""}`} onClick={() => setPage("training")}><BrainCircuit size={16} /> Training</button>
-        <button className="side-item" onClick={() => setPage("design")}><Palette size={16} /> Design studio</button>
+        <button className={`side-item ${page === "design" ? "active" : ""}`} onClick={() => setPage("design")}><Palette size={16} /> Design studio</button>
+        <button className={`side-item ${page === "screen" ? "active" : ""}`} onClick={() => setPage("screen")}><Eye size={16} /> Screen sharing</button>
         <button className={`side-item ${page === "settings" ? "active" : ""}`} onClick={() => setPage("settings")}><ShieldCheck size={16} /> Settings & safety</button>
         <div className="sidebar-bottom">
           <div className="connection"><span className="status-dot" /> Local preview</div>
@@ -57,12 +59,12 @@ export default function App() {
 
       <section className="main-panel">
         <header className="topbar">
-          <div className="mode"><span className="mode-dot" /> {page === "training" ? "Training" : page === "design" ? "Design studio" : page === "coding" ? "Coding workspace" : page === "livery" ? "Livery lab" : page === "settings" ? "Settings & safety" : "Assistant"} <ChevronDown size={14} /></div>
+          <div className="mode"><span className="mode-dot" /> {page === "training" ? "Training" : page === "design" ? "Design studio" : page === "coding" ? "Coding workspace" : page === "livery" ? "Livery lab" : page === "screen" ? "Screen sharing" : page === "settings" ? "Settings & safety" : "Assistant"} <ChevronDown size={14} /></div>
           <div className="top-actions"><span className="demo-pill"><span /> MODEL OFFLINE</span><button className="icon-button" aria-label="Help" onClick={() => setNotice("Skydive is currently a UI prototype. It does not capture your screen or control your computer.")}><CircleHelp size={18} /></button></div>
         </header>
 
         <div className={`content ${page === "settings" ? "settings-content" : ""}`}>
-          {page === "settings" ? (
+          {page === "screen" ? <ScreenCapture /> : page === "settings" ? (
             <div className="settings-page">
               <div className="eyebrow">PREFERENCES</div>
               <h1>Settings <span>& safety</span></h1>
@@ -189,7 +191,7 @@ export default function App() {
             <div className="prompt-footer"><div className="prompt-tools"><button className="tool-button" aria-label="Attach file" onClick={() => setNotice("File attachments are not available in this prototype.")}><Paperclip size={17} /></button><span className="safe-label"><LockKeyhole size={12} /> Private by design</span></div><button className="send-button" aria-label="Send message" onClick={sendMessage} disabled={sending || !message.trim()}>{sending ? <span className="send-spinner" /> : <ArrowUp size={18} />}</button></div>
           </div>
           <div className="quick-actions">
-            <button onClick={() => setNotice("Screen sharing is not connected. This prototype does not access your screen.")}><Eye size={14} /> Understand my screen</button>
+            <button onClick={() => setPage("screen")}><Eye size={14} /> Understand my screen</button>
             <button onClick={() => setApproval(demoApproval)}><ShieldCheck size={14} /> Preview approval flow</button>
             <button onClick={() => setNotice("Emergency stop is reserved for the native desktop companion. No actions are running.")}><Square size={13} /> Emergency stop</button>
           </div>
