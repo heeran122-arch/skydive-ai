@@ -2,8 +2,8 @@ name: Desktop installers
 
 on:
   push:
-    tags:
-      - "v*"
+    branches: [main]
+  workflow_dispatch:
 
 permissions:
   contents: write
@@ -14,6 +14,8 @@ jobs:
       fail-fast: false
       matrix:
         include:
+          - platform: ubuntu-22.04
+            bundles: deb,appimage
           - platform: windows-latest
             bundles: nsis,msi
           - platform: macos-latest
@@ -22,6 +24,12 @@ jobs:
     steps:
       - name: Check out repository
         uses: actions/checkout@v4
+
+      - name: Install Linux build dependencies
+        if: runner.os == 'Linux'
+        run: |
+          sudo apt-get update
+          sudo apt-get install -y build-essential curl wget file libssl-dev libayatana-appindicator3-dev librsvg2-dev patchelf libwebkit2gtk-4.1-dev
 
       - name: Set up Node.js
         uses: actions/setup-node@v4
@@ -37,14 +45,14 @@ jobs:
       - name: Generate native application icons
         run: npx tauri icon public/icons/skydive.svg
 
-      - name: Build and attach desktop installers
+      - name: Build and publish desktop installers
         uses: tauri-apps/tauri-action@v0
         env:
           GITHUB_TOKEN: ${{ secrets.GITHUB_TOKEN }}
         with:
-          tagName: ${{ github.ref_name }}
-          releaseName: "Skydive AI ${{ github.ref_name }}"
+          tagName: v0.4.0
+          releaseName: Skydive AI v0.4.0
           releaseBody: "Skydive AI desktop installers. Review the installation guide and platform limitations before installing."
-          releaseDraft: true
+          releaseDraft: false
           prerelease: false
           args: --bundles ${{ matrix.bundles }}
