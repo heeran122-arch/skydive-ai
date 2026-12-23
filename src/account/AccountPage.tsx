@@ -82,6 +82,7 @@ export default function AccountPage() {
     const redirectTo = window.location.origin + window.location.pathname + "?account=1";
     const url = new URL(supabaseUrl + "/auth/v1/authorize");
     url.searchParams.set("provider", provider);
+    url.searchParams.set("apikey", supabaseKey);
     url.searchParams.set("redirect_to", redirectTo);
     window.location.assign(url.toString());
   }
