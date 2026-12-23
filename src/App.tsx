@@ -44,11 +44,11 @@ export default function App() {
           <details className="download-menu">
             <summary className="download-link">↓ Download Vexa AI</summary>
             <div className="download-options">
-              <a href="https://github.com/heeran122-arch/vexa-ai/releases/download/v0.4.0/Vexa.AI_0.4.0_x64-setup.exe">Windows · EXE installer</a>
-              <a href="https://github.com/heeran122-arch/vexa-ai/releases/download/v0.4.0/Vexa.AI_0.4.0_x64_en-US.msi">Windows · MSI installer</a>
-              <a href="https://github.com/heeran122-arch/vexa-ai/releases/download/v0.4.0/Vexa.AI_0.4.0_amd64.AppImage">Linux · AppImage</a>
-              <a href="https://github.com/heeran122-arch/vexa-ai/releases/download/v0.4.0/Vexa.AI_0.4.0_amd64.deb">Linux · DEB package</a>
-              <span className="download-unavailable">macOS · Coming soon</span>
+              <a href="https://github.com/heeran122-arch/skydive-ai/releases/download/v0.4.0/Skydive.AI_0.4.0_x64-setup.exe">Windows · EXE installer</a>
+              <a href="https://github.com/heeran122-arch/skydive-ai/releases/download/v0.4.0/Skydive.AI_0.4.0_x64_en-US.msi">Windows · MSI installer</a>
+              <a href="https://github.com/heeran122-arch/skydive-ai/releases/download/v0.4.0/Skydive.AI_0.4.0_amd64.AppImage">Linux · AppImage</a>
+              <a href="https://github.com/heeran122-arch/skydive-ai/releases/download/v0.4.0/Skydive.AI_0.4.0_amd64.deb">Linux · DEB package</a>
+              <span className="download-unavailable">macOS · Coming soon</span><span className="download-unavailable">Existing desktop installers use the previous branding; Vexa installers need a rebuild.</span>
             </div>
           </details>
           <div className="connection"><span className="status-dot" /> Local preview</div>
