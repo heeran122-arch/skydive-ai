@@ -6,10 +6,11 @@ Skydive has two distribution paths: native desktop installers and an installable
 
 The web app is configured as a Progressive Web App (PWA).
 
-1. The repository deployment workflow publishes the PWA to GitHub Pages on pushes to the main branch. The expected site address is https://heeran122-arch.github.io/skydive-ai/ once Pages deployment succeeds.
-2. Open the site in current Google Chrome.
-3. Use the **Install app** button when Chrome offers it, or use Chrome's **Install page as app** option from the browser menu.
-4. On Chromebook, the installed app appears in the launcher and opens in its own window.
+1. In the repository, open **Settings → Pages** and set **Build and deployment → Source** to **GitHub Actions**. The workflow cannot enable Pages itself because GitHub blocks the repository token from creating the Pages site.
+2. The deployment workflow then publishes the PWA on pushes to the main branch. The expected site address is https://heeran122-arch.github.io/skydive-ai/ once deployment succeeds.
+3. Open the site in current Google Chrome.
+4. Use the **Install app** button when Chrome offers it, or use Chrome's **Install page as app** option from the browser menu.
+5. On Chromebook, the installed app appears in the launcher and opens in its own window.
 
 The PWA uses a web manifest, app icon, service worker, and a small offline app shell. A first visit still requires an internet connection so the app files can be downloaded. Updates are delivered by the website and service worker.
 
