@@ -221,3 +221,7 @@ button{cursor:pointer}
 .screen-answer p{white-space:pre-wrap;overflow-wrap:anywhere;color:#d6e0f2;font-size:12px;line-height:1.7;margin:10px 0 0}
 .screen-capability-note{font-size:10px;line-height:1.6;color:#8291aa;margin:12px 2px}
 @media(max-width:700px){.screen-first-card,.screen-task-card{padding:13px}.screen-live-wrap,.screen-empty{min-height:190px}}
+
+.screen-live-wrap{position:relative}
+.screen-live-hidden{visibility:hidden}
+.screen-empty-overlay{position:absolute;inset:0;min-height:0;border:0;border-radius:0}
