@@ -28,9 +28,6 @@ export default function App() {
   const [sending, setSending] = useState(false);
   const [codeLanguage, setCodeLanguage] = useState("Python");
   const [codeDraft, setCodeDraft] = useState("def greet(name):\n    return f\"Hello, {name}!\"\n\nprint(greet(\"Skydive\"))");
-  const [primaryColor, setPrimaryColor] = useState("#152b52");
-  const [accentColor, setAccentColor] = useState("#e8edf5");
-  const [vehicleText, setVehicleText] = useState("STATE PATROL");
   async function sendMessage() {
     const prompt = message.trim();
     if (!prompt || sending) return;
@@ -87,17 +84,17 @@ export default function App() {
               <h1>Training <span>workspace</span></h1>
               <p className="workspace-intro">The local model is still randomly initialized until you run training on your computer. Dataset splitting and held-out validation are now part of the pipeline.</p>
               <div className="metric-grid">
-                <div className="metric-card"><Database size={18}/><strong>3,000</strong><small>Dataset rows</small></div>
+                <div className="metric-card"><Database size={18}/><strong>4,500</strong><small>Dataset rows</small></div>
                 <div className="metric-card"><Code2 size={18}/><strong>3</strong><small>Languages</small></div>
                 <div className="metric-card"><Cpu size={18}/><strong>Not started</strong><small>Training status</small></div>
               </div>
               <section className="workspace-card">
                 <div className="workspace-card-head"><div><strong>Dataset validation</strong><small>Latest repository inspection</small></div><span className="workspace-tag good">STRUCTURE CHECKED</span></div>
-                <div className="language-row"><span>Python</span><strong>1,000 examples</strong></div>
-                <div className="language-row"><span>JavaScript</span><strong>1,000 examples</strong></div>
-                <div className="language-row"><span>Java</span><strong>1,000 examples</strong></div>
-                <div className="language-row"><span>Train / validation / test</span><strong>2,400 / 300 / 300</strong></div>
-                <p className="workspace-hint">All 3,000 JSONL records parsed and include task, reference-solution, and test sections. The examples are parameterized starter exercises, not 3,000 independently authored programs.</p>
+                <div className="language-row"><span>Python</span><strong>1,500 examples</strong></div>
+                <div className="language-row"><span>JavaScript</span><strong>1,500 examples</strong></div>
+                <div className="language-row"><span>Java</span><strong>1,500 examples</strong></div>
+                <div className="language-row"><span>Train / validation / test</span><strong>3,600 / 450 / 450</strong></div>
+                <p className="workspace-hint">All 4,500 generated JSONL records parsed and include task, reference-solution, and test sections. The examples are parameterized starter exercises, not 3,000 independently authored programs.</p>
               </section>
               <section className="workspace-card">
                 <div className="workspace-card-head"><div><strong>Run training on your computer</strong><small>After installing the dependencies from the laptop setup guide</small></div><span className="workspace-tag">LOCAL ONLY</span></div>
