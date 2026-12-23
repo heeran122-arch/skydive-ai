@@ -6,7 +6,7 @@ Skydive has two distribution paths: native desktop installers and an installable
 
 The web app is configured as a Progressive Web App (PWA).
 
-1. Deploy the Vite site to a secure HTTPS origin.
+1. The repository deployment workflow publishes the PWA to GitHub Pages on pushes to the main branch. The expected site address is https://heeran122-arch.github.io/skydive-ai/ once Pages deployment succeeds.
 2. Open the site in current Google Chrome.
 3. Use the **Install app** button when Chrome offers it, or use Chrome's **Install page as app** option from the browser menu.
 4. On Chromebook, the installed app appears in the launcher and opens in its own window.
