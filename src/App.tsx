@@ -93,7 +93,7 @@ export default function App() {
                 <div className="language-row"><span>Python</span><strong>1,500 examples</strong></div>
                 <div className="language-row"><span>JavaScript</span><strong>1,500 examples</strong></div>
                 <div className="language-row"><span>Java</span><strong>1,500 examples</strong></div>
-                <div className="language-row"><span>Train / validation / test</span><strong>3,600 / 450 / 450</strong></div>
+                <div className="language-row"><span>Train / validation / test</span><strong>3,900 / 300 / 300</strong></div>
                 <p className="workspace-hint">All 4,500 generated JSONL records parsed and include task, reference-solution, and test sections. The examples are parameterized starter exercises, not 3,000 independently authored programs.</p>
               </section>
               <section className="workspace-card">
