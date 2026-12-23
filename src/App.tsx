@@ -6,7 +6,7 @@ import VideoStudio from "./video/VideoStudio";
 import {
   Activity, ArrowUp, Check, ChevronDown, CircleHelp,
   Eye, LockKeyhole, Paperclip, Pause, ShieldCheck,
-  Sparkles, Square, X, BrainCircuit, Code2, Palette, Database, Cpu, Terminal, FileCode, FolderKanban
+  Sparkles, Square, X, BrainCircuit, Code2, Palette, Database, Cpu, Terminal, FileCode, FolderKanban, Film, Video
 } from "lucide-react";
 
 type Approval = {
