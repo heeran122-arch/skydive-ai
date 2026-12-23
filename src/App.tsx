@@ -3,10 +3,12 @@ import ScreenCapture from "./screen/ScreenCapture";
 import InstallPrompt from "./pwa/InstallPrompt";
 import LiveryStudio from "./livery/LiveryStudio";
 import VideoStudio from "./video/VideoStudio";
+import Companion from "./companion/Companion";
+import AccountPage from "./account/AccountPage";
 import {
-  Activity, ArrowUp, Check, ChevronDown, CircleHelp,
-  Eye, LockKeyhole, Paperclip, Pause, ShieldCheck,
-  Sparkles, Square, X, BrainCircuit, Code2, Palette, Database, Cpu, Terminal, FileCode, FolderKanban, Film, Video
+  Activity, Check, ChevronDown, CircleHelp,
+  Eye, LockKeyhole, Pause, ShieldCheck,
+  Sparkles, X, BrainCircuit, Code2, Palette, Database, Cpu, Terminal, FileCode, FolderKanban, Film, Video
 } from "lucide-react";
 
 type Approval = {
@@ -15,28 +17,14 @@ type Approval = {
   target: string;
 };
 
-const demoApproval: Approval = {
-  title: "Send a message",
-  detail: "This is a simulated request. No message will be sent.",
-  target: "Demo recipient · “Hey, just checking in!”"
-};
-
 export default function App() {
-  const [message, setMessage] = useState("");
   const [page, setPage] = useState<"assistant" | "settings" | "training" | "design" | "coding" | "livery" | "screen" | "filming" | "video">("assistant");
   const [approval, setApproval] = useState<Approval | null>(null);
   const [notice, setNotice] = useState("Skydive local model foundation is being prepared. No external AI provider is connected.");
-  const [sending, setSending] = useState(false);
   const [codeLanguage, setCodeLanguage] = useState("Python");
   const [codeDraft, setCodeDraft] = useState("def greet(name):\n    return f\"Hello, {name}!\"\n\nprint(greet(\"Skydive\"))");
-  async function sendMessage() {
-    const prompt = message.trim();
-    if (!prompt || sending) return;
-    setSending(true);
-    setMessage("");
-    setNotice("Skydive's from-scratch model is being built. Its weights are randomly initialized and it is not ready to answer yet. Train and evaluate the local model before enabling chat.");
-    setSending(false);
-  }
+  if (new URLSearchParams(window.location.search).get("account") === "1") return <AccountPage />;
+  if (new URLSearchParams(window.location.search).get("companion") === "1") return <Companion />;
 
   return (
     <main className="shell">
@@ -63,7 +51,7 @@ export default function App() {
       <section className="main-panel">
         <header className="topbar">
           <div className="mode"><span className="mode-dot" /> {page === "training" ? "Training" : page === "design" ? "Design studio" : page === "coding" ? "Coding workspace" : page === "livery" ? "Livery lab" : page === "screen" ? "My screen" : page === "filming" ? "Filming studio" : page === "video" ? "Video editor" : page === "settings" ? "Settings & safety" : "Assistant"} <ChevronDown size={14} /></div>
-          <div className="top-actions"><InstallPrompt /><span className="demo-pill"><span /> MODEL OFFLINE</span><button className="icon-button" aria-label="Help" onClick={() => setNotice("Share your screen in My screen to let local vision inspect it. Mouse and keyboard control are not enabled yet.")}><CircleHelp size={18} /></button></div>
+          <div className="top-actions"><a className="account-open-link" href="?account=1">Account / Sign in</a><InstallPrompt /><span className="demo-pill"><span /> MODEL OFFLINE</span><button className="icon-button" aria-label="Help" onClick={() => setNotice("Share your screen in My screen to let local vision inspect it. Mouse and keyboard control are not enabled yet.")}><CircleHelp size={18} /></button></div>
         </header>
 
         <div className={`content ${page === "settings" ? "settings-content" : ""}`}>

@@ -18,9 +18,11 @@ The PWA uses a web manifest, app icon, service worker, and a small offline app s
 
 The PWA does not include the Tauri native Rust bridge. The current local Ollama screenshot-analysis command therefore works only in the native desktop build. Screen capture and local OCR depend on browser permissions and browser support. Native file access, command execution, and computer control are not exposed to the PWA.
 
-## Windows and macOS
+## Windows, macOS, and Linux
 
-The Tauri desktop bundle is configured to produce native packages. The `Desktop package validation` workflow builds Windows and macOS installers on pushes, pull requests, or manual dispatch and uploads the generated packages as temporary workflow artifacts. The `Desktop installers` release workflow builds draft release packages when a version tag such as v0.4.0 is pushed.
+The Tauri desktop validation workflow builds native packages on Windows, macOS, and Ubuntu 24.04. Successful workflow runs upload the generated packages as temporary workflow artifacts. The desktop release workflow can build draft release packages when a version tag such as v0.4.0 is pushed.
+
+Linux packaging requires the Tauri v2 system libraries, including WebKitGTK 4.1. On Ubuntu 24.04, the required build packages are listed in `src-tauri/README.md`. Other distributions need their matching Tauri prerequisites.
 
 Unsigned builds may show Windows SmartScreen or macOS Gatekeeper warnings. Public distribution should add platform code signing and notarization credentials before presenting the installers as trusted releases.
 
@@ -36,4 +38,4 @@ The desktop build requires the platform's Tauri prerequisites and Rust toolchain
 
 ## Current status
 
-The PWA manifest, install prompt, service worker, and release workflow are repository configuration. The native packaging workflow must pass on both platforms and the artifacts must be installed and manually smoke-tested before installers can be called production-ready. Builds are not code-signed or notarized yet.
+The PWA manifest, install prompt, service worker, and release workflow are repository configuration. The native packaging workflow must pass on all three platforms and the artifacts must be installed and manually smoke-tested before installers can be called production-ready. Builds are not code-signed or notarized yet.
