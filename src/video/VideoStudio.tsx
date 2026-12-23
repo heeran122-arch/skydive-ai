@@ -66,8 +66,7 @@ export function VideoRecorder() {
         previewRef.current.srcObject = stream;
         await previewRef.current.play().catch(() => undefined);
       }
-      const mimeType = ["video/webm;codecs=vp9,opus", "video/webm;codecs=vp8,opus", "video/webm"].find(type => MediaRecorder.isTypeSupported(type));
-      const recorder = new MediaRecorder(stream, mimeType ? { mimeType } : undefined);
+      const recorder = new MediaRecorder(stream, { mimeType });
       chunksRef.current = [];
       recorder.ondataavailable = event => { if (event.data.size) chunksRef.current.push(event.data); };
       recorder.onerror = () => setStatus("The browser reported a recording error. Try a shorter capture.");
@@ -274,8 +273,7 @@ export function VideoEditor() {
       await audioContext.resume();
       const videoStream = canvas.captureStream(30);
       const combined = new MediaStream([...videoStream.getVideoTracks(), ...destination.stream.getAudioTracks()]);
-      const mimeType = ["video/webm;codecs=vp9,opus", "video/webm;codecs=vp8,opus", "video/webm"].find(type => MediaRecorder.isTypeSupported(type));
-      recorder = new MediaRecorder(combined, mimeType ? { mimeType } : undefined);
+      recorder = new MediaRecorder(combined, { mimeType });
       recorder.ondataavailable = event => { if (event.data.size) chunks.push(event.data); };
       const draw = () => {
         if (video.readyState >= 2) {
