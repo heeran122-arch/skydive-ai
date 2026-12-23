@@ -1,4 +1,4 @@
-name: Deploy Skydive PWA to GitHub Pages
+name: Deploy Vexa AI to GitHub Pages
 
 on:
   push:
