@@ -30,7 +30,7 @@ python -m pytest
 python -m model.train --device auto
 ```
 
-The generated curriculum contains 10 task patterns and 100 parameter variations per language. Its reference tests are starter examples, not an independently authored or comprehensive coding benchmark. The short command is only a pipeline test. For useful results, the project needs a carefully curated, diverse, legally usable dataset, much larger compute, longer training, validation data, and repeated evaluation. Do not put private conversations, credentials, personal records, or copyrighted books into the dataset without appropriate rights and consent.
+The generated curriculum contains 10 task patterns and 100 parameter variations per language. Its reference tests are starter examples, not an independently authored or comprehensive coding benchmark. The short command is only a pipeline test. Training selects the best checkpoint by validation loss and then reports token loss on a separate held-out test split. This is a leakage check and language-model metric, not proof that generated code works. Coding ability must be measured with held-out executable tests. For useful results, the project needs a carefully curated, diverse, legally usable dataset, much larger compute, longer training, validation data, and repeated evaluation. Do not put private conversations, credentials, personal records, or copyrighted books into the dataset without appropriate rights and consent.
 
 ## Generate
 
