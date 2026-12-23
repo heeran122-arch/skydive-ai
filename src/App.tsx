@@ -48,6 +48,7 @@ export default function App() {
         <button className={`side-item ${page === "assistant" ? "active" : ""}`} onClick={() => setPage("assistant")}><Activity size={16} /> Assistant</button>
         <button className={`side-item ${page === "training" ? "active" : ""}`} onClick={() => setPage("training")}><BrainCircuit size={16} /> Training</button>
         <button className={`side-item ${page === "design" ? "active" : ""}`} onClick={() => setPage("design")}><Palette size={16} /> Design studio</button>
+        <button className={`side-item ${page === "livery" ? "active" : ""}`} onClick={() => setPage("livery")}><Palette size={16} /> Livery lab</button>
         <button className={`side-item ${page === "screen" ? "active" : ""}`} onClick={() => setPage("screen")}><Eye size={16} /> Screen sharing</button>
         <button className={`side-item ${page === "settings" ? "active" : ""}`} onClick={() => setPage("settings")}><ShieldCheck size={16} /> Settings & safety</button>
         <div className="sidebar-bottom">
