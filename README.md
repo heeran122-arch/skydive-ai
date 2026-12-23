@@ -33,7 +33,9 @@ This is an honest research baseline, not a capable assistant yet. The included 3
 - `docs/FROM_SCRATCH_MODEL.md`: setup, training, and roadmap.
 - `docs/LOCAL_INFERENCE.md`: inference options and checkpoint requirements.
 - `docs/MODEL_TESTING.md`: model tensor, loss, and gradient test scope.
-- `src/`: desktop interface prototype with training dashboard, interactive coding editor, and vehicle-livery concept workspace.
+- `src/`: desktop interface prototype with training dashboard, interactive coding editor, vehicle-livery concept workspace, and user-controlled screen capture.
+- `src/screen/ScreenCapture.tsx`: user-selected screen/window capture with manual still screenshot preview.
+- `docs/SCREEN_SHARING.md`: screen capture behavior, privacy boundaries, and current integration limits.
 - `src-tauri/`: minimal Tauri desktop shell.
 
 ## Sandboxed code checks and automatic repair
