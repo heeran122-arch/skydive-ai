@@ -3,6 +3,7 @@ import ScreenCapture from "./screen/ScreenCapture";
 import InstallPrompt from "./pwa/InstallPrompt";
 import LiveryStudio from "./livery/LiveryStudio";
 import VideoStudio from "./video/VideoStudio";
+import Companion from "./companion/Companion";
 import {
   Activity, ArrowUp, Check, ChevronDown, CircleHelp,
   Eye, LockKeyhole, Paperclip, Pause, ShieldCheck,
@@ -37,6 +38,8 @@ export default function App() {
     setNotice("Skydive's from-scratch model is being built. Its weights are randomly initialized and it is not ready to answer yet. Train and evaluate the local model before enabling chat.");
     setSending(false);
   }
+
+  if (new URLSearchParams(window.location.search).get("companion") === "1") return <Companion />;
 
   return (
     <main className="shell">
