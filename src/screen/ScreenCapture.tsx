@@ -113,11 +113,10 @@ export default function ScreenCapture() {
           <div><strong>Your screen</strong><small>{active ? "Skydive can see the screen you selected." : "Nothing is shared until you choose a screen."}</small></div>
           <span className={active ? "workspace-tag good" : "workspace-tag"}>{active ? "SHARING" : "NOT SHARED"}</span>
         </div>
-        {active ? (
-          <div className="screen-live-wrap"><video ref={videoRef} className="screen-live" muted playsInline autoPlay /></div>
-        ) : (
-          <div className="screen-empty"><MonitorUp size={34}/><strong>Your desktop appears here</strong><span>Choose a screen or app window to begin.</span></div>
-        )}
+        <div className="screen-live-wrap">
+          <video ref={videoRef} className={active ? "screen-live" : "screen-live screen-live-hidden"} muted playsInline autoPlay />
+          {!active && <div className="screen-empty screen-empty-overlay"><MonitorUp size={34}/><strong>Your desktop appears here</strong><span>Choose a screen or app window to begin.</span></div>}
+        </div>
         <div className="screen-actions">
           {!active ? <button className="screen-action primary" onClick={startSharing}><MonitorUp size={16}/> Share my screen</button> :
             <button className="screen-action stop" onClick={stopSharing}><Square size={14}/> Stop sharing</button>}
