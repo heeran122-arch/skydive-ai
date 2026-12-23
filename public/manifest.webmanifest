@@ -1,12 +1,12 @@
 {
-  "id": "/",
+  "id": "./",
   "name": "Skydive AI",
   "short_name": "Skydive",
   "description": "A user-controlled AI workspace.",
-  "start_url": "/",
-  "scope": "/",
+  "start_url": "./",
+  "scope": "./",
   "display": "standalone",
   "background_color": "#090d18",
   "theme_color": "#090d18",
-  "icons": [{"src": "/icons/skydive.svg", "sizes": "any", "type": "image/svg+xml", "purpose": "any maskable"}]
+  "icons": [{"src": "./icons/skydive.svg", "sizes": "any", "type": "image/svg+xml", "purpose": "any maskable"}]
 }
