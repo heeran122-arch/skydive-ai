@@ -177,6 +177,12 @@ export default function App() {
           </>
           )}
         </div>
+        <nav className="mobile-nav" aria-label="Main navigation">
+          <button className={page === "assistant" ? "active" : ""} onClick={() => setPage("assistant")}><Activity size={19}/><span>Home</span></button>
+          <button className={page === "screen" ? "active" : ""} onClick={() => setPage("screen")}><Eye size={19}/><span>Screen</span></button>
+          <button className={page === "video" || page === "filming" ? "active" : ""} onClick={() => setPage("video")}><Film size={19}/><span>Studio</span></button>
+          <button className={page === "settings" ? "active" : ""} onClick={() => setPage("settings")}><ShieldCheck size={19}/><span>Settings</span></button>
+        </nav>
       </section>
     </main>
   );
