@@ -1,4 +1,4 @@
-name: Skydive Bootstrap Check
+name: Vexa AI Bootstrap Check
 
 on:
   push:
@@ -9,12 +9,12 @@ permissions:
   contents: read
 
 concurrency:
-  group: skydive-bootstrap-${{ github.ref }}
+  group: vexa-bootstrap-${{ github.ref }}
   cancel-in-progress: true
 
 jobs:
   bootstrap:
-    name: Verify repository bootstrap
+    name: Verify Vexa repository bootstrap
     runs-on: ubuntu-latest
     timeout-minutes: 10
     steps:
