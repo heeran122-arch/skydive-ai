@@ -643,3 +643,26 @@ body{
   .sidebar{background:#eae7dd}
   .side-item.active{background:#d9e3d8;color:#214b38}
 }
+
+
+/* Native mobile layout */
+.mobile-nav{display:none}
+@media(max-width:700px){
+  .shell{display:block;min-height:100dvh;padding-bottom:76px}
+  .sidebar{display:none}
+  .main-panel{width:100%;min-height:100dvh}
+  .topbar{height:58px;padding:0 16px;position:sticky;top:0;z-index:5;background:rgba(9,13,24,.94);backdrop-filter:blur(14px)}
+  .content{padding:28px 16px 32px;max-width:100%;}
+  .settings-content{padding-top:28px}
+  .mobile-nav{display:grid;grid-template-columns:repeat(4,1fr);position:fixed;z-index:20;bottom:0;left:0;right:0;min-height:72px;padding:8px 8px calc(8px + env(safe-area-inset-bottom));background:rgba(10,15,26,.97);border-top:1px solid #26334a;backdrop-filter:blur(18px)}
+  .mobile-nav button{display:flex;flex-direction:column;align-items:center;justify-content:center;gap:5px;border:0;background:transparent;color:#8291aa;font-size:10px;padding:5px}
+  .mobile-nav button.active{color:#a9baff}
+  .mobile-nav button.active svg{filter:drop-shadow(0 0 7px #91a8ff66)}
+  .top-actions{gap:9px}.demo-pill{font-size:8px;padding:5px 7px}.icon-button{padding:5px}
+  .welcome h1{font-size:36px;letter-spacing:-1.5px}.welcome p{font-size:12px}
+  .capability-grid{grid-template-columns:1fr;gap:8px;margin:22px 0 14px}
+  .capability{display:grid;grid-template-columns:22px 1fr;align-items:center;padding:11px 12px}
+  .capability span{grid-column:2}
+  .prompt-area textarea{font-size:16px}
+  .settings-card,.workspace-card{padding:14px}
+}
