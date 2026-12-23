@@ -1,12 +1,12 @@
 {
   "id": "./",
-  "name": "Skydive AI",
-  "short_name": "Skydive",
-  "description": "A user-controlled AI workspace.",
+  "name": "Vexa AI",
+  "short_name": "Vexa",
+  "description": "A user-controlled AI workspace by Vexa.",
   "start_url": "./",
   "scope": "./",
   "display": "standalone",
-  "background_color": "#090d18",
-  "theme_color": "#090d18",
-  "icons": [{"src": "./icons/skydive.svg", "sizes": "any", "type": "image/svg+xml", "purpose": "any maskable"}]
+  "background_color": "#080b16",
+  "theme_color": "#080b16",
+  "icons": [{"src": "./icons/vexa.svg", "sizes": "any", "type": "image/svg+xml", "purpose": "any maskable"}]
 }
