@@ -1,5 +1,6 @@
 import { useState } from "react";
 import ScreenCapture from "./screen/ScreenCapture";
+import InstallPrompt from "./pwa/InstallPrompt";
 import {
   Activity, ArrowUp, Check, ChevronDown, CircleHelp,
   Eye, LockKeyhole, Paperclip, Pause, ShieldCheck,
@@ -60,7 +61,7 @@ export default function App() {
       <section className="main-panel">
         <header className="topbar">
           <div className="mode"><span className="mode-dot" /> {page === "training" ? "Training" : page === "design" ? "Design studio" : page === "coding" ? "Coding workspace" : page === "livery" ? "Livery lab" : page === "screen" ? "Screen sharing" : page === "settings" ? "Settings & safety" : "Assistant"} <ChevronDown size={14} /></div>
-          <div className="top-actions"><span className="demo-pill"><span /> MODEL OFFLINE</span><button className="icon-button" aria-label="Help" onClick={() => setNotice("Skydive is currently a UI prototype. It does not capture your screen or control your computer.")}><CircleHelp size={18} /></button></div>
+          <div className="top-actions"><InstallPrompt /><span className="demo-pill"><span /> MODEL OFFLINE</span><button className="icon-button" aria-label="Help" onClick={() => setNotice("Skydive is currently a UI prototype. It does not capture your screen or control your computer.")}><CircleHelp size={18} /></button></div>
         </header>
 
         <div className={`content ${page === "settings" ? "settings-content" : ""}`}>
