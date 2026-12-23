@@ -1,0 +1,38 @@
+# Install Skydive AI
+
+Skydive has two distribution paths: native desktop installers and an installable browser app.
+
+## Chrome and Chromebook
+
+The web app is configured as a Progressive Web App (PWA).
+
+1. Deploy the Vite site to a secure HTTPS origin.
+2. Open the site in current Google Chrome.
+3. Use the **Install app** button when Chrome offers it, or use Chrome's **Install page as app** option from the browser menu.
+4. On Chromebook, the installed app appears in the launcher and opens in its own window.
+
+The PWA uses a web manifest, app icon, service worker, and a small offline app shell. A first visit still requires an internet connection so the app files can be downloaded. Updates are delivered by the website and service worker.
+
+### Browser feature limits
+
+The PWA does not include the Tauri native Rust bridge. The current local Ollama screenshot-analysis command therefore works only in the native desktop build. Screen capture and local OCR depend on browser permissions and browser support. Native file access, command execution, and computer control are not exposed to the PWA.
+
+## Windows and macOS
+
+The Tauri desktop bundle is configured to produce native packages. The release workflow builds Windows and macOS packages when a version tag such as v0.4.0 is pushed.
+
+Unsigned builds may show Windows SmartScreen or macOS Gatekeeper warnings. Public distribution should add platform code signing and notarization credentials before presenting the installers as trusted releases.
+
+## Build locally
+
+```bash
+npm install
+npm run build
+npm run desktop:build
+```
+
+The desktop build requires the platform's Tauri prerequisites and Rust toolchain. See the Tauri v2 prerequisites for the operating system being used.
+
+## Current status
+
+The PWA manifest, install prompt, service worker, and release workflow are repository configuration. They still need a successful CI run, a deployed HTTPS site, and actual Windows/macOS packaging tests before installers can be called production-ready.
