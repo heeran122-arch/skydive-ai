@@ -168,16 +168,19 @@ export default function App() {
             </div>
           )}
 
-          <div className="prompt-area">
-            <textarea value={message} onChange={(e) => setMessage(e.target.value)} onKeyDown={(e) => { if (e.key === "Enter" && !e.shiftKey) { e.preventDefault(); sendMessage(); } }} placeholder="Ask Skydive anything..." rows={2} disabled={sending} />
-            <div className="prompt-footer"><div className="prompt-tools"><button className="tool-button" aria-label="Attach file" onClick={() => setNotice("File attachments are not available in this prototype.")}><Paperclip size={17} /></button><span className="safe-label"><LockKeyhole size={12} /> Private by design</span></div><button className="send-button" aria-label="Send message" onClick={sendMessage} disabled={sending || !message.trim()}>{sending ? <span className="send-spinner" /> : <ArrowUp size={18} />}</button></div>
-          </div>
+          <section className="voice-home-card">
+            <div className="voice-home-orb"><Sparkles size={27}/></div>
+            <h2>Talk. Show. Get it done.</h2>
+            <p>Connect your screen and tell Skydive what you need. No typing commands and no pasting clips.</p>
+            <button className="voice-home-button" onClick={() => setPage("screen")}><Eye size={17}/> Start voice session <span>↗</span></button>
+            <small>Microphone and screen access are only used after you turn them on.</small>
+          </section>
           <div className="quick-actions">
-            <button onClick={() => setPage("screen")}><Eye size={14} /> Share my screen</button>
-            <button onClick={() => setApproval(demoApproval)}><ShieldCheck size={14} /> Preview approval flow</button>
-            <button onClick={() => setNotice("Emergency stop is reserved for the native desktop companion. No actions are running.")}><Square size={13} /> Emergency stop</button>
+            <button onClick={() => setPage("screen")}><Eye size={14} /> My screen</button>
+            <button onClick={() => setPage("filming")}><Video size={14} /> Record video</button>
+            <button onClick={() => setPage("video")}><Film size={14} /> Edit video</button>
           </div>
-          <div className="footer-note"><LockKeyhole size={12} /> No real computer actions are enabled in this preview.</div>
+          <div className="footer-note"><LockKeyhole size={12} /> Voice and screen understanding are available in the desktop workflow. Computer control is not connected yet.</div>
           </>
           )}
         </div>
