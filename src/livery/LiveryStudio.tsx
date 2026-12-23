@@ -30,7 +30,6 @@ const TEMPLATES: Template[] = [
 ];
 
 const STORAGE_KEY = "skydive.livery.projects.v1";
-const uid = () => `livery-${Date.now()}-${Math.random().toString(36).slice(2, 8)}`;
 
 export default function LiveryStudio() {
   const [name, setName] = useState("Untitled patrol livery");
