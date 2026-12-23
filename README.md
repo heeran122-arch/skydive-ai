@@ -1,6 +1,6 @@
-# Skydive AI
+# Vexa AI
 
-Skydive AI is an independent, from-scratch AI research project.
+Vexa AI is an independent, from-scratch AI research project.
 
 ## Current direction
 
@@ -12,7 +12,7 @@ This is an honest research baseline, not a capable assistant yet. The generated 
 
 ## Installation
 
-Skydive is being prepared for native Windows/macOS packages and an installable Chrome/Chromebook PWA. See [installation guide](docs/INSTALLATION.md) for platform differences and current limitations. The browser app requires HTTPS deployment; native Ollama vision currently requires the Tauri desktop build.
+Vexa is being prepared for native Windows/macOS packages and an installable Chrome/Chromebook PWA. See [installation guide](docs/INSTALLATION.md) for platform differences and current limitations. The browser app requires HTTPS deployment; native Ollama vision currently requires the Tauri desktop build.
 
 ## Repository
 
@@ -78,7 +78,7 @@ python data/generate_coding_dataset.py
 python -m model.prepare_dataset
 python -m pytest
 python -m model.train --device auto
-python -m model.generate --prompt "Skydive AI:" --tokens 80
+python -m model.generate --prompt "Vexa AI:" --tokens 80
 ```
 
 The trainer reports train, validation, and held-out test token loss and saves the checkpoint with the best validation loss. The default settings are deliberately small for a pipeline smoke test. They do not produce ChatGPT-level ability.
@@ -128,7 +128,7 @@ See [Virtual Filming and Video Editing](docs/VIDEO_STUDIO.md). The first impleme
 
 ## Design Studio
 
-Skydive now includes a first procedural 3D geometry exporter. See [Design Studio documentation](docs/DESIGN_STUDIO.md) and generate an editable OBJ/MTL phone blockout with:
+Vexa now includes a first procedural 3D geometry exporter. See [Design Studio documentation](docs/DESIGN_STUDIO.md) and generate an editable OBJ/MTL phone blockout with:
 
 ```bash
 python -m design.mesh_builder design/examples/modern_phone.json --output exports/modern_phone.obj
@@ -145,4 +145,4 @@ Full screenshot understanding currently runs through a local Ollama service in t
 ollama pull qwen2.5vl:3b
 ```
 
-Start Ollama and Skydive AI, open Screen sharing, capture a screenshot, and choose **Understand this screen with AI**. The screenshot is sent to the local Ollama service on your computer, not a hosted AI API. This model is a local open-weight dependency, not Skydive's from-scratch Transformer. See [screen vision setup and limitations](docs/SCREEN_SHARING.md).
+Start Ollama and Vexa AI, open Screen sharing, capture a screenshot, and choose **Understand this screen with AI**. The screenshot is sent to the local Ollama service on your computer, not a hosted AI API. This model is a local open-weight dependency, not Vexa's from-scratch Transformer. See [screen vision setup and limitations](docs/SCREEN_SHARING.md).
