@@ -1,23 +1,21 @@
-# Screen sharing and screenshot capture
+# Screen understanding, OCR, and code review
 
-## Current milestone
+## Implemented
 
-The desktop UI includes a user-initiated screen capture workspace in `src/screen/ScreenCapture.tsx`.
+- User-initiated screen/window selection with `getDisplayMedia`.
+- Manual still screenshot capture. No background recording or audio capture.
+- Local OCR using Tesseract.js to recognize visible English text.
+- Basic pattern detection for common Python, JavaScript, TypeScript, import, build, and test error messages.
+- A code-file review editor that loads a user-selected text file into the app and lets the user export an edited copy.
 
-1. The user presses **Choose screen or window**.
-2. The operating-system/browser picker lets the user choose what to share.
-3. The user presses **Capture screenshot** to create a still image preview.
-4. The user can press **Stop sharing** at any time. Closing/stopping the selected source also clears the preview.
+## Important limits
 
-The app requests video frames only so it can create a still screenshot. Audio capture is disabled. It does not start on launch, record in the background, upload screenshots, or send them to an AI model.
+OCR is not full AI vision. It can read text and flag known error patterns, but it does not yet understand the meaning of arbitrary images, app layouts, or code context. Error flags are suggestions, not diagnoses.
 
-## Important limitations
+Tesseract.js performs recognition in the app, but its worker and English language data may be downloaded from its configured CDN on first use. This is not a hosted AI inference API. A later packaging step should bundle these assets locally for offline use.
 
-- This is a local capture and preview milestone, not a complete AI vision integration.
-- OCR, screenshot-to-model input, code/error understanding, and debugging suggestions are not connected yet.
-- Browser/WebView support for `getDisplayMedia` varies by operating system and runtime. If unavailable, the UI reports that screen capture is unsupported.
-- No computer control is implemented by this feature.
+The code editor currently works on a selected file copy. It does not overwrite the original file. Direct filesystem editing, AI-generated patches, native file access, and automatic test/repair integration are not enabled. The user must review exported files before replacing originals.
 
 ## Privacy and lifecycle
 
-Capture begins only after a direct user click and source selection. The active stream is stopped when the user presses Stop, when the shared source ends, or when the component unmounts. The screenshot preview is held in component memory only and is cleared when sharing stops or the component is closed.
+Capture starts only after a direct user click and source selection. The active stream stops when the user presses Stop, when the shared source ends, or when the component unmounts. The screenshot and OCR text stay in component memory and are cleared when sharing stops or the component is closed. No screen capture is sent to a model.
