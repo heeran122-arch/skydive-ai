@@ -3,6 +3,7 @@ import ScreenCapture from "./screen/ScreenCapture";
 import InstallPrompt from "./pwa/InstallPrompt";
 import LiveryStudio from "./livery/LiveryStudio";
 import VideoStudio from "./video/VideoStudio";
+import VexaMark from "./components/VexaMark";
 import {
   Activity, Check, ChevronDown, CircleHelp,
   Eye, LockKeyhole, Pause, ShieldCheck,
@@ -19,14 +20,14 @@ type Approval = {
 export default function App() {
   const [page, setPage] = useState<"assistant" | "settings" | "training" | "design" | "coding" | "livery" | "screen" | "filming" | "video">("assistant");
   const [approval, setApproval] = useState<Approval | null>(null);
-  const [notice, setNotice] = useState("Skydive local model foundation is being prepared. No external AI provider is connected.");
+  const [notice, setNotice] = useState("Vexa local model foundation is being prepared. No external AI provider is connected.");
   const [codeLanguage, setCodeLanguage] = useState("Python");
-  const [codeDraft, setCodeDraft] = useState("def greet(name):\n    return f\"Hello, {name}!\"\n\nprint(greet(\"Skydive\"))");
+  const [codeDraft, setCodeDraft] = useState("def greet(name):\n    return f\"Hello, {name}!\"\n\nprint(greet(\"Vexa\"))");
 
   return (
     <main className="shell">
       <aside className="sidebar">
-        <div className="brand"><div className="brand-mark"><Sparkles size={19} /></div><span>skydive<span className="brand-ai"> AI</span></span></div>
+        <div className="brand"><div className="brand-mark"><VexaMark size={24} /></div><span>VEXA<span className="brand-ai"> AI</span></span></div>
         <button className="new-chat" onClick={() => { setApproval(null); setNotice("New demo session started."); }}>
           <span>＋</span> New session <kbd>⌘ K</kbd>
         </button>
@@ -41,17 +42,17 @@ export default function App() {
         <button className={`side-item ${page === "settings" ? "active" : ""}`} onClick={() => setPage("settings")}><ShieldCheck size={16} /> Settings & safety</button>
         <div className="sidebar-bottom">
           <details className="download-menu">
-            <summary className="download-link">↓ Download Skydive AI</summary>
+            <summary className="download-link">↓ Download Vexa AI</summary>
             <div className="download-options">
-              <a href="https://github.com/heeran122-arch/skydive-ai/releases/download/v0.4.0/Skydive.AI_0.4.0_x64-setup.exe">Windows · EXE installer</a>
-              <a href="https://github.com/heeran122-arch/skydive-ai/releases/download/v0.4.0/Skydive.AI_0.4.0_x64_en-US.msi">Windows · MSI installer</a>
-              <a href="https://github.com/heeran122-arch/skydive-ai/releases/download/v0.4.0/Skydive.AI_0.4.0_amd64.AppImage">Linux · AppImage</a>
-              <a href="https://github.com/heeran122-arch/skydive-ai/releases/download/v0.4.0/Skydive.AI_0.4.0_amd64.deb">Linux · DEB package</a>
+              <a href="https://github.com/heeran122-arch/vexa-ai/releases/download/v0.4.0/Vexa.AI_0.4.0_x64-setup.exe">Windows · EXE installer</a>
+              <a href="https://github.com/heeran122-arch/vexa-ai/releases/download/v0.4.0/Vexa.AI_0.4.0_x64_en-US.msi">Windows · MSI installer</a>
+              <a href="https://github.com/heeran122-arch/vexa-ai/releases/download/v0.4.0/Vexa.AI_0.4.0_amd64.AppImage">Linux · AppImage</a>
+              <a href="https://github.com/heeran122-arch/vexa-ai/releases/download/v0.4.0/Vexa.AI_0.4.0_amd64.deb">Linux · DEB package</a>
               <span className="download-unavailable">macOS · Coming soon</span>
             </div>
           </details>
           <div className="connection"><span className="status-dot" /> Local preview</div>
-          <div className="profile"><div className="avatar">S</div><div><strong>Skydive workspace</strong><small>Local preview</small></div><ChevronDown size={15} /></div>
+          <div className="profile"><div className="avatar">S</div><div><strong>Vexa workspace</strong><small>Local preview</small></div><ChevronDown size={15} /></div>
         </div>
       </aside>
 
@@ -66,15 +67,15 @@ export default function App() {
             <div className="settings-page">
               <div className="eyebrow">PREFERENCES</div>
               <h1>Settings <span>& safety</span></h1>
-              <p className="settings-intro">Choose how Skydive connects to AI providers and protects your device.</p>
+              <p className="settings-intro">Choose how Vexa connects to AI providers and protects your device.</p>
               <section className="settings-card">
-                <div className="settings-card-head"><div><strong>Local AI model</strong><small>Built and trained by the Skydive project.</small></div><span className="settings-status">NOT TRAINED</span></div>
+                <div className="settings-card-head"><div><strong>Local AI model</strong><small>Built and trained by the Vexa project.</small></div><span className="settings-status">NOT TRAINED</span></div>
                 <div className="permission-row"><Sparkles size={17} /><div><strong>Architecture</strong><small>Decoder-only Transformer with a byte-level tokenizer, initialized from random weights.</small></div></div>
                 <div className="permission-row"><Activity size={17} /><div><strong>Training pipeline</strong><small>Local Python + PyTorch training. No hosted model API or pretrained weights.</small></div></div>
                 <div className="permission-row"><LockKeyhole size={17} /><div><strong>Data control</strong><small>Training data must be reviewed, appropriately licensed, and stored locally.</small></div></div>
                 <p className="settings-hint">This is a research prototype, not yet capable. It must be trained and evaluated before chat is enabled.</p>
               </section>
-              <section className="settings-card"><div className="settings-card-head"><div><strong>Device permissions</strong><small>Skydive is read-only until you explicitly enable capabilities.</small></div><span className="settings-status">OFF</span></div><div className="permission-row"><Eye size={17} /><div><strong>Screen awareness</strong><small>User-triggered screen/window selection and manual screenshots. Local Ollama vision analysis is available in the Tauri desktop build when Ollama and the vision model are installed.</small></div></div><div className="permission-row"><Pause size={17} /><div><strong>Computer control</strong><small>Disabled. No mouse or keyboard actions are available.</small></div></div><div className="permission-row"><ShieldCheck size={17} /><div><strong>Approval gate</strong><small>Prototype policy exists. Native enforcement is still required.</small></div></div></section>
+              <section className="settings-card"><div className="settings-card-head"><div><strong>Device permissions</strong><small>Vexa is read-only until you explicitly enable capabilities.</small></div><span className="settings-status">OFF</span></div><div className="permission-row"><Eye size={17} /><div><strong>Screen awareness</strong><small>User-triggered screen/window selection and manual screenshots. Local Ollama vision analysis is available in the Tauri desktop build when Ollama and the vision model are installed.</small></div></div><div className="permission-row"><Pause size={17} /><div><strong>Computer control</strong><small>Disabled. No mouse or keyboard actions are available.</small></div></div><div className="permission-row"><ShieldCheck size={17} /><div><strong>Approval gate</strong><small>Prototype policy exists. Native enforcement is still required.</small></div></div></section>
               <button className="back-button" onClick={() => setPage("assistant")}>← Back to assistant</button>
             </div>
           ) : page === "training" ? (
@@ -123,7 +124,7 @@ export default function App() {
             <div className="workspace-page">
               <div className="eyebrow">PHASE 2 · PRODUCT DESIGN</div>
               <h1>Design <span>studio</span></h1>
-              <p className="workspace-intro">The first Skydive product map. Open a workspace to explore its current interface and see clearly which capabilities still need implementation.</p>
+              <p className="workspace-intro">The first Vexa product map. Open a workspace to explore its current interface and see clearly which capabilities still need implementation.</p>
               <div className="design-hero"><div className="design-orb"><Sparkles size={28}/></div><div><span className="workspace-tag good">DESIGN SYSTEM</span><h2>One workspace.<br/><span>Many capabilities.</span></h2><p>Dark graphite surfaces, electric blue accents, clear status, and controls that stay understandable.</p></div></div>
               <div className="design-grid">
                 <button className="design-tile" onClick={() => setPage("assistant")}><div className="design-tile-icon"><BrainCircuit size={20}/></div><strong>AI assistant</strong><small>Chat surface, model status, and conversation entry point.</small><span>OPEN WORKSPACE ↗</span></button>
@@ -138,10 +139,10 @@ export default function App() {
             </div>          ) : (
           <>
           <div className="welcome">
-            <div className="welcome-icon"><Sparkles size={24} /></div>
+            <div className="welcome-icon"><VexaMark size={30} /></div>
             <div className="eyebrow">YOUR DESKTOP, WITH A COPILOT</div>
             <h1>What can I help you<br /><span>get done?</span></h1>
-            <p>Skydive AI is being built to understand your screen and assist with tasks, while keeping you in control.</p>
+            <p>Vexa AI is being built to understand your screen and assist with tasks, while keeping you in control.</p>
           </div>
 
           <div className="capability-grid">
@@ -166,7 +167,7 @@ export default function App() {
           <section className="voice-home-card">
             <div className="voice-home-orb"><Sparkles size={27}/></div>
             <h2>Talk. Show. Get it done.</h2>
-            <p>Connect your screen and tell Skydive what you need. No typing commands and no pasting clips.</p>
+            <p>Connect your screen and tell Vexa what you need. No typing commands and no pasting clips.</p>
             <button className="voice-home-button" onClick={() => setPage("screen")}><Eye size={17}/> Start voice session <span>↗</span></button>
             <small>Microphone and screen access are only used after you turn them on.</small>
           </section>
