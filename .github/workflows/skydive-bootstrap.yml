@@ -29,6 +29,9 @@ jobs:
       - name: Compile Python source
         run: python -m compileall -q model tests tools
 
+      - name: Regenerate deterministic coding curriculum
+        run: python data/generate_coding_dataset.py
+
       - name: Validate coding dataset
         run: python -m tools.validate_dataset
 
