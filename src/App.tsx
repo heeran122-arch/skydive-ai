@@ -40,7 +40,16 @@ export default function App() {
         <button className={`side-item ${page === "video" ? "active" : ""}`} onClick={() => setPage("video")}><Film size={16} /> Video editor</button>
         <button className={`side-item ${page === "settings" ? "active" : ""}`} onClick={() => setPage("settings")}><ShieldCheck size={16} /> Settings & safety</button>
         <div className="sidebar-bottom">
-          <a className="download-link" href="https://github.com/heeran122-arch/skydive-ai/releases" target="_blank" rel="noreferrer">↓ Download Skydive AI</a>
+          <details className="download-menu">
+            <summary className="download-link">↓ Download Skydive AI</summary>
+            <div className="download-options">
+              <a href="https://github.com/heeran122-arch/skydive-ai/releases/download/v0.4.0/Skydive.AI_0.4.0_x64-setup.exe">Windows · EXE installer</a>
+              <a href="https://github.com/heeran122-arch/skydive-ai/releases/download/v0.4.0/Skydive.AI_0.4.0_x64_en-US.msi">Windows · MSI installer</a>
+              <a href="https://github.com/heeran122-arch/skydive-ai/releases/download/v0.4.0/Skydive.AI_0.4.0_amd64.AppImage">Linux · AppImage</a>
+              <a href="https://github.com/heeran122-arch/skydive-ai/releases/download/v0.4.0/Skydive.AI_0.4.0_amd64.deb">Linux · DEB package</a>
+              <span className="download-unavailable">macOS · Coming soon</span>
+            </div>
+          </details>
           <div className="connection"><span className="status-dot" /> Local preview</div>
           <div className="profile"><div className="avatar">S</div><div><strong>Skydive workspace</strong><small>Local preview</small></div><ChevronDown size={15} /></div>
         </div>
