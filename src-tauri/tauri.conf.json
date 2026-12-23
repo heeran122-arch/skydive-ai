@@ -31,6 +31,13 @@
     "targets": "all",
     "category": "Productivity",
     "shortDescription": "A user-controlled desktop AI assistant",
-    "longDescription": "Skydive AI is a desktop assistant designed around transparent permissions and explicit approval for consequential actions."
+    "longDescription": "Skydive AI is a desktop assistant designed around transparent permissions and explicit approval for consequential actions.",
+    "icon": [
+      "icons/32x32.png",
+      "icons/128x128.png",
+      "icons/128x128@2x.png",
+      "icons/icon.icns",
+      "icons/icon.ico"
+    ]
   }
 }
