@@ -353,3 +353,233 @@ button{cursor:pointer}
 @media(max-width:480px){.account-topbar{height:58px}.account-card{margin:28px auto 22px;padding:23px 18px;border-radius:16px}.account-card h1{font-size:26px}}
 
 .account-open-link{display:inline-flex;align-items:center;border:1px solid #344968;border-radius:8px;padding:8px 10px;color:#c7d6f4;text-decoration:none;font-size:10px;font-weight:650;background:#111c2d}.account-open-link:hover{border-color:#7795d0;background:#1a2b49}
+
+
+/* Minimal interface refresh */
+:root {
+  color: #e8eaf0;
+  background: #0b0c0f;
+  font-family: Inter, ui-sans-serif, system-ui, -apple-system, BlinkMacSystemFont, "Segoe UI", sans-serif;
+}
+body {
+  background: #0b0c0f;
+}
+.sidebar {
+  width: 224px;
+  padding: 22px 14px;
+  background: #0d0e11;
+  border-right: 1px solid #202126;
+}
+.brand {
+  font-family: inherit;
+  font-size: 19px;
+  letter-spacing: -0.8px;
+  margin-bottom: 30px;
+}
+.brand-mark, .welcome-icon {
+  color: #d9e3ff;
+  background: #171a20;
+  border: 1px solid #2b3039;
+  box-shadow: none;
+}
+.brand-mark { border-radius: 9px; }
+.brand-ai, .welcome h1 span, .settings-page h1 span,
+.workspace-page h1 span, .design-hero h2 span {
+  color: #a9bfff;
+}
+.new-chat {
+  border: 1px solid #292c33;
+  background: #17191e;
+  color: #e7e9ef;
+  border-radius: 7px;
+}
+.new-chat span { color: #b9c9f5; }
+.side-label { color: #737985; letter-spacing: 1px; }
+.side-item {
+  color: #9298a4;
+  border-radius: 6px;
+  padding: 10px;
+}
+.side-item.active {
+  background: #1a1d23;
+  color: #f0f2f7;
+}
+.side-item:hover, .tool-button:hover, .icon-button:hover {
+  background: #1c1f25;
+}
+.connection { border-color: #24262c; color: #9298a4; }
+.status-dot, .mode-dot {
+  background: #8cbea5;
+  box-shadow: none;
+}
+.profile .avatar { background: #222630; color: #d8deeb; border-radius: 8px; }
+.main-panel { background: #0b0c0f; }
+.topbar {
+  height: 62px;
+  border-color: #202126;
+  padding: 0 30px;
+}
+.mode { color: #d8dbe2; }
+.demo-pill {
+  border: 1px solid #35302a;
+  background: #191713;
+  color: #d9b982;
+  border-radius: 5px;
+}
+.content { padding-top: 62px; }
+.eyebrow { color: #9aa9c9; letter-spacing: 1.5px; }
+.welcome-icon { border-radius: 13px; }
+.welcome h1 {
+  font-family: inherit;
+  font-weight: 600;
+  letter-spacing: -1.8px;
+}
+.welcome p, .workspace-intro, .settings-intro { color: #969ba6; }
+.capability, .settings-card, .workspace-card, .design-tile,
+.editor-shell, .livery-preview, .vision-panel, .screen-answer,
+.screen-task-card, .screen-first-card, .video-timeline {
+  background: #111318;
+  border: 1px solid #252830;
+  border-radius: 9px;
+  box-shadow: none;
+}
+.capability { padding: 13px; }
+.capability svg, .permission-row { color: #a9bfff; }
+.capability span, .settings-card-head small, .permission-row small,
+.workspace-card-head small, .workspace-hint { color: #9298a4; }
+.notice {
+  background: #121a17;
+  border: 1px solid #293a32;
+  color: #b8d8c7;
+  border-radius: 7px;
+}
+.quick-actions button {
+  background: transparent;
+  border: 1px solid #2a2d34;
+  color: #aeb4c0;
+  border-radius: 6px;
+}
+.quick-actions button:hover { border-color: #64799f; color: #e5eaf5; }
+.voice-home-card {
+  background: #111318;
+  border: 1px solid #292d35;
+  border-radius: 10px;
+  box-shadow: none;
+  padding: 26px 22px;
+}
+.voice-home-orb {
+  background: #1b202a;
+  border: 1px solid #343b49;
+  color: #d1dcf5;
+  box-shadow: none;
+  border-radius: 17px;
+}
+.voice-home-card h2 {
+  font-family: inherit;
+  font-weight: 600;
+  letter-spacing: -0.5px;
+}
+.voice-home-card p { color: #a0a5af; }
+.voice-home-button {
+  background: #e7ebf5;
+  border: 1px solid #e7ebf5;
+  color: #111318;
+  border-radius: 7px;
+}
+.voice-home-button span { color: #424b5c; }
+.footer-note { color: #737985; }
+.settings-page h1, .workspace-page h1 {
+  font-family: inherit;
+  font-weight: 600;
+  letter-spacing: -1.4px;
+}
+.settings-status, .workspace-tag {
+  border-radius: 5px;
+}
+.settings-hint, .workspace-hint {
+  background: #151820;
+  border: 1px solid #292e39;
+  border-radius: 7px;
+}
+.metric-card {
+  background: #111318;
+  border: 1px solid #252830;
+  border-radius: 8px;
+  color: #a9bfff;
+}
+.metric-card strong { font-family: inherit; }
+.design-hero {
+  background: #111318;
+  border: 1px solid #292d35;
+  border-radius: 10px;
+}
+.design-orb, .design-tile-icon {
+  background: #1b202a;
+  border: 1px solid #343b49;
+  color: #c4d2f3;
+  box-shadow: none;
+  border-radius: 8px;
+}
+.design-hero h2 { font-family: inherit; }
+.design-tile { min-height: 132px; }
+.design-tile:hover { border-color: #64799f; transform: none; }
+.command-line, .editor-toolbar, .editor-footer,
+.code-editor, .video-timeline, .timeline-clip {
+  background: #0d0f13;
+  border-color: #292d35;
+}
+.command-line button, .editor-footer button, .text-button {
+  background: #1b202a;
+  border-color: #343b49;
+  color: #d1dcf5;
+}
+.screen-action.primary, .screen-ask-button, .install-app-button {
+  background: #e7ebf5;
+  border: 1px solid #e7ebf5;
+  color: #111318;
+  border-radius: 7px;
+}
+.screen-action.stop { border-radius: 7px; }
+.account-shell, .companion-shell {
+  background: #0b0c0f;
+}
+.account-topbar, .companion-header { background: #0d0e11; border-color: #24262c; }
+.account-card, .companion-card, .companion-chat-card {
+  background: #111318;
+  border: 1px solid #292d35;
+  border-radius: 11px;
+  box-shadow: none;
+}
+.account-mark, .companion-icon {
+  background: #1b202a;
+  border-color: #343b49;
+  color: #c4d2f3;
+  border-radius: 9px;
+}
+.account-mode-switch { background: #0d0f13; border-color: #292d35; }
+.account-mode-switch button.selected { background: #252b36; box-shadow: none; }
+.account-socials button, .account-form>label>input, .account-input-wrap,
+.companion-card input, .companion-composer textarea {
+  background: #0d0f13;
+  border-color: #30343d;
+  border-radius: 7px;
+}
+.account-submit, .companion-connect {
+  background: #e7ebf5;
+  border: 1px solid #e7ebf5;
+  color: #111318;
+  border-radius: 7px;
+}
+.account-open-link {
+  background: transparent;
+  border: 1px solid #30343d;
+  border-radius: 6px;
+  color: #d5d9e2;
+}
+@media (max-width: 700px) {
+  .sidebar { width: 58px; padding: 16px 7px; }
+  .topbar { padding: 0 14px; }
+  .content { padding: 40px 16px 26px; }
+  .welcome h1 { font-size: 36px; }
+  .voice-home-card { margin-top: 26px; }
+}
