@@ -86,6 +86,7 @@ def main() -> None:
     parser = argparse.ArgumentParser(description="Train Skydive locally and monitor held-out validation loss.")
     parser.add_argument("--data", type=Path, default=Path("data/splits/train.jsonl"))
     parser.add_argument("--validation-data", type=Path, default=Path("data/splits/validation.jsonl"))
+    parser.add_argument("--test-data", type=Path, default=Path("data/splits/test.jsonl"))
     parser.add_argument("--output", type=Path, default=Path("checkpoints/skydive.pt"))
     parser.add_argument("--metrics", type=Path, default=Path("checkpoints/training_metrics.json"))
     parser.add_argument("--steps", type=int, default=200)
@@ -107,8 +108,8 @@ def main() -> None:
         parser.error("invalid model dimensions; width must be divisible by heads and context >= 2")
     if args.threads < 0 or not (0.0 < args.learning_rate < float("inf")):
         parser.error("threads cannot be negative and learning rate must be finite and positive")
-    if not args.validation_data.exists():
-        parser.error("Validation split not found. Run: python -m model.prepare_dataset")
+    if not args.validation_data.exists() or not args.test_data.exists():
+        parser.error("Validation/test split not found. Run: python -m model.prepare_dataset")
     try:
         device = choose_device(args.device)
     except ValueError as exc:
@@ -124,6 +125,7 @@ def main() -> None:
     tokenizer = ByteTokenizer()
     train_tokens = encode_file(args.data, tokenizer, args.context)
     validation_tokens = encode_file(args.validation_data, tokenizer, args.context)
+    test_tokens = encode_file(args.test_data, tokenizer, args.context)
     config = ModelConfig(context_length=args.context, width=args.width, layers=args.layers, heads=args.heads)
     model = SkydiveLanguageModel(config).to(device)
     optimizer = torch.optim.AdamW(model.parameters(), lr=args.learning_rate)
@@ -163,8 +165,12 @@ def main() -> None:
                 best_validation = validation_loss
                 args.output.parent.mkdir(parents=True, exist_ok=True)
                 torch.save({"config": model.config_dict(), "model_state": model.state_dict(), "seed": args.seed, "step": step, "best_validation_loss": best_validation}, args.output)
+    checkpoint = torch.load(args.output, map_location=device, weights_only=False)
+    model.load_state_dict(checkpoint["model_state"])
+    test_loss = evaluate(model, test_tokens, args.context, args.batch_size, args.eval_batches, device)
     args.metrics.parent.mkdir(parents=True, exist_ok=True)
-    args.metrics.write_text(json.dumps({"device": str(device), "steps": args.steps, "best_validation_loss": best_validation, "history": history, "warning": "Validation loss is not a code-correctness score. Held-out execution tests are still required."}, indent=2), encoding="utf-8")
+    args.metrics.write_text(json.dumps({"device": str(device), "steps": args.steps, "best_validation_loss": best_validation, "held_out_test_loss": test_loss, "history": history, "warning": "Token loss is not a code-correctness score. Run held-out program execution tests before claiming coding ability."}, indent=2), encoding="utf-8")
+    print(f"Held-out test loss: {test_loss:.4f} (token prediction only; not a coding benchmark)")
     print(f"Saved best-validation checkpoint: {args.output}")
     print(f"Saved training metrics: {args.metrics}")
     print("Research baseline only: this tiny model is not a capable general-purpose coding assistant.")
