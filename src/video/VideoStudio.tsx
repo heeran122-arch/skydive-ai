@@ -1,5 +1,6 @@
 import { useEffect, useRef, useState } from "react";
 import { Camera, Clapperboard, Download, Film, MonitorUp, Scissors, Square, Trash2, Upload, Video } from "lucide-react";
+import { moveItem, splitRange, trimRange } from "./timeline";
 
 type Mode = "record" | "edit";
 type Clip = { id: string; file: File; url: string; start: number; end: number; duration: number };
@@ -190,7 +191,13 @@ export function VideoEditor() {
   }
 
   function updateClip(index: number, patch: Partial<Clip>) {
-    setClips(previous => previous.map((clip, i) => i === index ? { ...clip, ...patch } : clip));
+    setClips(previous => previous.map((clip, i) => {
+      if (i !== index) return clip;
+      const start = patch.start ?? clip.start;
+      const end = patch.end ?? clip.end;
+      try { return trimRange(clip, start, end); }
+      catch { return clip; }
+    }));
   }
 
   function splitAtPlayhead() {
@@ -200,8 +207,10 @@ export function VideoEditor() {
       setStatus("Move the playhead inside the selected clip before splitting.");
       return;
     }
-    const first = { ...clip, end: point };
-    const second = { ...clip, id: `${clip.id}-split-${Date.now()}`, start: point };
+    let pair: [Clip, Clip];
+    try { pair = splitRange(clip, point, `${clip.id}-split-${Date.now()}`); }
+    catch (error) { setStatus(error instanceof Error ? error.message : "Could not split this clip."); return; }
+    const [first, second] = pair;
     setClips(previous => previous.flatMap((item, i) => i === selected ? [first, second] : [item]));
     setSelected(selected + 1);
     setStatus("Clip split at the preview playhead.");
@@ -219,8 +228,7 @@ export function VideoEditor() {
   function moveClip(index: number, direction: -1 | 1) {
     const target = index + direction;
     if (target < 0 || target >= clips.length) return;
-    const next = [...clips];
-    [next[index], next[target]] = [next[target], next[index]];
+    const next = moveItem(clips, index, direction);
     setClips(next);
     setSelected(target);
   }
@@ -285,9 +293,11 @@ export function VideoEditor() {
         const metadataReady = waitFor(video, "loadedmetadata");
         video.src = clip.url;
         await metadataReady;
-        const seekReady = waitFor(video, "seeked");
-        video.currentTime = clip.start;
-        if (Math.abs(video.currentTime - clip.start) >= 0.05) await seekReady;
+        if (Math.abs(video.currentTime - clip.start) >= 0.05) {
+          const seekReady = waitFor(video, "seeked");
+          video.currentTime = clip.start;
+          await seekReady;
+        }
         await video.play();
         await new Promise<void>((resolve, reject) => {
           const check = () => {
