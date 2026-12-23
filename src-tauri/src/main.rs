@@ -8,6 +8,34 @@ const LOCAL_VISION_MODEL: &str = "qwen2.5vl:3b";
 const MAX_IMAGE_BYTES: usize = 8 * 1024 * 1024;
 
 #[tauri::command]
+async fn check_vision_status() -> Result<Value, String> {
+    let client = reqwest::Client::builder()
+        .timeout(Duration::from_secs(8))
+        .build()
+        .map_err(|error| format!("Could not create local Ollama client: {error}"))?;
+    let response = client
+        .get("http://127.0.0.1:11434/api/tags")
+        .send()
+        .await
+        .map_err(|_| "Ollama is not running or is not reachable at 127.0.0.1:11434. Install and start Ollama, then retry.".to_string())?;
+    if !response.status().is_success() {
+        return Err(format!("Ollama returned status {} while checking installed models.", response.status()));
+    }
+    let body: Value = response.json().await
+        .map_err(|error| format!("Ollama returned invalid model-list data: {error}"))?;
+    let models = body.get("models").and_then(Value::as_array).cloned().unwrap_or_default();
+    let installed = models.iter().filter_map(|model| model.get("name").and_then(Value::as_str)).collect::<Vec<_>>();
+    let ready = installed.iter().any(|name| *name == LOCAL_VISION_MODEL || name.starts_with(&format!("{LOCAL_VISION_MODEL}:")));
+    Ok(json!({
+        "ollamaRunning": true,
+        "modelReady": ready,
+        "requiredModel": LOCAL_VISION_MODEL,
+        "installedModels": installed,
+        "message": if ready { "Local vision model is installed and Ollama is reachable." } else { "Ollama is running, but the required vision model is missing. Run: ollama pull qwen2.5vl:3b" }
+    }))
+}
+
+#[tauri::command]
 async fn analyze_screen(image_base64: String, prompt: Option<String>) -> Result<String, String> {
     let image = image_base64
         .strip_prefix("data:image/png;base64,")
@@ -79,7 +107,7 @@ async fn analyze_screen(image_base64: String, prompt: Option<String>) -> Result<
 
 fn main() {
     tauri::Builder::default()
-        .invoke_handler(tauri::generate_handler![analyze_screen])
+        .invoke_handler(tauri::generate_handler![analyze_screen, check_vision_status])
         .run(tauri::generate_context!())
         .expect("error while running Skydive AI");
 }
