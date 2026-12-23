@@ -195,3 +195,29 @@ button{cursor:pointer}
 .video-progress span{display:block;height:100%;background:#91a8ff;transition:width .2s}
 @media(max-width:820px){.video-editor-layout{grid-template-columns:1fr}.video-preview-frame{min-height:180px}}
 @media(max-width:600px){.video-record-bar{align-items:flex-start;flex-direction:column}.video-choice-row{flex-direction:column}.video-choice{justify-content:center}.video-trim-grid{grid-template-columns:1fr 1fr}}
+
+
+/* Screen-first workspace */
+.screen-first{max-width:820px}
+.screen-first-card,.screen-task-card{padding:18px}
+.screen-first-heading{display:flex;align-items:center;justify-content:space-between;gap:12px;margin-bottom:14px}
+.screen-first-heading strong,.screen-first-heading small{display:block}
+.screen-first-heading strong{font-size:14px;color:#edf2ff}
+.screen-first-heading small{font-size:10px;color:#8797b1;margin-top:5px}
+.screen-live-wrap{display:grid;place-items:center;min-height:260px;background:#050912;border:1px solid #293750;border-radius:10px;overflow:hidden}
+.screen-live{display:block;width:100%;max-height:540px;object-fit:contain}
+.screen-empty{min-height:260px;display:flex;flex-direction:column;align-items:center;justify-content:center;gap:10px;background:#0b1423;border:1px dashed #3b4c6a;border-radius:10px;color:#8295b6}
+.screen-empty strong{font-size:13px;color:#dce5ff}
+.screen-empty span{font-size:10px}
+.screen-task-card>label{display:block;font-size:13px;font-weight:650;color:#edf2ff;margin-bottom:10px}
+.screen-task-input{display:block;width:100%;min-height:86px;resize:vertical;border:1px solid #344765;border-radius:9px;background:#0a1220;color:#e6edf8;padding:12px;font:12px/1.6 'DM Sans',sans-serif;outline:none}
+.screen-task-input:focus{border-color:#7795e0}
+.screen-ask-button{width:100%;justify-content:center;margin-top:11px}
+.screen-ask-button:disabled{opacity:.45;cursor:not-allowed}
+.screen-privacy{display:flex;align-items:flex-start;gap:7px;color:#8296b5;font-size:10px;line-height:1.5;margin:12px 0 0}
+.screen-privacy svg{flex-shrink:0}
+.screen-answer{margin-top:16px;padding:14px;border:1px solid #3a506e;border-radius:9px;background:#0b1423}
+.screen-answer>strong{display:flex;align-items:center;gap:8px;color:#c7d5ff;font-size:12px}
+.screen-answer p{white-space:pre-wrap;overflow-wrap:anywhere;color:#d6e0f2;font-size:12px;line-height:1.7;margin:10px 0 0}
+.screen-capability-note{font-size:10px;line-height:1.6;color:#8291aa;margin:12px 2px}
+@media(max-width:700px){.screen-first-card,.screen-task-card{padding:13px}.screen-live-wrap,.screen-empty{min-height:190px}}
