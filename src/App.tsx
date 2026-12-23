@@ -2,6 +2,7 @@ import { useState } from "react";
 import ScreenCapture from "./screen/ScreenCapture";
 import InstallPrompt from "./pwa/InstallPrompt";
 import LiveryStudio from "./livery/LiveryStudio";
+import VideoStudio from "./video/VideoStudio";
 import {
   Activity, ArrowUp, Check, ChevronDown, CircleHelp,
   Eye, LockKeyhole, Paperclip, Pause, ShieldCheck,
@@ -22,7 +23,7 @@ const demoApproval: Approval = {
 
 export default function App() {
   const [message, setMessage] = useState("");
-  const [page, setPage] = useState<"assistant" | "settings" | "training" | "design" | "coding" | "livery" | "screen">("assistant");
+  const [page, setPage] = useState<"assistant" | "settings" | "training" | "design" | "coding" | "livery" | "screen" | "filming" | "video">("assistant");
   const [approval, setApproval] = useState<Approval | null>(null);
   const [notice, setNotice] = useState("Skydive local model foundation is being prepared. No external AI provider is connected.");
   const [sending, setSending] = useState(false);
@@ -50,6 +51,8 @@ export default function App() {
         <button className={`side-item ${page === "design" ? "active" : ""}`} onClick={() => setPage("design")}><Palette size={16} /> Design studio</button>
         <button className={`side-item ${page === "livery" ? "active" : ""}`} onClick={() => setPage("livery")}><Palette size={16} /> Livery lab</button>
         <button className={`side-item ${page === "screen" ? "active" : ""}`} onClick={() => setPage("screen")}><Eye size={16} /> Screen sharing</button>
+        <button className={`side-item ${page === "filming" ? "active" : ""}`} onClick={() => setPage("filming")}><Video size={16} /> Filming studio</button>
+        <button className={`side-item ${page === "video" ? "active" : ""}`} onClick={() => setPage("video")}><Film size={16} /> Video editor</button>
         <button className={`side-item ${page === "settings" ? "active" : ""}`} onClick={() => setPage("settings")}><ShieldCheck size={16} /> Settings & safety</button>
         <div className="sidebar-bottom">
           <div className="connection"><span className="status-dot" /> Local preview</div>
@@ -59,12 +62,12 @@ export default function App() {
 
       <section className="main-panel">
         <header className="topbar">
-          <div className="mode"><span className="mode-dot" /> {page === "training" ? "Training" : page === "design" ? "Design studio" : page === "coding" ? "Coding workspace" : page === "livery" ? "Livery lab" : page === "screen" ? "Screen sharing" : page === "settings" ? "Settings & safety" : "Assistant"} <ChevronDown size={14} /></div>
+          <div className="mode"><span className="mode-dot" /> {page === "training" ? "Training" : page === "design" ? "Design studio" : page === "coding" ? "Coding workspace" : page === "livery" ? "Livery lab" : page === "screen" ? "Screen sharing" : page === "filming" ? "Filming studio" : page === "video" ? "Video editor" : page === "settings" ? "Settings & safety" : "Assistant"} <ChevronDown size={14} /></div>
           <div className="top-actions"><InstallPrompt /><span className="demo-pill"><span /> MODEL OFFLINE</span><button className="icon-button" aria-label="Help" onClick={() => setNotice("Skydive is currently a UI prototype. It does not capture your screen or control your computer.")}><CircleHelp size={18} /></button></div>
         </header>
 
         <div className={`content ${page === "settings" ? "settings-content" : ""}`}>
-          {page === "screen" ? <ScreenCapture /> : page === "settings" ? (
+          {page === "screen" ? <ScreenCapture /> : page === "filming" ? <VideoStudio mode="record" /> : page === "video" ? <VideoStudio mode="edit" /> : page === "settings" ? (
             <div className="settings-page">
               <div className="eyebrow">PREFERENCES</div>
               <h1>Settings <span>& safety</span></h1>
