@@ -34,14 +34,31 @@ export default function ScreenCapture() {
   const [findings, setFindings] = useState<Finding[]>([]);
   const [analyzing, setAnalyzing] = useState(false);
   const [visionBusy, setVisionBusy] = useState(false);
+  const [visionStatus, setVisionStatus] = useState("Checking local Ollama availability...");
+  const [visionReady, setVisionReady] = useState(false);
   const [visionPrompt, setVisionPrompt] = useState("Explain what is on my screen. Look for coding errors, explain their likely cause, and suggest the smallest safe fix.");
   const [visionAnswer, setVisionAnswer] = useState("");
   const [fileName, setFileName] = useState("");
   const [fileText, setFileText] = useState("");
   const [fileStatus, setFileStatus] = useState("Choose a code file to review and edit a local copy.");
 
-  useEffect(() => () => {
-    streamRef.current?.getTracks().forEach(track => track.stop());
+  useEffect(() => {
+    let mounted = true;
+    invoke<{ ollamaRunning: boolean; modelReady: boolean; requiredModel: string; message: string }>("check_vision_status")
+      .then(result => {
+        if (!mounted) return;
+        setVisionReady(result.modelReady);
+        setVisionStatus(result.message);
+      })
+      .catch(error => {
+        if (!mounted) return;
+        setVisionReady(false);
+        setVisionStatus(typeof error === "string" ? error : "Full AI vision requires the Skydive desktop app and a running local Ollama installation.");
+      });
+    return () => {
+      mounted = false;
+      streamRef.current?.getTracks().forEach(track => track.stop());
+    };
   }, []);
 
   async function startSharing() {
@@ -193,9 +210,11 @@ export default function ScreenCapture() {
         <p className="workspace-hint">OCR reads visible text. Full visual analysis uses the local vision model configured below.</p>
         <div className="vision-panel">
           <strong>Full visual analysis</strong>
-          <p className="workspace-hint">Uses a vision-language model running locally through Ollama. Your screenshot is sent to the local service on this computer, not a hosted AI provider.</p>
+          <p className="workspace-hint">{visionStatus}</p>
+          {!visionReady && <div className="workspace-hint">Setup: install Ollama from ollama.com, open it, then run <code>ollama pull qwen2.5vl:3b</code> in Terminal or PowerShell. Return here and reload this page. The model runs on this computer.</div>}
+          <button className="screen-action" onClick={() => invoke("check_vision_status").then((result: any) => { setVisionReady(Boolean(result.modelReady)); setVisionStatus(result.message || "Vision status checked."); }).catch(error => setVisionStatus(typeof error === "string" ? error : "Could not reach local Ollama."))}>Check local vision setup</button>
           <textarea className="vision-prompt" value={visionPrompt} onChange={event => setVisionPrompt(event.target.value)} aria-label="Vision analysis instructions" rows={3}/>
-          <button className="screen-action primary" disabled={visionBusy} onClick={analyzeWithVision}><ScanText size={16}/>{visionBusy ? "Analyzing screenshot..." : "Understand this screen with AI"}</button>
+          <button className="screen-action primary" disabled={visionBusy || !visionReady} onClick={analyzeWithVision}><ScanText size={16}/>{visionBusy ? "Analyzing screenshot..." : "Understand this screen with AI"}</button>
           {visionAnswer && <div className="vision-answer"><strong>Skydive vision analysis</strong><pre>{visionAnswer}</pre></div>}
         </div>
 
