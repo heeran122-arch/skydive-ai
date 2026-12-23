@@ -4,6 +4,7 @@ import InstallPrompt from "./pwa/InstallPrompt";
 import LiveryStudio from "./livery/LiveryStudio";
 import VideoStudio from "./video/VideoStudio";
 import Companion from "./companion/Companion";
+import AccountPage from "./account/AccountPage";
 import {
   Activity, ArrowUp, Check, ChevronDown, CircleHelp,
   Eye, LockKeyhole, Paperclip, Pause, ShieldCheck,
@@ -39,6 +40,7 @@ export default function App() {
     setSending(false);
   }
 
+  if (new URLSearchParams(window.location.search).get("account") === "1") return <AccountPage />;
   if (new URLSearchParams(window.location.search).get("companion") === "1") return <Companion />;
 
   return (
