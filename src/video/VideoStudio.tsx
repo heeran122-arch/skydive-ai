@@ -1,8 +1,8 @@
 import { useEffect, useRef, useState } from "react";
-import { Camera, Clapperboard, Download, Film, MonitorUp, Pause, Play, Scissors, Square, Trash2, Upload, Video } from "lucide-react";
+import { Camera, Clapperboard, Download, Film, MonitorUp, Scissors, Square, Trash2, Upload, Video } from "lucide-react";
 
 type Mode = "record" | "edit";
-type Clip = { id: string; file: File; url: string; start: number; end: number };
+type Clip = { id: string; file: File; url: string; start: number; end: number; duration: number };
 
 function formatTime(value: number) {
   if (!Number.isFinite(value)) return "0:00";
@@ -157,9 +157,10 @@ export function VideoEditor() {
   const fileInput = useRef<HTMLInputElement>(null);
   const previewRef = useRef<HTMLVideoElement>(null);
   const [playhead, setPlayhead] = useState(0);
+  const urlsRef = useRef<string[]>([]);
   const active = clips[selected];
 
-  useEffect(() => () => { clips.forEach(clip => URL.revokeObjectURL(clip.url)); }, [clips]);
+  useEffect(() => () => { urlsRef.current.forEach(url => URL.revokeObjectURL(url)); }, []);
 
   async function addFiles(files: FileList | File[]) {
     const videoFiles = Array.from(files).filter(file => file.type.startsWith("video/"));
@@ -167,6 +168,7 @@ export function VideoEditor() {
     const added: Clip[] = [];
     for (const file of videoFiles) {
       const url = URL.createObjectURL(file);
+      urlsRef.current.push(url);
       const probe = document.createElement("video");
       probe.preload = "metadata";
       probe.src = url;
@@ -176,7 +178,7 @@ export function VideoEditor() {
           probe.onerror = () => reject(new Error("Could not read video metadata."));
         });
         if (Number.isFinite(probe.duration) && probe.duration > 0) {
-          added.push({ id: `${Date.now()}-${Math.random().toString(36).slice(2)}`, file, url, start: 0, end: probe.duration });
+          added.push({ id: `${Date.now()}-${Math.random().toString(36).slice(2)}`, file, url, start: 0, end: probe.duration, duration: probe.duration });
         } else URL.revokeObjectURL(url);
       } catch { URL.revokeObjectURL(url); }
     }
@@ -208,7 +210,6 @@ export function VideoEditor() {
   function removeClip(index: number) {
     const removed = clips[index];
     if (!removed) return;
-    URL.revokeObjectURL(removed.url);
     const next = clips.filter((_, i) => i !== index);
     setClips(next);
     setSelected(Math.max(0, Math.min(next.length - 1, index)));
@@ -281,18 +282,12 @@ export function VideoEditor() {
         const clip = clips[index];
         setProgress(Math.round(index / clips.length * 100));
         video.pause();
+        const metadataReady = waitFor(video, "loadedmetadata");
         video.src = clip.url;
-        await new Promise<void>((resolve, reject) => {
-          if (video.readyState >= 1) { resolve(); return; }
-          video.onloadedmetadata = () => resolve();
-          video.onerror = () => reject(new Error(`Could not load ${clip.file.name}`));
-        });
+        await metadataReady;
+        const seekReady = waitFor(video, "seeked");
         video.currentTime = clip.start;
-        await new Promise<void>((resolve, reject) => {
-          if (Math.abs(video.currentTime - clip.start) < 0.05) { resolve(); return; }
-          video.onseeked = () => resolve();
-          video.onerror = () => reject(new Error("Could not seek to clip start."));
-        });
+        if (Math.abs(video.currentTime - clip.start) >= 0.05) await seekReady;
         await video.play();
         await new Promise<void>((resolve, reject) => {
           const check = () => {
@@ -340,7 +335,7 @@ export function VideoEditor() {
           <video ref={previewRef} key={active?.id} src={active?.url} className="video-review" controls playsInline onTimeUpdate={e => setPlayhead(e.currentTarget.currentTime)} onLoadedMetadata={e => { if (active) { e.currentTarget.currentTime = active.start; setPlayhead(active.start); } }}/>
           <div className="video-trim-grid">
             <label>In point (sec)<input type="number" min={0} max={active?.end ?? 0} step={0.1} value={active?.start ?? 0} onChange={e => active && updateClip(selected, { start: Math.max(0, Math.min(Number(e.target.value), active.end - 0.1)) })}/></label>
-            <label>Out point (sec)<input type="number" min={(active?.start ?? 0) + 0.1} max={active?.file ? active.end + 36000 : 0} step={0.1} value={active?.end ?? 0} onChange={e => active && updateClip(selected, { end: Math.max(active.start + 0.1, Number(e.target.value)) })}/></label>
+            <label>Out point (sec)<input type="number" min={(active?.start ?? 0) + 0.1} max={active?.duration ?? 0} step={0.1} value={active?.end ?? 0} onChange={e => active && updateClip(selected, { end: Math.min(active.duration, Math.max(active.start + 0.1, Number(e.target.value))) })}/></label>
           </div>
           <div className="video-actions">
             <button className="screen-action" onClick={splitAtPlayhead}><Scissors size={15}/> Split at playhead</button>
