@@ -53,6 +53,30 @@ JAVA = [
 ]
 
 
+# Additional independent task families broaden algorithm and data-structure coverage.
+PY_EXTRA = [
+    ("minimum", "Return the smallest integer in a non-empty list.", "def solve(values):\n    return min(values)", lambda i: f"assert solve([{i+2}, {-i}, {i+1}]) == {-i}"),
+    ("average", "Return the arithmetic mean of a non-empty numeric list.", "def solve(values):\n    if not values: raise ValueError('values must not be empty')\n    return sum(values) / len(values)", lambda i: f"assert solve([{i}, {i+2}, {i+4}]) == {i+2}"),
+    ("contains", "Return whether a list contains a target value.", "def solve(values, target):\n    return target in values", lambda i: f"assert solve([{i}, {i+1}, {i+2}], {i+1}) is True\nassert solve([{i}, {i+1}], {i+9}) is False"),
+    ("count_vowels", "Count English vowels in a string, ignoring case.", "def solve(value):\n    return sum(char.lower() in 'aeiou' for char in value)", lambda i: f"assert solve('Skydive {i}') == 3\nassert solve('rhythm') == 0"),
+    ("unique_sorted", "Return sorted unique integers from a list.", "def solve(values):\n    return sorted(set(values))", lambda i: f"assert solve([{i}, 2, {i}, 1]) == {sorted(set([i,2,1]))}"),
+]
+JS_EXTRA = [
+    ("minimum", "Return the smallest integer in a non-empty array.", "function solve(values) { return Math.min(...values); }", lambda i: f"console.assert(solve([{i+2}, {-i}, {i+1}]) === {-i});"),
+    ("average", "Return the arithmetic mean of a non-empty numeric array.", "function solve(values) { if (!values.length) throw new RangeError('values must not be empty'); return values.reduce((a,b)=>a+b,0)/values.length; }", lambda i: f"console.assert(solve([{i}, {i+2}, {i+4}]) === {i+2});"),
+    ("contains", "Return whether an array contains a target value.", "function solve(values, target) { return values.includes(target); }", lambda i: f"console.assert(solve([{i}, {i+1}, {i+2}], {i+1}) === true);\nconsole.assert(solve([{i}, {i+1}], {i+9}) === false);"),
+    ("count_vowels", "Count English vowels in a string, ignoring case.", "function solve(value) { return [...value].filter(c => 'aeiou'.includes(c.toLowerCase())).length; }", lambda i: f"console.assert(solve('Skydive {i}') === 3);\nconsole.assert(solve('rhythm') === 0);"),
+    ("unique_sorted", "Return sorted unique integers from an array.", "function solve(values) { return [...new Set(values)].sort((a,b)=>a-b); }", lambda i: f"const actual = solve([{i}, 2, {i}, 1]);\nassert.deepEqual(actual, {json.dumps(sorted(set([i,2,1])))});"),
+]
+JAVA_EXTRA = [
+    ("minimum", "Return the smallest integer in a non-empty array.", "static int solve(int[] values) { int best = values[0]; for (int value : values) if (value < best) best = value; return best; }", lambda i: f"assert solve(new int[]{{{i+2}, {-i}, {i+1}}}) == {-i};"),
+    ("average", "Return the arithmetic mean of a non-empty numeric array.", "static double solve(int[] values) { if (values.length == 0) throw new IllegalArgumentException(); long total = 0; for (int value : values) total += value; return (double) total / values.length; }", lambda i: f"assert Math.abs(solve(new int[]{{{i}, {i+2}, {i+4}}}) - ({i+2}.0)) < 1e-9;"),
+    ("contains", "Return whether an array contains a target value.", "static boolean solve(int[] values, int target) { for (int value : values) if (value == target) return true; return false; }", lambda i: f"assert solve(new int[]{{{i}, {i+1}, {i+2}}}, {i+1});\nassert !solve(new int[]{{{i}, {i+1}}}, {i+9});"),
+    ("count_vowels", "Count English vowels in a string, ignoring case.", "static int solve(String value) { int count = 0; for (char c : value.toLowerCase(java.util.Locale.ROOT).toCharArray()) if (\"aeiou\".indexOf(c) >= 0) count++; return count; }", lambda i: f'assert solve("Skydive {i}") == 3;\nassert solve("rhythm") == 0;'),
+    ("unique_sorted", "Return sorted unique integers from an array.", "static int[] solve(int[] values) { return java.util.Arrays.stream(values).distinct().sorted().toArray(); }", lambda i: f"assert java.util.Arrays.equals(solve(new int[]{{{i}, 2, {i}, 1}}), new int[]{{{', '.join(map(str, sorted(set([i,2,1]))) )}}});"),
+]
+
+
 def _java_test_harness(test_source: str) -> str:
     checks = []
     for line in test_source.splitlines():
@@ -76,7 +100,7 @@ def _java_test_harness(test_source: str) -> str:
 
 def generate_records() -> list[dict]:
     rows = []
-    for language, templates in (("Python", PY), ("JavaScript", JS), ("Java", JAVA)):
+    for language, templates in (("Python", PY + PY_EXTRA), ("JavaScript", JS + JS_EXTRA), ("Java", JAVA + JAVA_EXTRA)):
         for name, description, solution, test_fn in templates:
             for i in range(100):
                 tests = test_fn(i)
