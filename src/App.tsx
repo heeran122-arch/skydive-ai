@@ -1,6 +1,7 @@
 import { useState } from "react";
 import ScreenCapture from "./screen/ScreenCapture";
 import InstallPrompt from "./pwa/InstallPrompt";
+import LiveryStudio from "./livery/LiveryStudio";
 import {
   Activity, ArrowUp, Check, ChevronDown, CircleHelp,
   Eye, LockKeyhole, Paperclip, Pause, ShieldCheck,
@@ -121,30 +122,7 @@ export default function App() {
               <section className="workspace-card"><div className="workspace-card-head"><div><strong>Build & test status</strong><small>Execution is deliberately locked until sandbox integration is verified.</small></div><span className="workspace-tag">NOT CONNECTED</span></div><div className="language-row"><span>Editor</span><strong>Interactive</strong></div><div className="language-row"><span>Local model</span><strong>Not trained</strong></div><div className="language-row"><span>Docker sandbox</span><strong>Not connected to UI</strong></div><p className="workspace-hint">Never run generated code directly on your computer. The future Run action must use the isolated Docker runner and show you the results.</p></section>
             </div>
           ) : page === "livery" ? (
-            <div className="workspace-page">
-              <div className="eyebrow">CREATE · VEHICLE GRAPHICS</div>
-              <h1>Livery <span>lab</span></h1>
-              <p className="workspace-intro">Explore a basic patrol-vehicle color concept. This is a live visual mockup, not a finished UV-mapped vehicle texture or ER:LC-ready export.</p>
-              <div className="livery-layout">
-                <section className="livery-preview">
-                  <div className="preview-topline"><span>VEHICLE CONCEPT</span><span>LIVE PREVIEW</span></div>
-                  <svg viewBox="0 0 720 300" role="img" aria-label="Side view concept of a patrol sedan with editable colors">
-                    <ellipse cx="360" cy="248" rx="290" ry="18" fill="#050914" opacity=".75"/>
-                    <path d="M92 206 L115 160 Q130 137 185 127 L250 83 Q278 65 342 65 L475 65 Q514 68 548 112 L594 145 Q627 151 646 184 L652 215 L620 231 L104 231 Z" fill={primaryColor} stroke="#a9b9d9" strokeWidth="4"/>
-                    <path d="M265 88 Q284 75 342 75 L390 75 L390 135 L210 135 Z M402 75 L471 75 Q500 78 528 119 L402 135 Z" fill="#9fb4d2" opacity=".8" stroke="#dce7f8" strokeWidth="3"/>
-                    <path d="M112 177 L635 177 L646 208 L105 208 Z" fill={accentColor}/>
-                    <path d="M113 184 L642 184" stroke={primaryColor} strokeWidth="8"/>
-                    <rect x="320" y="51" width="92" height="13" rx="6" fill="#e7edf7"/><rect x="332" y="43" width="30" height="8" rx="3" fill="#e65a5a"/><rect x="370" y="43" width="30" height="8" rx="3" fill="#568cff"/>
-                    <circle cx="218" cy="226" r="43" fill="#111827" stroke="#8996ad" strokeWidth="7"/><circle cx="218" cy="226" r="17" fill="#9aa7bc"/>
-                    <circle cx="536" cy="226" r="43" fill="#111827" stroke="#8996ad" strokeWidth="7"/><circle cx="536" cy="226" r="17" fill="#9aa7bc"/>
-                    <text x="365" y="173" textAnchor="middle" fill={accentColor} fontSize="23" fontWeight="800" letterSpacing="3">{vehicleText.toUpperCase().slice(0,18)}</text>
-                    <text x="365" y="198" textAnchor="middle" fill={accentColor} fontSize="10" fontWeight="700" letterSpacing="4">EMERGENCY SERVICES</text>
-                  </svg>
-                  <div className="preview-caption">Generic sedan silhouette · concept only</div>
-                </section>
-                <section className="workspace-card livery-controls"><strong>Design controls</strong><label className="settings-label">Primary body color</label><input type="color" value={primaryColor} onChange={e => setPrimaryColor(e.target.value)}/><label className="settings-label">Stripe color</label><input type="color" value={accentColor} onChange={e => setAccentColor(e.target.value)}/><label className="settings-label">Door text</label><input className="settings-input" value={vehicleText} maxLength={18} onChange={e => setVehicleText(e.target.value)} placeholder="Agency name"/><button className="connect-button active-connect" onClick={() => { setPrimaryColor("#152b52"); setAccentColor("#e8edf5"); setVehicleText("STATE PATROL"); }}>Reset concept</button><p className="workspace-hint">Next production step: create accurate vehicle templates, UV layouts, decals, and export formats with rights-cleared assets.</p></section>
-              </div>
-            </div>
+            <LiveryStudio />
           ) : page === "design" ? (
             <div className="workspace-page">
               <div className="eyebrow">PHASE 2 · PRODUCT DESIGN</div>
