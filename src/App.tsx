@@ -17,11 +17,9 @@ type Approval = {
 
 
 export default function App() {
-  const [message, setMessage] = useState("");
   const [page, setPage] = useState<"assistant" | "settings" | "training" | "design" | "coding" | "livery" | "screen" | "filming" | "video">("assistant");
   const [approval, setApproval] = useState<Approval | null>(null);
   const [notice, setNotice] = useState("Skydive local model foundation is being prepared. No external AI provider is connected.");
-  const [sending, setSending] = useState(false);
   const [codeLanguage, setCodeLanguage] = useState("Python");
   const [codeDraft, setCodeDraft] = useState("def greet(name):\n    return f\"Hello, {name}!\"\n\nprint(greet(\"Skydive\"))");
 
