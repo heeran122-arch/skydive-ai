@@ -11,7 +11,7 @@ REQUIRED_FIELDS = {"text", "language", "topic", "variant", "synthetic_template"}
 REQUIRED_MARKERS = ("[TASK]", "[REFERENCE SOLUTION]", "[TESTS]", "[END EXAMPLE]")
 
 
-def validate_dataset(path: Path, expected_per_language: int = 1000) -> dict[str, int]:
+def validate_dataset(path: Path, expected_per_language: int = 1500) -> dict[str, int]:
     if expected_per_language < 1:
         raise ValueError("Expected records per language must be positive.")
     if not path.is_file():
@@ -79,7 +79,7 @@ def validate_dataset(path: Path, expected_per_language: int = 1000) -> dict[str,
 def main() -> None:
     parser = argparse.ArgumentParser(description=__doc__)
     parser.add_argument("--input", type=Path, default=Path("data/coding_dataset_v2.jsonl"))
-    parser.add_argument("--expected-per-language", type=int, default=1000)
+    parser.add_argument("--expected-per-language", type=int, default=1500)
     args = parser.parse_args()
     try:
         counts = validate_dataset(args.input, args.expected_per_language)
