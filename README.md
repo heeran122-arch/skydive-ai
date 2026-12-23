@@ -38,7 +38,9 @@ Skydive is being prepared for native Windows/macOS packages and an installable C
 - `docs/LOCAL_INFERENCE.md`: inference options and checkpoint requirements.
 - `docs/MODEL_TESTING.md`: model tensor, loss, and gradient test scope.
 - `src/`: desktop interface with training dashboard, interactive coding editor, vehicle-livery concept workspace, screen understanding, virtual filming, and video editing workspaces.
-- `src/screen/ScreenCapture.tsx`: user-selected screen/window capture, local OCR, common error detection, and screenshot analysis through a locally running Ollama vision-language model.\n- `src/video/VideoStudio.tsx`: permission-gated screen/camera recording plus a multi-clip editor with trim, split, reorder, title overlay, and WebM export.\n- `docs/VIDEO_STUDIO.md`: filming and editing capabilities, setup expectations, privacy boundaries, and remaining work.
+- `src/screen/ScreenCapture.tsx`: user-selected screen/window capture, local OCR, common error detection, and screenshot analysis through a locally running Ollama vision-language model.
+- `src/video/VideoStudio.tsx`: permission-gated screen/camera recording plus a multi-clip editor with trim, split, reorder, title overlay, and WebM export.
+- `docs/VIDEO_STUDIO.md`: filming and editing capabilities, setup expectations, privacy boundaries, and remaining work.
 - `src-tauri/src/main.rs`: native local vision bridge to Ollama using the Qwen2.5-VL 3B model by default.
 - `docs/SCREEN_SHARING.md`: screen capture behavior, privacy boundaries, and current integration limits.
 - `src-tauri/`: minimal Tauri desktop shell.
@@ -102,7 +104,8 @@ The trainer reports train, validation, and held-out test token loss and saves th
 - [x] Expand the generated curriculum to 15 task patterns per language and validate generated reference examples.
 - [ ] Run tests on a development machine with PyTorch installed and confirm GitHub Actions can start.
 - [ ] Build and evaluate a substantial licensed training corpus.
-- [x] Report token loss on a separate held-out test split after training.\n- [ ] Train, validate, and benchmark the local model with executable coding evaluations.
+- [x] Report token loss on a separate held-out test split after training.
+- [ ] Train, validate, and benchmark the local model with executable coding evaluations.
 - [x] Add Docker-only sandbox execution with network disabled and resource limits.
 - [x] Add automatic patch validation, temporary-copy repair, and accept-on-regression-pass workflow.
 - [x] Add repair-runner safety tests.
@@ -112,10 +115,18 @@ The trainer reports train, validation, and held-out test token loss and saves th
 - [x] Add local multimodal screenshot analysis through Ollama and Qwen2.5-VL.
 - [ ] Bundle and test the local vision runtime/model setup across Windows, macOS, and Linux.
 - [ ] Expand coding data and validate generated programs across supported languages.
-- [x] Add first interactive coding-editor and livery-concept UI prototypes.\n- [x] Add permission-gated screen/camera video recording with WebM download.\n- [x] Add a starter multi-clip video editor with trim, split, reorder, title overlay, and local WebM export.\n- [ ] Add advanced editing features listed in [Video Studio documentation](docs/VIDEO_STUDIO.md).
-- [x] Add starter sedan/SUV panel atlases, SVG/PNG texture export, and local project save/import/export.\n- [ ] Validate game-specific UV coordinates and mesh alignment for supported vehicles.
+- [x] Add first interactive coding-editor and livery-concept UI prototypes.
+- [x] Add permission-gated screen/camera video recording with WebM download.
+- [x] Add a starter multi-clip video editor with trim, split, reorder, title overlay, and local WebM export.
+- [ ] Add advanced editing features listed in [Video Studio documentation](docs/VIDEO_STUDIO.md).
+- [x] Add starter sedan/SUV panel atlases, SVG/PNG texture export, and local project save/import/export.
+- [ ] Validate game-specific UV coordinates and mesh alignment for supported vehicles.
 
-## Video Studio\n\nSee [Virtual Filming and Video Editing](docs/VIDEO_STUDIO.md). The first implementation supports explicit screen/camera capture and basic multi-clip editing. Advanced effects, captions, multi-track mixing, and game camera automation are not yet implemented.\n\n## Design Studio
+## Video Studio
+
+See [Virtual Filming and Video Editing](docs/VIDEO_STUDIO.md). The first implementation supports explicit screen/camera capture and basic multi-clip editing. Advanced effects, captions, multi-track mixing, and game camera automation are not yet implemented.
+
+## Design Studio
 
 Skydive now includes a first procedural 3D geometry exporter. See [Design Studio documentation](docs/DESIGN_STUDIO.md) and generate an editable OBJ/MTL phone blockout with:
 
