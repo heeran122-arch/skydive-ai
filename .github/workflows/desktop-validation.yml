@@ -1,4 +1,4 @@
-name: Desktop package validation
+name: Vexa AI desktop package validation
 
 on:
   push:
@@ -18,9 +18,9 @@ jobs:
       matrix:
         include:
           - platform: windows-latest
-            artifact: windows-installers
+            artifact: vexa-windows-installers
           - platform: macos-latest
-            artifact: macos-installer
+            artifact: vexa-macos-installer
     runs-on: ${{ matrix.platform }}
     timeout-minutes: 45
     steps:
@@ -41,8 +41,8 @@ jobs:
       - name: Run frontend tests
         run: npm test
 
-      - name: Generate native application icons
-        run: npx tauri icon public/icons/skydive.svg
+      - name: Generate Vexa AI application icons
+        run: npx tauri icon public/icons/vexa.svg
 
       - name: Build native desktop bundles
         run: npm run desktop:build
