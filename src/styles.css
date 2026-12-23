@@ -139,3 +139,7 @@ button{cursor:pointer}
 .vision-prompt{width:100%;resize:vertical;min-height:72px;padding:10px;border:1px solid #35445e;border-radius:8px;background:#0a1220;color:#e6edf8;font:inherit;font-size:12px}
 .vision-answer{padding:12px;border:1px solid #3a506e;border-radius:8px;background:#0a1220}
 .vision-answer pre{margin:10px 0 0;max-height:440px;overflow:auto;white-space:pre-wrap;overflow-wrap:anywhere;color:#d7e1f1;font:12px/1.65 ui-monospace,SFMono-Regular,Menlo,monospace}
+
+
+.install-app-button{border:1px solid #526da7;background:#1b2b4b;color:#eaf0ff;border-radius:8px;padding:8px 12px;font-size:12px;font-weight:600}.install-app-button:hover{background:#263b63}.install-status{font-size:10px;letter-spacing:.7px;color:#91a2c3;border:1px solid #2c3b56;border-radius:8px;padding:8px 10px}
+@media(max-width:640px){.install-app-button{padding:7px 9px;font-size:11px}}
