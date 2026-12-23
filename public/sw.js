@@ -1,9 +1,9 @@
-const CACHE_NAME = "skydive-shell-v2";
+const CACHE_NAME = "vexa-shell-v3";
 const BASE_PATH = new URL(self.registration.scope).pathname;
 const APP_SHELL = [
   BASE_PATH,
   new URL("manifest.webmanifest", self.registration.scope).pathname,
-  new URL("icons/skydive.svg", self.registration.scope).pathname
+  new URL("icons/vexa.svg", self.registration.scope).pathname
 ];
 
 self.addEventListener("install", (event) => {
@@ -13,7 +13,7 @@ self.addEventListener("install", (event) => {
 
 self.addEventListener("activate", (event) => {
   event.waitUntil(caches.keys().then((keys) =>
-    Promise.all(keys.filter((key) => key.startsWith("skydive-shell-") && key !== CACHE_NAME).map((key) => caches.delete(key)))
+    Promise.all(keys.filter((key) => key.startsWith("vexa-shell-") && key !== CACHE_NAME).map((key) => caches.delete(key)))
   ));
   self.clients.claim();
 });
