@@ -34,7 +34,8 @@ This is an honest research baseline, not a capable assistant yet. The included 3
 - `docs/LOCAL_INFERENCE.md`: inference options and checkpoint requirements.
 - `docs/MODEL_TESTING.md`: model tensor, loss, and gradient test scope.
 - `src/`: desktop interface prototype with training dashboard, interactive coding editor, vehicle-livery concept workspace, and user-controlled screen capture.
-- `src/screen/ScreenCapture.tsx`: user-selected screen/window capture with manual still screenshot preview.
+- `src/screen/ScreenCapture.tsx`: user-selected screen/window capture, local OCR, common error detection, and screenshot analysis through a locally running Ollama vision-language model.
+- `src-tauri/src/main.rs`: native local vision bridge to Ollama using the Qwen2.5-VL 3B model by default.
 - `docs/SCREEN_SHARING.md`: screen capture behavior, privacy boundaries, and current integration limits.
 - `src-tauri/`: minimal Tauri desktop shell.
 
@@ -103,7 +104,9 @@ The trainer reports train and validation loss and saves the checkpoint with the 
 - [x] Add repair-runner safety tests.
 - [ ] Connect model-generated repair proposals to the repair runner.
 - [ ] Add language-specific compile/test profiles for every supported language.
-- [ ] Connect evaluated local inference to the desktop UI.
+- [ ] Connect evaluated local text inference to the desktop UI.
+- [x] Add local multimodal screenshot analysis through Ollama and Qwen2.5-VL.
+- [ ] Bundle and test the local vision runtime/model setup across Windows, macOS, and Linux.
 - [ ] Expand coding data and validate generated programs across supported languages.
 - [x] Add first interactive coding-editor and livery-concept UI prototypes.
 - [ ] Add production vehicle UV templates, texture export, and project persistence.
@@ -117,3 +120,14 @@ python -m design.mesh_builder design/examples/modern_phone.json --output exports
 ```
 
 This is a deterministic geometry foundation, not yet a prompt-driven trained 3D generator or image-generation model. The design curriculum is separate from the actual geometry tools.
+
+
+## Local AI vision setup
+
+Full screenshot understanding currently runs through a local Ollama service in the Tauri desktop app. Install Ollama, then run:
+
+```bash
+ollama pull qwen2.5vl:3b
+```
+
+Start Ollama and Skydive AI, open Screen sharing, capture a screenshot, and choose **Understand this screen with AI**. The screenshot is sent to the local Ollama service on your computer, not a hosted AI API. This model is a local open-weight dependency, not Skydive's from-scratch Transformer. See [screen vision setup and limitations](docs/SCREEN_SHARING.md).
