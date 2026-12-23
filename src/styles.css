@@ -119,3 +119,16 @@ button{cursor:pointer}
 .screen-source{position:absolute;width:1px;height:1px;opacity:0;pointer-events:none}
 .screen-preview{display:block;width:100%;max-height:520px;object-fit:contain;background:#080d17;border:1px solid #2a3a55;border-radius:9px}
 @media(max-width:700px){.screen-actions{flex-direction:column}.screen-action{justify-content:center}}
+
+
+.screen-findings{margin-top:16px;padding:13px;border:1px solid #624b35;border-radius:9px;background:#1b1a18}
+.screen-findings>strong{display:flex;align-items:center;gap:7px;font-size:12px;color:#f3c58c}
+.finding{display:grid;gap:5px;margin-top:10px;padding-top:10px;border-top:1px solid #40372e}
+.finding b{font-size:11px;color:#f0d8b9}
+.finding code{font-size:11px;white-space:pre-wrap;overflow-wrap:anywhere;color:#d6dce7}
+.ocr-details{margin-top:13px;font-size:12px;color:#cbd6e8}
+.ocr-details pre{max-height:260px;overflow:auto;white-space:pre-wrap;overflow-wrap:anywhere;padding:12px;background:#0b1220;border-radius:8px;font-size:11px}
+.file-picker{position:relative;overflow:hidden;width:max-content;max-width:100%;cursor:pointer}
+.file-picker input{position:absolute;inset:0;opacity:0;width:100%;cursor:pointer}
+.screen-file-editor{min-height:260px;margin:12px 0}
+.screen-action:disabled{opacity:.55;cursor:wait}
