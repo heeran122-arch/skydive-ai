@@ -259,3 +259,11 @@ button{cursor:pointer}
 .voice-transcript p{padding:9px 0;border-bottom:1px solid #263750}
 .voice-transcript p:last-child{border-bottom:0}
 .voice-transcript p b{color:#aebfff}
+
+.download-menu{position:relative}
+.download-menu summary{cursor:pointer;list-style:none}
+.download-menu summary::-webkit-details-marker{display:none}
+.download-options{display:grid;gap:5px;padding:4px 0 8px}
+.download-options a,.download-unavailable{display:block;padding:8px 10px;border-radius:7px;font-size:11px;text-decoration:none;color:#cbd8f1;background:#111b2b;border:1px solid #253650}
+.download-options a:hover{background:#1d2d48;border-color:#6e8fc7}
+.download-unavailable{color:#8290a7;opacity:.8}
