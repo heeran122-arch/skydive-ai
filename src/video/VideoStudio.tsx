@@ -11,7 +11,12 @@ function formatTime(value: number) {
   return `${Math.floor(seconds / 60)}:${String(seconds % 60).padStart(2, "0")}`;
 }
 
-function supportedWebmType() {\n  if (typeof MediaRecorder === "undefined") return "";\n  return ["video/webm;codecs=vp9,opus", "video/webm;codecs=vp8,opus", "video/webm"].find(type => MediaRecorder.isTypeSupported(type)) || "";\n}\n\nfunction waitFor(target: HTMLVideoElement, event: "loadedmetadata" | "seeked") {
+function supportedWebmType() {
+  if (typeof MediaRecorder === "undefined") return "";
+  return ["video/webm;codecs=vp9,opus", "video/webm;codecs=vp8,opus", "video/webm"].find(type => MediaRecorder.isTypeSupported(type)) || "";
+}
+
+function waitFor(target: HTMLVideoElement, event: "loadedmetadata" | "seeked") {
   return new Promise<void>((resolve, reject) => {
     const done = () => { cleanup(); resolve(); };
     const fail = () => { cleanup(); reject(new Error("The selected video could not be loaded.")); };
@@ -41,7 +46,12 @@ export function VideoRecorder() {
 
   async function startRecording() {
     if (recording || busy) return;
-    const mimeType = supportedWebmType();\n    if (!mimeType) {\n      setStatus("This browser cannot create WebM recordings. Use a current desktop version of Chrome or Edge.");\n      return;\n    }\n    if (!navigator.mediaDevices) {
+    const mimeType = supportedWebmType();
+    if (!mimeType) {
+      setStatus("This browser cannot create WebM recordings. Use a current desktop version of Chrome or Edge.");
+      return;
+    }
+    if (!navigator.mediaDevices) {
       setStatus("This browser does not provide media capture. Try the Skydive desktop app in a supported browser engine.");
       return;
     }
@@ -243,7 +253,8 @@ export function VideoEditor() {
     canvas.width = 1920;
     canvas.height = 1080;
     const context = canvas.getContext("2d");
-    const mimeType = supportedWebmType();\n    if (!context || !("captureStream" in canvas) || !mimeType) {
+    const mimeType = supportedWebmType();
+    if (!context || !("captureStream" in canvas) || !mimeType) {
       setStatus("Timeline export is not supported by this browser. Try a current desktop Chrome or Edge.");
       return;
     }
