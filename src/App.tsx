@@ -68,7 +68,7 @@ export default function App() {
       <section className="main-panel">
         <header className="topbar">
           <div className="mode"><span className="mode-dot" /> {page === "training" ? "Training" : page === "design" ? "Design studio" : page === "coding" ? "Coding workspace" : page === "livery" ? "Livery lab" : page === "screen" ? "My screen" : page === "filming" ? "Filming studio" : page === "video" ? "Video editor" : page === "settings" ? "Settings & safety" : "Assistant"} <ChevronDown size={14} /></div>
-          <div className="top-actions"><InstallPrompt /><span className="demo-pill"><span /> MODEL OFFLINE</span><button className="icon-button" aria-label="Help" onClick={() => setNotice("Share your screen in My screen to let local vision inspect it. Mouse and keyboard control are not enabled yet.")}><CircleHelp size={18} /></button></div>
+          <div className="top-actions"><a className="account-open-link" href="?account=1">Account / Sign in</a><InstallPrompt /><span className="demo-pill"><span /> MODEL OFFLINE</span><button className="icon-button" aria-label="Help" onClick={() => setNotice("Share your screen in My screen to let local vision inspect it. Mouse and keyboard control are not enabled yet.")}><CircleHelp size={18} /></button></div>
         </header>
 
         <div className={`content ${page === "settings" ? "settings-content" : ""}`}>
