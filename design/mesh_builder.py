@@ -88,7 +88,10 @@ def build_scene(spec: dict[str, Any]) -> tuple[str, str]:
             vx,vz=vx*math.cos(ry)+vz*math.sin(ry),-vx*math.sin(ry)+vz*math.cos(ry)
             vx,vy=vx*math.cos(rz)-vy*math.sin(rz),vx*math.sin(rz)+vy*math.cos(rz)
             transformed.append((vx+pos[0],vy+pos[1],vz+pos[2]))
-        obj.append(f"o {item.get('name',f'object_{index+1}')}".replace(" ","_"))
+        object_name = "_".join(str(item.get("name", f"object_{index+1}")).split())
+        if not object_name or any(ord(char) < 32 for char in object_name):
+            raise ValueError("object name must be a non-empty single-line name")
+        obj.append(f"o {object_name}")
         material=item.get("material")
         if material is not None:
             if material not in materials: raise ValueError(f"unknown material: {material}")
