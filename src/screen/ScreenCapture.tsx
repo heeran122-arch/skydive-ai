@@ -1,6 +1,7 @@
 import { useEffect, useRef, useState } from "react";
 import { Camera, MonitorUp, Square, ShieldCheck, ScanText, FileCode2, Download, AlertTriangle } from "lucide-react";
 import { createWorker } from "tesseract.js";
+import { invoke } from "@tauri-apps/api/core";
 
 type Finding = { title: string; detail: string; severity: "error" | "warning" };
 
@@ -32,6 +33,9 @@ export default function ScreenCapture() {
   const [ocrText, setOcrText] = useState("");
   const [findings, setFindings] = useState<Finding[]>([]);
   const [analyzing, setAnalyzing] = useState(false);
+  const [visionBusy, setVisionBusy] = useState(false);
+  const [visionPrompt, setVisionPrompt] = useState("Explain what is on my screen. Look for coding errors, explain their likely cause, and suggest the smallest safe fix.");
+  const [visionAnswer, setVisionAnswer] = useState("");
   const [fileName, setFileName] = useState("");
   const [fileText, setFileText] = useState("");
   const [fileStatus, setFileStatus] = useState("Choose a code file to review and edit a local copy.");
@@ -109,6 +113,25 @@ export default function ScreenCapture() {
     }
   }
 
+  async function analyzeWithVision() {
+    if (!preview || visionBusy) return;
+    setVisionBusy(true);
+    setVisionAnswer("");
+    setStatus("Sending this screenshot to the local vision model on this computer...");
+    try {
+      const answer = await invoke<string>("analyze_screen", {
+        imageBase64: preview,
+        prompt: visionPrompt
+      });
+      setVisionAnswer(answer);
+      setStatus("Local vision analysis finished. Review its observations before acting.");
+    } catch (error) {
+      setStatus(typeof error === "string" ? error : error instanceof Error ? error.message : "Local vision analysis failed.");
+    } finally {
+      setVisionBusy(false);
+    }
+  }
+
   function stopSharing() {
     streamRef.current?.getTracks().forEach(track => track.stop());
     streamRef.current = null;
@@ -167,7 +190,15 @@ export default function ScreenCapture() {
         <div className="workspace-card-head"><div><strong>Latest screenshot</strong><small>Held locally in this session.</small></div><span className="workspace-tag good">CAPTURED</span></div>
         <img className="screen-preview" src={preview} alt="Screenshot captured from the selected screen"/>
         <button className="screen-action primary" disabled={analyzing} onClick={inspectScreenshot}><ScanText size={16}/>{analyzing ? "Reading screen..." : "Read text and find errors"}</button>
-        <p className="workspace-hint">OCR runs locally in the app. It reads text, not the full visual meaning of images or UI layouts.</p>
+        <p className="workspace-hint">OCR reads visible text. Full visual analysis uses the local vision model configured below.</p>
+        <div className="vision-panel">
+          <strong>Full visual analysis</strong>
+          <p className="workspace-hint">Uses a vision-language model running locally through Ollama. Your screenshot is sent to the local service on this computer, not a hosted AI provider.</p>
+          <textarea className="vision-prompt" value={visionPrompt} onChange={event => setVisionPrompt(event.target.value)} aria-label="Vision analysis instructions" rows={3}/>
+          <button className="screen-action primary" disabled={visionBusy} onClick={analyzeWithVision}><ScanText size={16}/>{visionBusy ? "Analyzing screenshot..." : "Understand this screen with AI"}</button>
+          {visionAnswer && <div className="vision-answer"><strong>Skydive vision analysis</strong><pre>{visionAnswer}</pre></div>}
+        </div>
+
         {findings.length > 0 && <div className="screen-findings"><strong><AlertTriangle size={15}/> Possible issues detected</strong>{findings.map((item, index) => <div className="finding" key={index}><b>{item.title}</b><code>{item.detail}</code></div>)}</div>}
         {ocrText && <details className="ocr-details"><summary>Show all recognized text</summary><pre>{ocrText}</pre></details>}
       </section>}
@@ -182,7 +213,7 @@ export default function ScreenCapture() {
         <div className="language-row"><span>Screen/window selection</span><strong>Implemented</strong></div>
         <div className="language-row"><span>Local OCR text recognition</span><strong>Implemented</strong></div>
         <div className="language-row"><span>Common error pattern detection</span><strong>Implemented</strong></div>
-        <div className="language-row"><span>Full AI visual reasoning</span><strong>Not connected</strong></div>
+        <div className="language-row"><span>Full AI visual reasoning</span><strong>Local Ollama model integration added</strong></div>
         <div className="language-row"><span>Direct file writes / automatic fixes</span><strong>Not enabled</strong></div>
       </section>
     </div>
