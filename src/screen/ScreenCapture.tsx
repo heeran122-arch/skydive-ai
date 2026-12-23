@@ -1,5 +1,27 @@
 import { useEffect, useRef, useState } from "react";
-import { Camera, MonitorUp, Square, ShieldCheck } from "lucide-react";
+import { Camera, MonitorUp, Square, ShieldCheck, ScanText, FileCode2, Download, AlertTriangle } from "lucide-react";
+import { createWorker } from "tesseract.js";
+
+type Finding = { title: string; detail: string; severity: "error" | "warning" };
+
+function findVisibleErrors(text: string): Finding[] {
+  const patterns: Array<[RegExp, string, string]> = [
+    [/\b(?:SyntaxError|IndentationError|TabError)\b[^\n]*/gi, "Syntax problem", "error"],
+    [/\b(?:TypeError|ReferenceError|NameError|AttributeError)\b[^\n]*/gi, "Runtime or name error", "error"],
+    [/\b(?:ModuleNotFoundError|ImportError|Cannot find module)\b[^\n]*/gi, "Missing module or import", "error"],
+    [/\b(?:error TS\d+|TS\d+:)[^\n]*/gi, "TypeScript error", "error"],
+    [/\b(?:FAIL|FAILED|Build failed|Compilation failed)\b[^\n]*/gi, "Failed build or test", "error"],
+    [/\b(?:warning|deprecated)\b[^\n]*/gi, "Warning", "warning"]
+  ];
+  const found: Finding[] = [];
+  for (const [pattern, title, severity] of patterns) {
+    for (const match of text.matchAll(pattern)) {
+      const line = (match[0] || "").trim().slice(0, 240);
+      if (line && !found.some(item => item.detail === line)) found.push({ title, detail: line, severity: severity as Finding["severity"] });
+    }
+  }
+  return found.slice(0, 20);
+}
 
 export default function ScreenCapture() {
   const videoRef = useRef<HTMLVideoElement>(null);
@@ -7,6 +29,12 @@ export default function ScreenCapture() {
   const [active, setActive] = useState(false);
   const [preview, setPreview] = useState("");
   const [status, setStatus] = useState("Screen sharing is off. Nothing is being captured.");
+  const [ocrText, setOcrText] = useState("");
+  const [findings, setFindings] = useState<Finding[]>([]);
+  const [analyzing, setAnalyzing] = useState(false);
+  const [fileName, setFileName] = useState("");
+  const [fileText, setFileText] = useState("");
+  const [fileStatus, setFileStatus] = useState("Choose a code file to review and edit a local copy.");
 
   useEffect(() => () => {
     streamRef.current?.getTracks().forEach(track => track.stop());
@@ -18,10 +46,7 @@ export default function ScreenCapture() {
       return;
     }
     try {
-      const stream = await navigator.mediaDevices.getDisplayMedia({
-        video: { frameRate: 5 },
-        audio: false
-      });
+      const stream = await navigator.mediaDevices.getDisplayMedia({ video: { frameRate: 5 }, audio: false });
       streamRef.current = stream;
       if (videoRef.current) {
         videoRef.current.srcObject = stream;
@@ -31,13 +56,14 @@ export default function ScreenCapture() {
         streamRef.current = null;
         setActive(false);
         setPreview("");
+        setOcrText("");
+        setFindings([]);
         setStatus("Screen sharing stopped.");
       }, { once: true });
       setActive(true);
-      setStatus("Screen selected. Capture a screenshot when you want Skydive to inspect it.");
+      setStatus("Screen selected. Capture a screenshot to inspect visible text and errors.");
     } catch (error) {
-      const message = error instanceof Error ? error.message : "Screen sharing was cancelled or unavailable.";
-      setStatus(message);
+      setStatus(error instanceof Error ? error.message : "Screen sharing was cancelled or unavailable.");
     }
   }
 
@@ -56,8 +82,31 @@ export default function ScreenCapture() {
       return;
     }
     context.drawImage(video, 0, 0, canvas.width, canvas.height);
-    setPreview(canvas.toDataURL("image/jpeg", 0.82));
-    setStatus("Screenshot captured locally. It has not been uploaded or sent to an AI model.");
+    setPreview(canvas.toDataURL("image/png"));
+    setOcrText("");
+    setFindings([]);
+    setStatus("Screenshot captured locally. Run text and error detection when ready.");
+  }
+
+  async function inspectScreenshot() {
+    if (!preview || analyzing) return;
+    setAnalyzing(true);
+    setStatus("Reading visible text locally with OCR. This may take a moment.");
+    let worker: Awaited<ReturnType<typeof createWorker>> | undefined;
+    try {
+      worker = await createWorker("eng");
+      const result = await worker.recognize(preview);
+      const text = result.data.text.trim();
+      setOcrText(text);
+      const detected = findVisibleErrors(text);
+      setFindings(detected);
+      setStatus(text ? `OCR finished. Read ${text.length} characters and found ${detected.length} possible issue(s).` : "OCR finished but could not read clear text.");
+    } catch (error) {
+      setStatus(error instanceof Error ? error.message : "OCR could not inspect this screenshot.");
+    } finally {
+      await worker?.terminate();
+      setAnalyzing(false);
+    }
   }
 
   function stopSharing() {
@@ -65,20 +114,46 @@ export default function ScreenCapture() {
     streamRef.current = null;
     setActive(false);
     setPreview("");
+    setOcrText("");
+    setFindings([]);
     if (videoRef.current) videoRef.current.srcObject = null;
     setStatus("Screen sharing stopped. No screen capture is active.");
+  }
+
+  async function openCodeFile(file?: File) {
+    if (!file) return;
+    if (file.size > 2_000_000) {
+      setFileStatus("For safety, this editor accepts files up to 2 MB.");
+      return;
+    }
+    try {
+      setFileText(await file.text());
+      setFileName(file.name);
+      setFileStatus("File loaded into an editable local copy. Original file has not been changed.");
+    } catch {
+      setFileStatus("Could not read that file.");
+    }
+  }
+
+  function downloadEditedFile() {
+    if (!fileName) return;
+    const blob = new Blob([fileText], { type: "text/plain;charset=utf-8" });
+    const url = URL.createObjectURL(blob);
+    const anchor = document.createElement("a");
+    anchor.href = url;
+    anchor.download = fileName;
+    anchor.click();
+    URL.revokeObjectURL(url);
+    setFileStatus("Edited copy exported. Review it before replacing your original file.");
   }
 
   return (
     <div className="workspace-page">
       <div className="eyebrow">SCREEN AWARENESS · USER CONTROLLED</div>
-      <h1>Screen <span>sharing</span></h1>
-      <p className="workspace-intro">Choose a screen or app window, then take still screenshots when you decide. Skydive does not record in the background.</p>
+      <h1>Screen <span>understanding</span></h1>
+      <p className="workspace-intro">Select a screen, capture a still, and run local OCR to read visible text and flag common error messages. No background monitoring.</p>
       <section className="workspace-card">
-        <div className="workspace-card-head">
-          <div><strong>Capture controls</strong><small>Sharing starts only after you press the button and choose a source.</small></div>
-          <span className={active ? "workspace-tag good" : "workspace-tag"}>{active ? "SHARING ACTIVE" : "OFF"}</span>
-        </div>
+        <div className="workspace-card-head"><div><strong>Screen capture</strong><small>Choose what Skydive can inspect.</small></div><span className={active ? "workspace-tag good" : "workspace-tag"}>{active ? "SHARING ACTIVE" : "OFF"}</span></div>
         <div className="screen-actions">
           {!active ? <button className="screen-action primary" onClick={startSharing}><MonitorUp size={16}/> Choose screen or window</button> : <>
             <button className="screen-action primary" onClick={captureScreenshot}><Camera size={16}/> Capture screenshot</button>
@@ -89,17 +164,26 @@ export default function ScreenCapture() {
         <video ref={videoRef} className="screen-source" muted playsInline aria-hidden="true" />
       </section>
       {preview && <section className="workspace-card">
-        <div className="workspace-card-head"><div><strong>Latest screenshot</strong><small>Local preview only. Not stored between sessions.</small></div><span className="workspace-tag good">CAPTURED</span></div>
+        <div className="workspace-card-head"><div><strong>Latest screenshot</strong><small>Held locally in this session.</small></div><span className="workspace-tag good">CAPTURED</span></div>
         <img className="screen-preview" src={preview} alt="Screenshot captured from the selected screen"/>
-        <p className="workspace-hint">This is a local capture preview. The AI vision and debugging connection has not been wired yet.</p>
+        <button className="screen-action primary" disabled={analyzing} onClick={inspectScreenshot}><ScanText size={16}/>{analyzing ? "Reading screen..." : "Read text and find errors"}</button>
+        <p className="workspace-hint">OCR runs locally in the app. It reads text, not the full visual meaning of images or UI layouts.</p>
+        {findings.length > 0 && <div className="screen-findings"><strong><AlertTriangle size={15}/> Possible issues detected</strong>{findings.map((item, index) => <div className="finding" key={index}><b>{item.title}</b><code>{item.detail}</code></div>)}</div>}
+        {ocrText && <details className="ocr-details"><summary>Show all recognized text</summary><pre>{ocrText}</pre></details>}
       </section>}
       <section className="workspace-card">
-        <div className="workspace-card-head"><div><strong>Current integration status</strong><small>What this milestone does and does not do.</small></div></div>
-        <div className="language-row"><span>Choose a screen/window</span><strong>Implemented in webview</strong></div>
-        <div className="language-row"><span>Manual still screenshot</span><strong>Implemented</strong></div>
-        <div className="language-row"><span>Background recording</span><strong>Not used</strong></div>
-        <div className="language-row"><span>OCR and AI visual analysis</span><strong>Not connected</strong></div>
-        <div className="language-row"><span>Computer control</span><strong>Not enabled</strong></div>
+        <div className="workspace-card-head"><div><strong>Code file editor</strong><small>Open a file, make edits, and export a reviewed copy.</small></div><span className="workspace-tag">LOCAL COPY</span></div>
+        <label className="screen-action primary file-picker"><FileCode2 size={16}/> Choose code file<input type="file" accept=".py,.js,.jsx,.ts,.tsx,.java,.json,.html,.css,.rs,.go,.txt,.md" onChange={event => openCodeFile(event.target.files?.[0])}/></label>
+        {fileName && <><div className="language-row"><span>Editing</span><strong>{fileName}</strong></div><textarea className="code-editor screen-file-editor" spellCheck={false} value={fileText} onChange={event => setFileText(event.target.value)} aria-label="Selected code file editor"/><button className="screen-action primary" onClick={downloadEditedFile}><Download size={16}/> Export edited copy</button></>}
+        <p className="workspace-hint">{fileStatus} Direct in-place filesystem writes and automatic AI-generated patches are not enabled yet.</p>
+      </section>
+      <section className="workspace-card">
+        <div className="workspace-card-head"><div><strong>Capability status</strong><small>Current implementation, without pretending unfinished parts work.</small></div></div>
+        <div className="language-row"><span>Screen/window selection</span><strong>Implemented</strong></div>
+        <div className="language-row"><span>Local OCR text recognition</span><strong>Implemented</strong></div>
+        <div className="language-row"><span>Common error pattern detection</span><strong>Implemented</strong></div>
+        <div className="language-row"><span>Full AI visual reasoning</span><strong>Not connected</strong></div>
+        <div className="language-row"><span>Direct file writes / automatic fixes</span><strong>Not enabled</strong></div>
       </section>
     </div>
   );
