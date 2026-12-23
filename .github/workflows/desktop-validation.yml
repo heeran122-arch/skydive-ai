@@ -41,6 +41,9 @@ jobs:
       - name: Run frontend tests
         run: npm test
 
+      - name: Generate native application icons
+        run: npx tauri icon public/icons/skydive.svg
+
       - name: Build native desktop bundles
         run: npm run desktop:build
 
