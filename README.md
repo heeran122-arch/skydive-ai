@@ -113,7 +113,7 @@ The trainer reports train and validation loss and saves the checkpoint with the 
 - [ ] Bundle and test the local vision runtime/model setup across Windows, macOS, and Linux.
 - [ ] Expand coding data and validate generated programs across supported languages.
 - [x] Add first interactive coding-editor and livery-concept UI prototypes.
-- [ ] Add production vehicle UV templates, texture export, and project persistence.
+- [x] Add starter sedan/SUV panel atlases, SVG/PNG texture export, and local project save/import/export.\n- [ ] Validate game-specific UV coordinates and mesh alignment for supported vehicles.
 
 ## Design Studio
 
