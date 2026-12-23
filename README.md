@@ -8,7 +8,7 @@ Skydive AI is an independent, from-scratch AI research project.
 
 The repository is being converted from an API-backed desktop prototype into a local AI project. Its first model foundation is a small decoder-only Transformer written in PyTorch, with a fixed byte tokenizer, random weight initialization, a local training loop, checkpoint saving, and local text generation.
 
-This is an honest research baseline, not a capable assistant yet. The included 3,000-row dataset is a starter curriculum with 10 task patterns and 100 parameter variations per language. Many solutions repeat by design, so this is not 3,000 independently authored programs and is not enough to train a capable coding model. A useful model requires a much larger, diverse, carefully reviewed and legally usable dataset, substantial compute, validation, and evaluation.
+This is an honest research baseline, not a capable assistant yet. The generated 4,500-row dataset is a starter curriculum with 15 task patterns and 100 parameter variations per language. Many solutions repeat by design, so this is not 4,500 independently authored programs and is not enough to train a capable coding model. A useful model requires a much larger, diverse, carefully reviewed and legally usable dataset, substantial compute, validation, and evaluation.
 
 ## Installation
 
@@ -102,7 +102,7 @@ The trainer reports train and validation loss and saves the checkpoint with the 
 - [ ] Expand beyond the initial 10 task patterns per language and independently validate every example.
 - [ ] Run tests on a development machine with PyTorch installed and confirm GitHub Actions can start.
 - [ ] Build and evaluate a substantial licensed training corpus.
-- [ ] Train, validate, and benchmark the local model.
+- [x] Report token loss on a separate held-out test split after training.\n- [ ] Train, validate, and benchmark the local model with executable coding evaluations.
 - [x] Add Docker-only sandbox execution with network disabled and resource limits.
 - [x] Add automatic patch validation, temporary-copy repair, and accept-on-regression-pass workflow.
 - [x] Add repair-runner safety tests.
