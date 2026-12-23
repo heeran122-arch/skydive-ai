@@ -4,9 +4,9 @@ import InstallPrompt from "./pwa/InstallPrompt";
 import LiveryStudio from "./livery/LiveryStudio";
 import VideoStudio from "./video/VideoStudio";
 import {
-  Activity, ArrowUp, Check, ChevronDown, CircleHelp,
-  Eye, LockKeyhole, Paperclip, Pause, ShieldCheck,
-  Sparkles, Square, X, BrainCircuit, Code2, Palette, Database, Cpu, Terminal, FileCode, FolderKanban, Film, Video
+  Activity, Check, ChevronDown, CircleHelp,
+  Eye, LockKeyhole, Pause, ShieldCheck,
+  Sparkles, X, BrainCircuit, Code2, Palette, Database, Cpu, Terminal, FileCode, FolderKanban, Film, Video
 } from "lucide-react";
 
 type Approval = {
@@ -15,11 +15,6 @@ type Approval = {
   target: string;
 };
 
-const demoApproval: Approval = {
-  title: "Send a message",
-  detail: "This is a simulated request. No message will be sent.",
-  target: "Demo recipient · “Hey, just checking in!”"
-};
 
 export default function App() {
   const [message, setMessage] = useState("");
@@ -29,14 +24,6 @@ export default function App() {
   const [sending, setSending] = useState(false);
   const [codeLanguage, setCodeLanguage] = useState("Python");
   const [codeDraft, setCodeDraft] = useState("def greet(name):\n    return f\"Hello, {name}!\"\n\nprint(greet(\"Skydive\"))");
-  async function sendMessage() {
-    const prompt = message.trim();
-    if (!prompt || sending) return;
-    setSending(true);
-    setMessage("");
-    setNotice("Skydive's from-scratch model is being built. Its weights are randomly initialized and it is not ready to answer yet. Train and evaluate the local model before enabling chat.");
-    setSending(false);
-  }
 
   return (
     <main className="shell">
