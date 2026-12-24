@@ -41,7 +41,7 @@ async fn check_chat_status() -> Result<Value, String> {
         "modelReady": ready,
         "model": LOCAL_CHAT_MODEL,
         "installedModels": models,
-        "message": if ready { "Local chat model is ready. Messages are processed by Ollama on this computer." } else { format!("Ollama is running, but the chat model is missing. Run: ollama pull {LOCAL_CHAT_MODEL}") }
+        "message": if ready { "Local chat model is ready. Messages are processed by Ollama on this computer.".to_string() } else { format!("Ollama is running, but the chat model is missing. Run: ollama pull {LOCAL_CHAT_MODEL}") }
     }))
 }
 
@@ -107,7 +107,7 @@ async fn check_vision_status() -> Result<Value, String> {
         "modelReady": ready,
         "requiredModel": LOCAL_VISION_MODEL,
         "installedModels": installed,
-        "message": if ready { "Local vision model is installed and Ollama is reachable." } else { format!("Ollama is running, but the required vision model is missing. Run: ollama pull {LOCAL_VISION_MODEL}") }
+        "message": if ready { "Local vision model is installed and Ollama is reachable.".to_string() } else { format!("Ollama is running, but the required vision model is missing. Run: ollama pull {LOCAL_VISION_MODEL}") }
     }))
 }
 
