@@ -57,7 +57,7 @@ export default function App() {
       <section className="main-panel">
         <header className="topbar">
           <div className="mode"><span className="mode-dot" /> {page === "training" ? "Training" : page === "design" ? "Design studio" : page === "coding" ? "Coding workspace" : page === "livery" ? "Livery lab" : page === "screen" ? "My screen" : page === "filming" ? "Filming studio" : page === "video" ? "Video editor" : page === "settings" ? "Settings & safety" : "Assistant"} <ChevronDown size={14} /></div>
-          <div className="top-actions"><InstallPrompt /><span className="demo-pill"><span /> MODEL OFFLINE</span><button className="icon-button" aria-label="Help" onClick={() => setNotice("Share your screen in My screen to let local vision inspect it. Mouse and keyboard control are not enabled yet.")}><CircleHelp size={18} /></button></div>
+          <div className="top-actions"><InstallPrompt /><span className="demo-pill"><span /> LOCAL MODEL</span><button className="icon-button" aria-label="Help" onClick={() => setNotice("Share your screen in My screen to let local vision inspect it. Mouse and keyboard control are not enabled yet.")}><CircleHelp size={18} /></button></div>
         </header>
 
         <div className={`content ${page === "settings" ? "settings-content" : ""}`}>
@@ -67,9 +67,9 @@ export default function App() {
               <h1>Settings <span>& safety</span></h1>
               <p className="settings-intro">Choose how Vexa connects to AI providers and protects your device.</p>
               <section className="settings-card">
-                <div className="settings-card-head"><div><strong>Local AI model</strong><small>Built and trained by the Vexa project.</small></div><span className="settings-status">NOT TRAINED</span></div>
-                <div className="permission-row"><Sparkles size={17} /><div><strong>Architecture</strong><small>Decoder-only Transformer with a byte-level tokenizer, initialized from random weights.</small></div></div>
-                <div className="permission-row"><Activity size={17} /><div><strong>Training pipeline</strong><small>Local Python + PyTorch training. No hosted model API or pretrained weights.</small></div></div>
+                <div className="settings-card-head"><div><strong>Local AI model</strong><small>Separate local Ollama model. Not trained by Vexa.</small></div><span className="settings-status">NOT TRAINED</span></div>
+                <div className="permission-row"><Sparkles size={17} /><div><strong>Architecture</strong><small>Vexa research model: decoder-only Transformer with a byte-level tokenizer, initialized from random weights.</small></div></div>
+                <div className="permission-row"><Activity size={17} /><div><strong>Training pipeline</strong><small>Experimental local Python + PyTorch training pipeline. No trained checkpoint is currently shipped.</small></div></div>
                 <div className="permission-row"><LockKeyhole size={17} /><div><strong>Data control</strong><small>Training data must be reviewed, appropriately licensed, and stored locally.</small></div></div>
                 <p className="settings-hint">This is a research prototype, not yet capable. It must be trained and evaluated before chat is enabled.</p>
               </section>
