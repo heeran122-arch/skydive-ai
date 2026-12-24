@@ -111,8 +111,10 @@ The trainer reports train, validation, and held-out test token loss and saves th
 - [x] Add repair-runner safety tests.
 - [ ] Connect model-generated repair proposals to the repair runner.
 - [ ] Add language-specific compile/test profiles for every supported language.
-- [ ] Connect evaluated local text inference to the desktop UI.
+- [ ] Connect the from-scratch Vexa research checkpoint to the desktop UI after meaningful evaluation.
+- [x] Add a separate local Ollama chat bridge for usable desktop conversations (not a Vexa-trained model).
 - [x] Add local multimodal screenshot analysis through Ollama and Qwen2.5-VL.
+- [x] Connect the desktop assistant chat UI to a local Ollama text model, with bounded conversation input and explicit model availability checks.
 - [ ] Bundle and test the local vision runtime/model setup across Windows, macOS, and Linux.
 - [ ] Expand coding data and validate generated programs across supported languages.
 - [x] Add first interactive coding-editor and livery-concept UI prototypes.
