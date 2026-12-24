@@ -1,5 +1,6 @@
 import { useState } from "react";
 import ScreenCapture from "./screen/ScreenCapture";
+import AssistantChat from "./assistant/AssistantChat";
 import InstallPrompt from "./pwa/InstallPrompt";
 import LiveryStudio from "./livery/LiveryStudio";
 import VideoStudio from "./video/VideoStudio";
@@ -60,7 +61,7 @@ export default function App() {
         </header>
 
         <div className={`content ${page === "settings" ? "settings-content" : ""}`}>
-          {page === "screen" ? <ScreenCapture /> : page === "filming" ? <VideoStudio mode="record" /> : page === "video" ? <VideoStudio mode="edit" /> : page === "settings" ? (
+          {page === "assistant" ? <AssistantChat /> : page === "screen" ? <ScreenCapture /> : page === "filming" ? <VideoStudio mode="record" /> : page === "video" ? <VideoStudio mode="edit" /> : page === "settings" ? (
             <div className="settings-page">
               <div className="eyebrow">PREFERENCES</div>
               <h1>Settings <span>& safety</span></h1>
