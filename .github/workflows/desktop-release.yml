@@ -19,7 +19,7 @@ jobs:
       matrix:
         include:
           - platform: ubuntu-22.04
-            bundles: deb,appimage
+            bundles: appimage
           - platform: windows-latest
             bundles: nsis,msi
           - platform: macos-latest
@@ -56,7 +56,7 @@ jobs:
         with:
           tagName: vexa-v0.4.1
           releaseName: Vexa AI v0.4.1
-          releaseBody: "Vexa AI desktop installers. Review the installation guide and platform limitations before installing."
+          releaseBody: "Linux users: download the single Vexa AI .AppImage file. Make it executable in file properties or with chmod +x, then open it. Windows and macOS installers are also included."
           releaseDraft: false
           prerelease: true
           args: --bundles ${{ matrix.bundles }}
